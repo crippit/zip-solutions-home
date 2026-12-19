@@ -5,7 +5,7 @@ import FaqSection from '../../components/FaqSection.astro';
 
 const displayOptions = [
   {
-    title: "Relais sur appareils personnels des participants (via code QR)",
+    title: "Affichage sur appareils personnels (code de salle Broadcast)",
     description: "La formule la plus simple et la plus accessible. Nous générons un code QR unique affiché sur scène ou dans le programme. Les participants le scannent pour suivre les sous-titres en temps réel directement sur leur téléphone, tablette ou ordinateur portable depuis leur siège.",
     icon: "qrcode",
     recommended: true
@@ -36,12 +36,12 @@ const quoteChecklist = [
 const liveCaptionsServiceSchema = {
   "@type": "Service",
   "@id": "https://zipsolutions.org/fr/live-event-quotes#service",
-  "name": "Sous-titrage en direct d'événements, relais QR et surtitrage théâtral",
+  "name": "Sous-titrage en direct d'événements, codes Broadcast et surtitrage théâtral",
   "provider": {
     "@id": "https://zipsolutions.org/#organization"
   },
   "serviceType": "Sous-titrage en direct et surtitrage de spectacle",
-  "description": "Sous-titres en direct flexibles sur le web pour conférences, présentations en auditorium, relais par code QR, webdiffusions vMix/OBS et pièces de théâtre. Sur place à Montréal, au Québec et au Canada, et à distance dans le monde entier.",
+  "description": "Sous-titres en direct flexibles sur le web pour conférences, présentations en auditorium, codes de salle Broadcast sur appareils personnels, webdiffusions vMix/OBS et pièces de théâtre. Sur place à Montréal, au Québec et au Canada, et à distance dans le monde entier.",
   "url": "https://zipsolutions.org/fr/live-event-quotes",
   "areaServed": [
     { "@type": "City", "name": "Montréal" },
@@ -57,7 +57,7 @@ const liveCaptionsServiceSchema = {
     "itemListElement": [
       {
         "@type": "Offer",
-        "name": "Relais sur appareils personnels des participants (via code QR)",
+        "name": "Affichage sur appareils personnels (code de salle Broadcast)",
         "description": "Devis événementiel sur mesure. Diffusion des sous-titres en temps réel sur les téléphones, tablettes et ordinateurs portables des participants via code QR."
       },
       {
@@ -81,7 +81,7 @@ const quoteFaqs = [
   },
   {
     question: "Notre colloque comporte 4 salles d'ateliers simultanées et nous n'avons pas le budget pour louer des écrans géants dédiés aux sous-titres dans chaque salle. Comment rendre chaque atelier accessible ?",
-    answer: "C'est précisément la force de notre relais sur appareils personnels par code QR. Plutôt que de louer des projecteurs et écrans supplémentaires pour chaque salle d'atelier, nous attribuons à chaque salle une affiche avec code QR à l'entrée et sur la diapositive d'accueil. Les participants scannent le code QR avec leur téléphone ou ordinateur portable pour suivre les sous-titres en temps réel depuis leur siège, sans application à installer."
+    answer: "C'est précisément la force de notre mode Diffusion (Broadcast) par code de salle. Plutôt que de louer des projecteurs et écrans supplémentaires pour chaque salle d'atelier, nous attribuons à chaque salle un code de salle Broadcast fixe affiché à l'entrée et sur la diapositive d'accueil. Les participants ouvrent zipcaptions.app et saisissent le code sur leur téléphone ou ordinateur portable pour suivre les sous-titres en temps réel depuis leur siège, sans application à installer."
   },
   {
     question: "De quoi votre équipe a-t-elle concrètement besoin de la part du technicien audiovisuel de la salle le jour de l'événement ?",
@@ -99,8 +99,8 @@ const quoteFaqs = [
 ---
 
 <BaseLayout 
-  title="Devis sous-titrage d'événements en direct, relais QR et surtitrage | Solutions Zip" 
-  description="Demandez un devis pour le sous-titrage en direct de conférences, relais sur téléphone par code QR, écrans d'auditorium, webdiffusions vMix/OBS et surtitrage de théâtre."
+  title="Devis sous-titrage d'événements en direct, codes Broadcast et surtitrage | Solutions Zip" 
+  description="Demandez un devis pour le sous-titrage en direct de conférences, codes de salle Broadcast sur téléphone, écrans d'auditorium, webdiffusions vMix/OBS et surtitrage de théâtre."
   schema={liveCaptionsServiceSchema}
   faqs={quoteFaqs}
 >

@@ -136,7 +136,7 @@ export const privacyComplianceData: Record<'en' | 'fr', PrivacyComplianceData> =
         values: [
           'Audio never traverses Broadcast or OBS/vMix relays — only generated caption text.',
           'Relayed transiently in memory via WebSockets/HTTP to viewer browsers or local studio switchers (localhost/LAN).',
-          'No viewer account or email required to scan a QR code or read a Broadcast room.',
+          'No viewer account or email required to enter a Broadcast Room Code and read live captions.',
           'No server-side transcript archive is kept after broadcast ends.',
         ],
       },
@@ -395,7 +395,7 @@ export const privacyComplianceData: Record<'en' | 'fr', PrivacyComplianceData> =
         values: [
           'L’audio ne transite jamais par les relais Broadcast ou OBS/vMix — seul le texte généré circule.',
           'Relayé de façon transitoire en mémoire via WebSockets/HTTP vers les lecteurs ou mélangeurs vidéo (localhost/LAN).',
-          'Aucun compte ni courriel requis pour balayer un code QR ou lire une salle Broadcast.',
+          'Aucun compte ni courriel requis pour saisir un code de salle Broadcast et lire les sous-titres en direct.',
           'Aucune archive de transcription n’est conservée sur le serveur après la diffusion.',
         ],
       },

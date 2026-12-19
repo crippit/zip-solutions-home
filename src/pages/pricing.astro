@@ -60,7 +60,7 @@ const tiers = [
 const features = [
   { name: "Regular Captioning", values: ["Unlimited", "Unlimited", "Unlimited", "Unlimited", "Unlimited"] },
   { name: "Browser Support (Captioning)", values: ["Chrome, Safari & Edge²", "Chrome, Safari & Edge²", "Any Browser¹", "Any Browser¹", "Any Browser¹"] },
-  { name: "Broadcast / QR Viewing", values: ["Any Browser¹", "Any Browser¹", "Any Browser¹", "Any Browser¹", "Any Browser¹"] },
+  { name: "Broadcast Room Viewing", values: ["Any Browser¹", "Any Browser¹", "Any Browser¹", "Any Browser¹", "Any Browser¹"] },
   { name: "Picture-in-Picture (PiP) Mode", values: ["Chromium (Chrome, Edge)⁸", "Chromium (Chrome, Edge)⁸", "Chromium (Chrome, Edge)⁸", "Chromium (Chrome, Edge)⁸", "Chromium (Chrome, Edge)⁸"] },
   { name: "Real-Time Translation", values: ["Chrome On-Device AI⁹", "Chrome On-Device AI⁹", "Chrome On-Device AI⁹", "Chrome On-Device AI⁹", "Chrome On-Device AI⁹"] },
   { name: "AI Captioning (/month)³", values: ["—", "Request⁷", "5 hours³", "10 hours³", "25 hours³"] },
@@ -294,7 +294,7 @@ const pricingSchema = buildZipCaptionsSchema({
           Need Zip Captions for Enterprise or Multi-Room Events with Dedicated Support?
         </h2>
         <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-          While Patreon tiers are built for personal and individual usage, our Enterprise model includes dedicated technical support, custom AI vocabulary setup, multi-room QR relays, and official Invoice/PO billing:
+          While Patreon tiers are built for personal and individual usage, our Enterprise model includes dedicated technical support, custom AI vocabulary setup, multi-room Broadcast Room Codes, and official Invoice/PO billing:
         </p>
         <div class="flex flex-wrap gap-3 pt-1 text-xs font-mono">
           <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-white font-bold">
@@ -321,8 +321,8 @@ const pricingSchema = buildZipCaptionsSchema({
 
     <!-- Footnotes -->
     <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 text-xs text-slate-600 space-y-2 leading-relaxed">
-      <p><b>1.</b> Paid AI captioning and Broadcast / QR room viewing work in any modern web browser (including Google Chrome, Microsoft Edge, Apple Safari, Mozilla Firefox, Opera, and Brave).</p>
-      <p><b>2.</b> Regular free captioning (microphone capture) is supported in Google Chrome, Apple Safari, and Microsoft Edge. Browsers such as Firefox, Brave, and Opera require a paid AI tier to capture captions, though viewing shared Broadcast / QR streams works for free in any browser.</p>
+      <p><b>1.</b> Paid AI captioning and Broadcast Room Code viewing work in any modern web browser (including Google Chrome, Microsoft Edge, Apple Safari, Mozilla Firefox, Opera, and Brave).</p>
+      <p><b>2.</b> Regular free captioning (microphone capture) is supported in Google Chrome, Apple Safari, and Microsoft Edge. Browsers such as Firefox, Brave, and Opera require a paid AI tier to capture captions, though viewing shared Broadcast rooms works for free in any browser.</p>
       <p><b>3.</b> The number of hours are based on token usage. The tokens are awarded based on your Patreon tier, and are reliant upon you having an active Patreon subscription. Token allocation is subject to change at any point and is currently subsidized by our membership to the Microsoft Founders Hub.</p>
       <p><b>4.</b> You can install Zip Captions from the Google Play Store, but it will also run on iOS, either as an installable Progressive Web App, or in the browser.</p>
       <p><b>5.</b> Dedicated support is available for all tiers, however, response times will vary, and the lower tiers rely mainly on community support.</p>

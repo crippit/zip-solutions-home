@@ -60,7 +60,7 @@ const tiers = [
 const features = [
   { name: "Sous-titrage standard", values: ["Illimité", "Illimité", "Illimité", "Illimité", "Illimité"] },
   { name: "Navigateurs (Sous-titrage)", values: ["Chrome, Safari et Edge²", "Chrome, Safari et Edge²", "Tous navigateurs¹", "Tous navigateurs¹", "Tous navigateurs¹"] },
-  { name: "Lecture Broadcast / Code QR", values: ["Tous navigateurs¹", "Tous navigateurs¹", "Tous navigateurs¹", "Tous navigateurs¹", "Tous navigateurs¹"] },
+  { name: "Lecture Broadcast (code de salle)", values: ["Tous navigateurs¹", "Tous navigateurs¹", "Tous navigateurs¹", "Tous navigateurs¹", "Tous navigateurs¹"] },
   { name: "Mode Image dans l'image (PiP)", values: ["Chromium (Chrome, Edge)⁸", "Chromium (Chrome, Edge)⁸", "Chromium (Chrome, Edge)⁸", "Chromium (Chrome, Edge)⁸", "Chromium (Chrome, Edge)⁸"] },
   { name: "Traduction en temps réel", values: ["IA sur appareil Chrome⁹", "IA sur appareil Chrome⁹", "IA sur appareil Chrome⁹", "IA sur appareil Chrome⁹", "IA sur appareil Chrome⁹"] },
   { name: "Sous-titres IA (/mois)³", values: ["-", "Sur demande⁷", "5 heures³", "10 heures³", "25 heures³"] },
@@ -294,7 +294,7 @@ const pricingSchema = buildZipCaptionsSchema({
           Besoin de Zip Captions pour une entreprise ou un événement multi-salles avec soutien dédié ?
         </h2>
         <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-          Alors que les paliers Patreon sont réservés à un usage personnel et individuel, notre modèle Entreprise comprend l'accompagnement technique dédié, la configuration du vocabulaire IA, les relais QR multi-salles et la facturation officielle (bon de commande / PO) :
+          Alors que les paliers Patreon sont réservés à un usage personnel et individuel, notre modèle Entreprise comprend l'accompagnement technique dédié, la configuration du vocabulaire IA, les codes de salle Broadcast multi-salles et la facturation officielle (bon de commande / PO) :
         </p>
         <div class="flex flex-wrap gap-3 pt-1 text-xs font-mono">
           <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-white font-bold">
@@ -321,8 +321,8 @@ const pricingSchema = buildZipCaptionsSchema({
 
     <!-- Notes explicatives -->
     <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 text-xs text-slate-600 space-y-2 leading-relaxed">
-      <p><b>1.</b> Le sous-titrage IA payant ainsi que la lecture d'une salle Broadcast / code QR fonctionnent dans tous les navigateurs modernes (notamment Google Chrome, Microsoft Edge, Apple Safari, Mozilla Firefox, Opera et Brave).</p>
-      <p><b>2.</b> Le sous-titrage standard gratuit (captation microphone) est pris en charge dans Google Chrome, Apple Safari et Microsoft Edge. Les navigateurs comme Firefox, Brave et Opera nécessitent un forfait IA payant pour capter la voix, mais permettent de suivre gratuitement les sous-titres partagés en mode Broadcast / code QR.</p>
+      <p><b>1.</b> Le sous-titrage IA payant ainsi que la lecture d'une salle Broadcast (code de salle) fonctionnent dans tous les navigateurs modernes (notamment Google Chrome, Microsoft Edge, Apple Safari, Mozilla Firefox, Opera et Brave).</p>
+      <p><b>2.</b> Le sous-titrage standard gratuit (captation microphone) est pris en charge dans Google Chrome, Apple Safari et Microsoft Edge. Les navigateurs comme Firefox, Brave et Opera nécessitent un forfait IA payant pour capter la voix, mais permettent de suivre gratuitement les sous-titres partagés en mode Broadcast.</p>
       <p><b>3.</b> Le nombre d'heures est calculé sur l'utilisation de jetons attribués selon votre palier Patreon, sous réserve d'un abonnement actif. L'attribution des jetons peut évoluer et bénéficie du soutien de Microsoft Founders Hub.</p>
       <p><b>4.</b> Zip Captions est installable depuis Google Play Store, et fonctionne également sur iOS via le navigateur ou en application web progressive (PWA).</p>
       <p><b>5.</b> Une assistance est disponible pour tous les forfaits. Les délais de réponse varient et les formules d'entrée de gamme s'appuient principalement sur la communauté.</p>

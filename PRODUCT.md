@@ -12,7 +12,7 @@ Zip Solutions serves multiple audiences across its product families and professi
 
 - **Institutional Decision-Makers & Practitioners:** K-12 and higher-education educators, teachers of the deaf, speech-language pathologists, conference/event organizers, worship & broadcast AV teams, and public-sector or healthcare accessibility coordinators seeking reliable, privacy-safe tools and deployment kits.
 - **Individual & Self-Serve Users:** d/Deaf and hard-of-hearing individuals, non-speaking or minimally speaking AAC users, neurodivergent learners, and self-serve educators or creators who need instant, dignified communication and reading tools in their browser without accounts or barriers.
-- **Enterprise Procurement, Event Producers & Venue Leads:** School boards, universities, municipalities, theatres, and multi-room conference organizers configuring supported live event captioning, stage/LED surtitles, mobile QR attendee relays, hybrid event production, educator PD workshops, or assistive listening/AV consultancy via official Purchase Orders (POs) and invoices.
+- **Enterprise Procurement, Event Producers & Venue Leads:** School boards, universities, municipalities, theatres, and multi-room conference organizers configuring supported live event captioning, stage/LED surtitles, Broadcast Room Code audience viewing, hybrid event production, educator PD workshops, or assistive listening/AV consultancy via official Purchase Orders (POs) and invoices.
 
 ## Product Purpose
 
@@ -48,7 +48,7 @@ Unlike commercial captioning or ed-tech vendors that lock essential accommodatio
   5. *AV Consultancy & Open Guides:* Assistive Listening System Consultancy (install-your-own-system blueprints), Digital Sound & Lighting Systems, Captioning Consultancy, and Free Resources for Listening Accessibility (`resources.zipsolutions.org`).
 - **Strict Bilingual Parity:** Every user-facing page, navigation flow, printable resource, and metadata schema must maintain full English (`/`) and Canadian French (`/fr/*`) parity (`Zip Solutions` / `Solutions Zip`).
 - **Confirmed Pricing & Tiers (Must Never Drift):**
-  - **Core Tools:** 100% Free Forever ($0) for Regular Zip Captions, QR/Broadcast audience viewing, EasySpeak, EasySpeak AI, EasySpeak for Education, EquiBrowse, Zip Speech, ZipPanel, Zip Connect, Zip vMix, and Remediator (BYOK Gemini key).
+  - **Core Tools:** 100% Free Forever ($0) for Regular Zip Captions, Broadcast Room Code audience viewing, EasySpeak, EasySpeak AI, EasySpeak for Education, EquiBrowse, Zip Speech, ZipPanel, Zip Connect, Zip vMix, and Remediator (BYOK Gemini key).
   - **Personal / Individual AI Tiers (via Patreon, USD):** Free Tier ($0), Essential ($5/mo, 5 hrs AI), Premium ($15/mo, 10 hrs AI, Most Popular), Platinum ($30/mo, 25 hrs AI + SWAG & priority support).
   - **Enterprise & Supported Live Events (CAD base with USD toggle, PO/Invoice ready):** $1,000 CAD for Day 1 (includes 1 primary room + dedicated enterprise support), $250 CAD for each additional day, and $200 CAD per day for each additional concurrent room.
 - **Technical Stack:** Astro 5 static site with React 19 interactive islands (`DesktopNav`, `MobileNavSheet`, `EnterprisePricingCalculator`, `QuoteForm`, `ZipDashboard`, `JsonGenerator`), Tailwind CSS v4, Radix UI primitives, and Cloudflare Turnstile form protection, deployed on Vercel with legacy `.html` and slug redirects preserved in `astro.config.mjs` and `vercel.json`.

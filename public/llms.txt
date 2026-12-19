@@ -18,7 +18,7 @@
 - **Launch Free App:** https://zipcaptions.app
 - **Documentation & Guides:** https://help.zipcaptions.app
 - **Product Overview:** https://zipsolutions.org/zipcaptions (FR: https://zipsolutions.org/fr/zipcaptions)
-- **Price:** $0 free forever for core live captioning, Broadcast/QR audience viewing, SRT/VTT/TXT transcript exports, OBS/vMix bridges, and on-device translation. No ads and no mandatory account. Optional Patreon Azure AI tiers for individual use: Essential ($5 USD/mo, 5 hrs AI), Premium ($15 USD/mo, 10 hrs AI), Platinum ($30 USD/mo, 25 hrs AI + SWAG).
+- **Price:** $0 free forever for core live captioning, Broadcast Room Code audience viewing, SRT/VTT/TXT transcript exports, OBS/vMix bridges, and on-device translation. No ads and no mandatory account. Optional Patreon Azure AI tiers for individual use: Essential ($5 USD/mo, 5 hrs AI), Premium ($15 USD/mo, 10 hrs AI), Platinum ($30 USD/mo, 25 hrs AI + SWAG).
 - **License & Source Code:** Open source under GNU GPL-3.0 — https://github.com/jptrsn/zip-captions
 - **Privacy Model:** Zero PII collection, zero ad tracking/telemetry, zero server-side transcript storage. Speech recognition (audio to text) uses the browser Web Speech API (Chrome, Edge, Safari) or optional user-selected Azure AI (US region). Live translation (text to translated text) executes 100% locally on-device via the Browser Translator API (desktop Google Chrome 138+ / Microsoft Edge 148+). Backend API, database, and optional Azure speech region are hosted in the United States.
 - **Privacy Officer (Quebec Law 25):** Chris Webb — CEO & Co-Founder (data-privacy@zipsolutions.org, 701 Rue De La Colline, Pincourt, Quebec J7W 0H2, Canada).

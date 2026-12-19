@@ -369,7 +369,7 @@ export const landingPagesData: Record<'en' | 'fr', Record<LandingSlug, LandingPa
       seoTitle: 'Live Event Captioning Quebec / Montreal & Conference Surtitles | Zip Solutions',
       title: 'Live Event Captioning, Conference Surtitles & Hybrid Production',
       description:
-        'Start free with browser-based QR phone relays for single-room talks, or partner with our Montreal, Quebec team for managed multi-room conference captioning, scripted theatre surtitles, and hybrid event production.',
+        'Start free with browser-based Broadcast Room Codes for single-room talks, or partner with our Montreal, Quebec team for managed multi-room conference captioning, scripted theatre surtitles, and hybrid event production.',
       keywords:
         'live event captioning Quebec, live event captioning Montreal, conference surtitles captioning, QR code attendee captions, hybrid event production Quebec',
       heroPrimaryCta: { text: 'Launch Free App', url: 'https://zipcaptions.app', external: true },
@@ -411,7 +411,7 @@ export const landingPagesData: Record<'en' | 'fr', Record<LandingSlug, LandingPa
             points: [
               'Dedicated technical engineer & pre-event AV testing',
               'Custom agenda/acronym vocabulary & EN/FR prep',
-              'Multi-room QR relays (+$200 CAD/room/day)',
+              'Multi-room Broadcast Room Codes (+$200 CAD/room/day)',
               'Manual live-cued surtitles for plays, musicals & operas',
             ],
             ctaText: 'Build an Enterprise Quote',
@@ -425,7 +425,7 @@ export const landingPagesData: Record<'en' | 'fr', Record<LandingSlug, LandingPa
         'Give attendees dignified access from any seat without blocking sightlines or marking up hotel AV rentals.',
       features: [
         {
-          title: 'Mobile QR Attendee Relay',
+          title: 'Broadcast Room Code Viewing on Phones',
           description:
             'Print one static QR poster for each room door or opening slide. Attendees scan to follow real-time captions silently on their own phone—zero app download required.',
         },
@@ -461,7 +461,7 @@ export const landingPagesData: Record<'en' | 'fr', Record<LandingSlug, LandingPa
         {
           title: 'Plan Schedule & Audio Routing',
           description:
-            'Share your room count, event dates, and whether you need QR phone relays, stage screens, hybrid streaming, or scripted surtitles.',
+            'Share your room count, event dates, and whether you need Broadcast Room Codes, stage screens, hybrid streaming, or scripted surtitles.',
         },
         {
           title: 'Pre-Event Tech Check & Vocabulary Setup',
@@ -487,7 +487,7 @@ export const landingPagesData: Record<'en' | 'fr', Record<LandingSlug, LandingPa
         },
         {
           title: 'Custom Live Event & Surtitle Quotes',
-          description: 'Submit venue specs for managed captioning, QR relays, and scripted theatre surtitles.',
+          description: 'Submit venue specs for managed captioning, Broadcast Room Codes, and scripted theatre surtitles.',
           url: '/live-event-quotes',
         },
         {
@@ -515,7 +515,7 @@ export const landingPagesData: Record<'en' | 'fr', Record<LandingSlug, LandingPa
         {
           question: 'Can we pay extra per attendee when 500 guests scan the QR code?',
           answer:
-            'Never. There are no per-viewer fees for Broadcast QR relays whether 30 or 3,000 attendees follow captions on their smartphones.',
+            'Never. There are no per-viewer fees for Broadcast Room Codes whether 30 or 3,000 attendees follow captions on their smartphones.',
         },
         {
           question: 'What is the difference between live conference captioning and theatre surtitles?',
@@ -972,9 +972,9 @@ export const landingPagesData: Record<'en' | 'fr', Record<LandingSlug, LandingPa
       seoTitle: 'Sous-titrage d’événements Québec / Montréal et surtitrage | Solutions Zip',
       title: 'Sous-titrage d’événements en direct, surtitrage et production hybride',
       description:
-        'Commencez gratuitement avec le relais mobile QR pour vos conférences, ou faites appel à notre équipe de Montréal (Québec) pour le sous-titrage multi-salles géré, le surtitrage de théâtre et la production hybride.',
+        'Commencez gratuitement avec les codes de salle Broadcast pour vos conférences, ou faites appel à notre équipe de Montréal (Québec) pour le sous-titrage multi-salles géré, le surtitrage de théâtre et la production hybride.',
       keywords:
-        'sous-titrage événementiel Québec, sous-titrage événementiel Montréal, surtitrage conférence, relais QR participants, production événementielle hybride Québec',
+        'sous-titrage événementiel Québec, sous-titrage événementiel Montréal, surtitrage conférence, codes de salle Broadcast, production événementielle hybride Québec',
       heroPrimaryCta: { text: 'Lancer l’application gratuite', url: 'https://zipcaptions.app', external: true },
       heroSecondaryCta: { text: 'Calculateur de devis Entreprise', url: '/fr/enterprise-pricing' },
       heroNote:
@@ -1014,7 +1014,7 @@ export const landingPagesData: Record<'en' | 'fr', Record<LandingSlug, LandingPa
             points: [
               'Ingénieur technique dédié et tests AV préalables',
               'Vocabulaire personnalisé (sigles, noms, FR/EN)',
-              'Relais QR multi-salles (+200 $ CAD/salle/jour)',
+              'Codes de salle Broadcast multi-salles (+200 $ CAD/salle/jour)',
               'Surtitrage manuel synchronisé pour pièces et opéras',
             ],
             ctaText: 'Calculer un devis Entreprise',
@@ -1028,7 +1028,7 @@ export const landingPagesData: Record<'en' | 'fr', Record<LandingSlug, LandingPa
         'Offrez un accès digne depuis n’importe quel siège sans obstruer la scène ni exploser le budget audiovisuel.',
       features: [
         {
-          title: 'Relais mobile par code QR',
+          title: 'Lecture mobile par code de salle Broadcast',
           description:
             'Affichez un code QR fixe à la porte ou sur la diapositive d’ouverture. Les participants suivent en silence sur leur téléphone — sans téléchargement.',
         },
@@ -1064,7 +1064,7 @@ export const landingPagesData: Record<'en' | 'fr', Record<LandingSlug, LandingPa
         {
           title: 'Planification de l’horaire et du son',
           description:
-            'Transmettez vos dates, nombre de salles et besoins (relais QR, écrans de scène, captation hybride ou surtitrage scripté).',
+            'Transmettez vos dates, nombre de salles et besoins (codes de salle Broadcast, écrans de scène, captation hybride ou surtitrage scripté).',
         },
         {
           title: 'Tests techniques et lexique dédié',
@@ -1118,7 +1118,7 @@ export const landingPagesData: Record<'en' | 'fr', Record<LandingSlug, LandingPa
         {
           question: 'Y a-t-il des frais par participant lorsqu’on scanne le code QR ?',
           answer:
-            'Jamais. Le relais mobile par code QR est illimité et sans frais par spectateur, que vous ayez 30 ou 3 000 participants.',
+            'Jamais. La lecture via code de salle Broadcast est illimitée et sans frais par spectateur, que vous ayez 30 ou 3 000 participants.',
         },
         {
           question: 'Quelle différence entre le sous-titrage en direct et le surtitrage de théâtre ?',

@@ -90,7 +90,7 @@ export const comparisonsData: Record<'en' | 'fr', Record<ComparisonSlug, Compari
         {
           feature: 'Broadcast / Room Code',
           values: [
-            'Yes — permanent static Room Code & QR relay for unlimited viewers',
+            'Yes — permanent Broadcast Room Code for unlimited viewers',
             'Previously had share links (no longer active)',
             'Often limited to enterprise tiers or viewer caps',
           ],
@@ -211,7 +211,7 @@ export const comparisonsData: Record<'en' | 'fr', Record<ComparisonSlug, Compari
         {
           feature: 'Broadcast / Room Code',
           values: [
-            'Yes — permanent Broadcast Room Code & QR relay for unlimited student/audience devices',
+            'Yes — permanent Broadcast Room Code for unlimited student/audience devices',
             'No — private single-screen overlay only',
           ],
         },
@@ -319,7 +319,7 @@ export const comparisonsData: Record<'en' | 'fr', Record<ComparisonSlug, Compari
         {
           feature: 'Broadcast / Room Code',
           values: [
-            'Yes — permanent static Room Code & QR relay with zero call join screen',
+            'Yes — permanent Broadcast Room Code with zero call join screen',
             'No — rotating meeting IDs/links; requires joining a full video call',
             'No — requires joining a Teams meeting lobby',
           ],
@@ -431,7 +431,7 @@ export const comparisonsData: Record<'en' | 'fr', Record<ComparisonSlug, Compari
         {
           feature: 'Code de salle / Diffusion',
           values: [
-            'Oui — code de salle permanent et relais QR illimité',
+            'Oui — code de salle Broadcast permanent pour un nombre illimité de lecteurs',
             'Avait des liens de partage (désactivés)',
             'Souvent réservé aux forfaits entreprise',
           ],
@@ -481,7 +481,7 @@ export const comparisonsData: Record<'en' | 'fr', Record<ComparisonSlug, Compari
         {
           question: 'Zip Captions est-il vraiment gratuit comme l’était Web Captioner ?',
           answer:
-            'Oui. Le sous-titrage en direct de base, la lecture Broadcast/QR, les exports SRT/VTT/TXT, les passerelles OBS/vMix et la traduction locale sont 100 % gratuits à vie, sans publicité ni compte obligatoire.',
+            'Oui. Le sous-titrage en direct de base, la lecture par code de salle Broadcast, les exports SRT/VTT/TXT, les passerelles OBS/vMix et la traduction locale sont 100 % gratuits à vie, sans publicité ni compte obligatoire.',
         },
         {
           question: 'Le lien de salle reste-t-il identique chaque dimanche ?',
@@ -552,7 +552,7 @@ export const comparisonsData: Record<'en' | 'fr', Record<ComparisonSlug, Compari
         {
           feature: 'Code de salle / Diffusion',
           values: [
-            'Oui — code de salle permanent et relais QR pour un nombre illimité de participants',
+            'Oui — code de salle Broadcast permanent pour un nombre illimité de participants',
             'Non — fenêtre locale privée sur un seul écran',
           ],
         },
@@ -660,7 +660,7 @@ export const comparisonsData: Record<'en' | 'fr', Record<ComparisonSlug, Compari
         {
           feature: 'Code de salle / Diffusion',
           values: [
-            'Oui — code de salle permanent et relais QR sans rejoindre de réunion',
+            'Oui — code de salle Broadcast permanent sans rejoindre de réunion',
             'Non — liens/ID changeants ; exige de rejoindre un appel vidéo',
             'Non — exige de passer par la salle d’attente Teams',
           ],
@@ -703,7 +703,7 @@ export const comparisonsData: Record<'en' | 'fr', Record<ComparisonSlug, Compari
         {
           question: 'Zip Captions remplace-t-il Zoom ou Teams pour les appels vidéo ?',
           answer:
-            'Non. Continuez d’utiliser Zoom ou Teams pour la visioconférence. Utilisez Zip Captions pour le sous-titrage en salle, le relais QR mobile, le mode flottant au-dessus de diaporamas et les directs OBS/vMix.',
+            'Non. Continuez d’utiliser Zoom ou Teams pour la visioconférence. Utilisez Zip Captions pour le sous-titrage en salle, la lecture par code de salle Broadcast, le mode flottant au-dessus de diaporamas et les directs OBS/vMix.',
         },
       ],
     },

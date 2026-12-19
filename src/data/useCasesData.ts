@@ -651,15 +651,15 @@ export const sectorsData: Record<'en' | 'fr', SectorData[]> = {
       navLabel: 'Live Events & Conferences',
       categoryLabel: 'Conferences, Keynotes, Symposia & Theatre',
       title: 'Zip Captions for Live Events and Conferences',
-      seoTitle: 'Live Event Captioning, QR Phone Relay & Conference Captions | Zip Solutions',
-      description: 'Provide browser-based live captions for conferences, auditorium keynotes, breakout rooms, and theatre shows via stage screens and attendee QR smartphone relays.',
+      seoTitle: 'Live Event Captioning, Broadcast Room Codes & Conference Captions | Zip Solutions',
+      description: 'Provide browser-based live captions for conferences, auditorium keynotes, breakout rooms, and theatre shows via stage screens and Broadcast Room Codes on attendee phones.',
       keywords: 'live event captioning qr code phone, free conference live captions browser, stage monitor live captioning software, accessible event captioning setup, theatre surtitles and live event captions',
       summaryCardDescription: 'Let conference attendees read live captions on stage projectors or on their own smartphones via QR codes, or book our team for full hybrid production and theatre surtitles.',
       reasonsTitle: 'Why Event Organizers and Venues Use Zip Captions',
       reasonsSubtitle: 'Flexible captioning for single breakout rooms, large keynote halls, and live stage productions.',
       reasons: [
         {
-          title: 'Attendee Smartphone Relay via QR Code',
+          title: 'Attendee Smartphone Viewing via Broadcast Room Code',
           description: 'Put a QR code on your door posters or opening slide. Attendees scan it to read live captions on their own phone from any seat, even in wide halls or dim lighting.'
         },
         {
@@ -684,7 +684,7 @@ export const sectorsData: Record<'en' | 'fr', SectorData[]> = {
         }
       ],
       setupTitle: 'How Live Event Setup Works',
-      setupSubtitle: 'Combine venue screens and mobile QR relays in three steps.',
+      setupSubtitle: 'Combine venue screens and Broadcast Room Codes in three steps.',
       setupSteps: [
         {
           step: '01',
@@ -1700,7 +1700,7 @@ export const sectorsData: Record<'en' | 'fr', SectorData[]> = {
       navLabel: 'Événements et conférences',
       categoryLabel: 'Conférences, congrès, symposiums et théâtre',
       title: 'Zip Captions pour les événements en direct et conférences',
-      seoTitle: 'Sous-titrage d’événements en direct, relais QR mobile et conférences | Solutions Zip',
+      seoTitle: 'Sous-titrage d’événements en direct, codes Broadcast et conférences | Solutions Zip',
       description: 'Offrez un sous-titrage en direct pour vos conférences, auditoriums, salles d’atelier et pièces de théâtre sur écrans de scène et sur les téléphones des participants par code QR.',
       keywords: 'sous-titrage événement en direct code qr téléphone, sous-titres gratuits conférence navigateur, logiciel sous-titrage écran de scène, événement accessible sous-titres, surtitrage théâtre et sous-titrage direct',
       summaryCardDescription: 'Permettez aux participants de lire les sous-titres sur les écrans de scène ou sur leur téléphone par code QR, ou confiez-nous la production hybride et le surtitrage théâtral.',
@@ -1733,7 +1733,7 @@ export const sectorsData: Record<'en' | 'fr', SectorData[]> = {
         }
       ],
       setupTitle: 'Comment fonctionne la configuration en événement',
-      setupSubtitle: 'Combinez écrans de salle et relais mobile par code QR en trois étapes.',
+      setupSubtitle: 'Combinez écrans de salle et codes de salle Broadcast en trois étapes.',
       setupSteps: [
         {
           step: '01',

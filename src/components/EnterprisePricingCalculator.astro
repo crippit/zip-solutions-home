@@ -7,13 +7,13 @@ const isFr = Astro.currentLocale === 'fr' || Astro.url.pathname.startsWith('/fr'
 const { formTargetId = "enterprise-quote-form" } = Astro.props;
 
 const enterpriseInclusions = isFr ? [
-  "1 salle principale incluse chaque jour (relais QR illimité pour les participants)",
+  "1 salle principale incluse chaque jour (lecture illimitée via code de salle Broadcast)",
   "Accompagnement technique dédié, tests préalables et soutien en direct",
   "Moteur de sous-titrage IA haute précision avec vocabulaire personnalisé et profils bilingues",
   "Intégration directe pour écrans de scène, projecteurs, vMix et OBS Studio",
   "Facturation officielle pour entreprises et établissements (bon de commande / PO, virement, facture)"
 ] : [
-  "1 primary room included each day (with unlimited attendee QR code relay)",
+  "1 primary room included each day (with unlimited Broadcast Room Code viewing)",
   "Dedicated technical onboarding, pre-event audio testing, and live support",
   "High-accuracy cloud AI captioning with custom vocabulary & bilingual profiles",
   "Direct integration for stage projectors, confidence monitors, vMix & OBS Studio",

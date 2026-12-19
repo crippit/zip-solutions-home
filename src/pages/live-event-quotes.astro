@@ -5,7 +5,7 @@ import FaqSection from '../components/FaqSection.astro';
 
 const displayOptions = [
   {
-    title: "Attendee Personal Device Relay (via QR Code)",
+    title: "Attendee Personal Device Viewing (Broadcast Room Code)",
     description: "The simplest and most accessible option. We provide a unique QR code you can display on stage or in programs. Attendees scan it to follow real-time captions directly on their own phone, tablet, or laptop at their seat.",
     icon: "qrcode",
     recommended: true
@@ -30,19 +30,19 @@ const displayOptions = [
 const quoteChecklist = [
   "Event date, time, and expected duration",
   "Event format (in-person, virtual, or hybrid)",
-  "How you want captions displayed (QR attendee relay, projector screen, vMix stream, or theatre surtitles)",
+  "How you want captions displayed (Broadcast Room Code viewing, projector screen, vMix stream, or theatre surtitles)",
   "Venue location and any specific audio-visual questions"
 ];
 
 const liveCaptionsServiceSchema = {
   "@type": "Service",
   "@id": "https://zipsolutions.org/live-event-quotes#service",
-  "name": "Custom Live Event Captions, QR Code Relay & Theatre Surtitles",
+  "name": "Custom Live Event Captions, Broadcast Room Codes & Theatre Surtitles",
   "provider": {
     "@id": "https://zipsolutions.org/#organization"
   },
   "serviceType": "Live Event Captioning & Theatrical Surtitling",
-  "description": "Flexible, browser-powered live captions for conferences, auditorium presentations, QR code personal device relays, broadcast streams (vMix & OBS), and scripted theatre surtitles. Serving Montreal, Quebec, Canada on-site and events worldwide.",
+  "description": "Flexible, browser-powered live captions for conferences, auditorium presentations, Broadcast Room Code viewing on personal devices, broadcast streams (vMix & OBS), and scripted theatre surtitles. Serving Montreal, Quebec, Canada on-site and events worldwide.",
   "url": "https://zipsolutions.org/live-event-quotes",
   "areaServed": [
     { "@type": "City", "name": "Montreal" },
@@ -58,7 +58,7 @@ const liveCaptionsServiceSchema = {
     "itemListElement": [
       {
         "@type": "Offer",
-        "name": "Attendee Personal Device Relay (via QR Code)",
+        "name": "Attendee Personal Device Viewing (Broadcast Room Code)",
         "description": "Custom event quote. Real-time live captions streamed directly to attendee smartphones, tablets, and laptops via a scannable QR code."
       },
       {
@@ -82,7 +82,7 @@ const quoteFaqs = [
   },
   {
     question: "Our conference has 4 breakout rooms running at the same time and no budget to put giant LED caption screens in every room. How do we make all 4 rooms accessible?",
-    answer: "That is exactly what our QR Code Attendee Personal Device Relay is built for. Instead of renting extra projectors and screens for every breakout room, we assign each room a static QR code poster at the door and on the presenter's opening slide. Attendees scan the room's QR code with their phone or laptop to read real-time captions right at their seat, with zero app downloads."
+    answer: "That is exactly what our Broadcast Room Code personal device viewing is built for. Instead of renting extra projectors and screens for every breakout room, we assign each room a static Broadcast Room Code poster at the door and on the presenter's opening slide. Attendees open zipcaptions.app and enter the room code on their phone or laptop to read real-time captions right at their seat, with zero app downloads."
   },
   {
     question: "What does our venue AV tech actually need to hand you on the day of the event?",
@@ -100,8 +100,8 @@ const quoteFaqs = [
 ---
 
 <BaseLayout 
-  title="Live Event Captions, QR Relay & Theatre Surtitles Quotes | Zip Solutions" 
-  description="Request a custom quote for browser-powered live event captions: conference QR code phone relays, auditorium screens, vMix/OBS broadcast streams, and theatre surtitles."
+  title="Live Event Captions, Broadcast Room Codes & Theatre Surtitles Quotes | Zip Solutions" 
+  description="Request a custom quote for browser-powered live event captions: conference Broadcast Room Codes on attendee phones, auditorium screens, vMix/OBS broadcast streams, and theatre surtitles."
   schema={liveCaptionsServiceSchema}
   faqs={quoteFaqs}
 >
