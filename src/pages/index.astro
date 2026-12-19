@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildZipCaptionsSchema } from '../lib/schema';
 
 const homeSchema = [
   {
@@ -18,51 +19,11 @@ const homeSchema = [
       "@id": "https://zipsolutions.org/#organization"
     }
   },
-  {
-    "@type": "SoftwareApplication",
-    "@id": "https://zipsolutions.org/#zipcaptions",
-    "name": "Zip Captions",
-    "url": "https://zipcaptions.app",
-    "applicationCategory": "EducationalApplication, UtilitiesApplication, MultimediaApplication",
-    "operatingSystem": "All (Web Browser, Windows, macOS, Linux, ChromeOS, iOS, Android)",
-    "publisher": {
-      "@id": "https://zipsolutions.org/#organization"
-    },
-    "offers": [
-      {
-        "@type": "Offer",
-        "name": "Regular Tier — Browser Live Captioning (Free Forever)",
-        "price": "0.00",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock",
-        "url": "https://zipcaptions.app"
-      },
-      {
-        "@type": "Offer",
-        "name": "Essential Tier — 5 Hours/Month AI Captions",
-        "price": "5.00",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock",
-        "url": "https://zipsolutions.org/pricing"
-      },
-      {
-        "@type": "Offer",
-        "name": "Premium Tier — 10 Hours/Month AI Captions",
-        "price": "15.00",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock",
-        "url": "https://zipsolutions.org/pricing"
-      },
-      {
-        "@type": "Offer",
-        "name": "Platinum Tier — 25 Hours/Month AI Captions + SWAG",
-        "price": "30.00",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock",
-        "url": "https://zipsolutions.org/pricing"
-      }
-    ]
-  }
+  buildZipCaptionsSchema({
+    pageUrl: 'https://zipsolutions.org/',
+    locale: 'en',
+    includePaidTiers: true,
+  })
 ];
 
 const features = [

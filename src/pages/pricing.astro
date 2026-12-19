@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FaqSection from '../components/FaqSection.astro';
+import { buildZipCaptionsSchema } from '../lib/schema';
 
 const tiers = [
   {
@@ -95,82 +96,11 @@ const faqs = [
     answer: "All of our sister tools—including Zip EasySpeak & EasySpeak AI (offline AAC), EquiBrowse, Zip Speech for Google Meet, ZipPanel, Zip Connect, and Zip Captions for vMix—are 100% free ($0) with no Patreon subscription required. Zip Solutions Remediator for Google Workspace is also free from us and uses a Bring-Your-Own-Key (BYOK) Google Gemini API key so schools never pay per-student software markups."
   }
 ];
-const pricingSchema = {
-  "@type": "SoftwareApplication",
-  "@id": "https://zipsolutions.org/pricing#software",
-  "name": "Zip Captions",
-  "applicationCategory": "EducationalApplication, UtilitiesApplication, MultimediaApplication",
-  "operatingSystem": "All (Web Browser, Windows, macOS, Linux, ChromeOS, iOS, Android)",
-  "url": "https://zipcaptions.app",
-  "publisher": {
-    "@id": "https://zipsolutions.org/#organization"
-  },
-  "offers": [
-    {
-      "@type": "Offer",
-      "name": "Regular Tier (Browser Live Captioning)",
-      "price": "0.00",
-      "priceCurrency": "USD",
-      "description": "100% free forever browser-based live captioning with unlimited usage, room broadcast codes, and OBS/vMix integration.",
-      "availability": "https://schema.org/InStock",
-      "url": "https://zipcaptions.app"
-    },
-    {
-      "@type": "Offer",
-      "name": "Free Tier (Patreon Community)",
-      "price": "0.00",
-      "priceCurrency": "USD",
-      "description": "Free Patreon community membership with updates, Discord community support, and full access to standard browser captioning.",
-      "availability": "https://schema.org/InStock",
-      "url": "https://patreon.com/zipcaptions"
-    },
-    {
-      "@type": "Offer",
-      "name": "Essential Tier (5 Hours/Month AI Captions)",
-      "price": "5.00",
-      "priceCurrency": "USD",
-      "priceSpecification": {
-        "@type": "UnitPriceSpecification",
-        "price": "5.00",
-        "priceCurrency": "USD",
-        "billingDuration": "P1M"
-      },
-      "description": "Unlocks 5 hours of enhanced cloud AI-powered live captioning every month.",
-      "availability": "https://schema.org/InStock",
-      "url": "https://www.patreon.com/zipcaptions/membership"
-    },
-    {
-      "@type": "Offer",
-      "name": "Premium Tier (10 Hours/Month AI Captions)",
-      "price": "15.00",
-      "priceCurrency": "USD",
-      "priceSpecification": {
-        "@type": "UnitPriceSpecification",
-        "price": "15.00",
-        "priceCurrency": "USD",
-        "billingDuration": "P1M"
-      },
-      "description": "Unlocks 10 hours of enhanced cloud AI-powered live captioning every month for regular classes, meetings, and worship broadcasts.",
-      "availability": "https://schema.org/InStock",
-      "url": "https://www.patreon.com/zipcaptions/membership"
-    },
-    {
-      "@type": "Offer",
-      "name": "Platinum Tier (25 Hours/Month AI Captions + SWAG)",
-      "price": "30.00",
-      "priceCurrency": "USD",
-      "priceSpecification": {
-        "@type": "UnitPriceSpecification",
-        "price": "30.00",
-        "priceCurrency": "USD",
-        "billingDuration": "P1M"
-      },
-      "description": "Unlocks 25 hours of enhanced cloud AI-powered live captioning every month plus supporter SWAG.",
-      "availability": "https://schema.org/InStock",
-      "url": "https://www.patreon.com/zipcaptions/membership"
-    }
-  ]
-};
+const pricingSchema = buildZipCaptionsSchema({
+  pageUrl: 'https://zipsolutions.org/pricing',
+  locale: 'en',
+  includePaidTiers: true,
+});
 ---
 
 <BaseLayout 
@@ -191,6 +121,14 @@ const pricingSchema = {
       <p class="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
         Zip Captions will always have a 100% free core tier. Patreon memberships are designed for <strong>personal or individual usage</strong>, while organizations and events requiring dedicated support can build a tailored quote with our <strong>Enterprise Pricing Calculator</strong>.
       </p>
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-4 text-sm font-semibold">
+        <a href="https://zipcaptions.app" target="_blank" rel="noopener noreferrer" class="text-amethyst-dark hover:underline">
+          Launch Free App &rarr;
+        </a>
+        <a href="https://help.zipcaptions.app" target="_blank" rel="noopener noreferrer" class="text-teal-dark hover:underline">
+          Documentation &amp; Guides &rarr;
+        </a>
+      </div>
 
       <!-- Usage Track Selector Cards -->
       <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 text-left max-w-3xl mx-auto">
@@ -391,7 +329,7 @@ const pricingSchema = {
       <p><b>6.</b> The price is stated in USD. The price can be changed at any time.</p>
       <p><b>7.</b> Requests can be made at any time by qualifying groups. <a href="/givingback" class="text-teal-brand font-medium underline">Read more about our giving back initiative</a>.</p>
       <p><b>8.</b> Picture-in-Picture (PiP) floating captions are supported in desktop Chromium-based browsers (Google Chrome, Microsoft Edge, Brave, and Opera) via the native Document Picture-in-Picture API. Browsers such as Firefox and Safari do not currently support Document Picture-in-Picture.</p>
-      <p><b>9.</b> Free real-time live caption translation is powered by Google Chrome's built-in On-Device AI models, running locally inside Google Chrome with a one-click language download and zero cloud subscription costs.</p>
+      <p><b>9.</b> Free real-time live caption translation runs 100% locally on your device using the built-in Browser Translator API on desktop Google Chrome 138+ and Microsoft Edge 148+ (one-time local language model download, zero cloud translation fees).</p>
     </div>
 
   </div>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FaqSection from '../../components/FaqSection.astro';
+import { buildZipCaptionsSchema } from '../../lib/schema';
 
 const tiers = [
   {
@@ -95,82 +96,11 @@ const faqs = [
     answer: "Non. Toutes nos autres applications — incluant Zip EasySpeak et EasySpeak AI (CAA hors ligne), EquiBrowse, Zip Speech pour Google Meet, ZipPanel, Zip Connect et Zip Captions pour vMix — sont 100 % gratuites (0 $) sans abonnement. Zip Solutions Remediator pour Google Workspace est également gratuit et fonctionne avec votre propre clé API Google Gemini (modèle BYOK), évitant tout coût de licence par élève."
   }
 ];
-const pricingSchema = {
-  "@type": "SoftwareApplication",
-  "@id": "https://zipsolutions.org/fr/pricing#software",
-  "name": "Zip Captions",
-  "applicationCategory": "EducationalApplication, UtilitiesApplication, MultimediaApplication",
-  "operatingSystem": "All (Web Browser, Windows, macOS, Linux, ChromeOS, iOS, Android)",
-  "url": "https://zipcaptions.app",
-  "publisher": {
-    "@id": "https://zipsolutions.org/#organization"
-  },
-  "offers": [
-    {
-      "@type": "Offer",
-      "name": "Forfait Standard (Sous-titrage en direct sur navigateur)",
-      "price": "0.00",
-      "priceCurrency": "USD",
-      "description": "Sous-titrage en direct sur navigateur 100 % gratuit pour toujours, utilisation illimitée, codes de salle et intégration OBS/vMix.",
-      "availability": "https://schema.org/InStock",
-      "url": "https://zipcaptions.app"
-    },
-    {
-      "@type": "Offer",
-      "name": "Forfait Communautaire (Patreon gratuit)",
-      "price": "0.00",
-      "priceCurrency": "USD",
-      "description": "Adhésion communautaire gratuite sur Patreon avec mises à jour, soutien Discord et accès complet au sous-titrage standard.",
-      "availability": "https://schema.org/InStock",
-      "url": "https://patreon.com/zipcaptions"
-    },
-    {
-      "@type": "Offer",
-      "name": "Forfait Essentiel (5 heures/mois de sous-titrage IA)",
-      "price": "5.00",
-      "priceCurrency": "USD",
-      "priceSpecification": {
-        "@type": "UnitPriceSpecification",
-        "price": "5.00",
-        "priceCurrency": "USD",
-        "billingDuration": "P1M"
-      },
-      "description": "Débloque 5 heures de sous-titrage en direct assisté par intelligence artificielle chaque mois.",
-      "availability": "https://schema.org/InStock",
-      "url": "https://www.patreon.com/zipcaptions/membership"
-    },
-    {
-      "@type": "Offer",
-      "name": "Forfait Premium (10 heures/mois de sous-titrage IA)",
-      "price": "15.00",
-      "priceCurrency": "USD",
-      "priceSpecification": {
-        "@type": "UnitPriceSpecification",
-        "price": "15.00",
-        "priceCurrency": "USD",
-        "billingDuration": "P1M"
-      },
-      "description": "Débloque 10 heures de sous-titrage en direct assisté par IA chaque mois pour les cours, réunions et diffusions.",
-      "availability": "https://schema.org/InStock",
-      "url": "https://www.patreon.com/zipcaptions/membership"
-    },
-    {
-      "@type": "Offer",
-      "name": "Forfait Platine (25 heures/mois de sous-titrage IA + Articles exclusifs)",
-      "price": "30.00",
-      "priceCurrency": "USD",
-      "priceSpecification": {
-        "@type": "UnitPriceSpecification",
-        "price": "30.00",
-        "priceCurrency": "USD",
-        "billingDuration": "P1M"
-      },
-      "description": "Débloque 25 heures de sous-titrage en direct assisté par IA chaque mois ainsi que des articles exclusifs.",
-      "availability": "https://schema.org/InStock",
-      "url": "https://www.patreon.com/zipcaptions/membership"
-    }
-  ]
-};
+const pricingSchema = buildZipCaptionsSchema({
+  pageUrl: 'https://zipsolutions.org/fr/pricing',
+  locale: 'fr',
+  includePaidTiers: true,
+});
 ---
 
 <BaseLayout 
@@ -191,6 +121,14 @@ const pricingSchema = {
       <p class="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
         Zip Captions proposera toujours une version de base 100 % gratuite. Les abonnements Patreon sont conçus pour un <strong>usage personnel ou individuel</strong>, tandis que les entreprises et événements nécessitant un soutien dédié peuvent créer un devis sur mesure avec notre <strong>calculateur de devis Entreprise</strong>.
       </p>
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-4 text-sm font-semibold">
+        <a href="https://zipcaptions.app" target="_blank" rel="noopener noreferrer" class="text-amethyst-dark hover:underline">
+          Lancer l’application gratuite &rarr;
+        </a>
+        <a href="https://help.zipcaptions.app" target="_blank" rel="noopener noreferrer" class="text-teal-dark hover:underline">
+          Documentation et guides &rarr;
+        </a>
+      </div>
 
       <!-- Sélecteur de profil d'utilisation -->
       <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 text-left max-w-3xl mx-auto">
@@ -391,7 +329,7 @@ const pricingSchema = {
       <p><b>6.</b> Les tarifs sont exprimés en dollars américains (USD) et peuvent être révisés à tout moment.</p>
       <p><b>7.</b> Des demandes d'accès gratuit peuvent être formulées à tout moment par les organismes et établissements admissibles. <a href="/fr/givingback" class="text-teal-brand font-medium underline">En savoir plus sur notre engagement solidaire</a>.</p>
       <p><b>8.</b> Le mode flottant Image dans l'image (Picture-in-Picture) est pris en charge sur les navigateurs Chromium pour ordinateur (Google Chrome, Microsoft Edge, Brave, Opera) via l'API Document Picture-in-Picture. Des navigateurs comme Firefox et Safari ne prennent pas actuellement en charge cette norme Document Picture-in-Picture.</p>
-      <p><b>9.</b> La traduction gratuite de sous-titres en temps réel est propulsée par les modèles d'IA sur appareil (On-Device AI) intégrés à Google Chrome, s'exécutant localement dans Chrome avec un téléchargement de langue en un clic et sans frais d'abonnement infonuagique.</p>
+      <p><b>9.</b> La traduction gratuite de sous-titres en temps réel s'exécute à 100 % localement sur votre appareil via l'API Browser Translator intégrée aux navigateurs de bureau Google Chrome 138+ et Microsoft Edge 148+ (téléchargement unique du modèle linguistique local, sans frais de traduction infonuagique).</p>
     </div>
 
   </div>

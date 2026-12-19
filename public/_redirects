@@ -1,3 +1,6 @@
+# Enforce canonical apex host
+https://www.zipsolutions.org/* https://zipsolutions.org/:splat 301!
+
 # Legacy .html redirects
 /privacy.html /privacy 301
 /terms.html /terms 301

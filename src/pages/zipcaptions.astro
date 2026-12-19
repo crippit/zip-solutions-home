@@ -1,114 +1,81 @@
 ---
 import ProductLayout from '../layouts/ProductLayout.astro';
+import TestimonialStrip from '../components/TestimonialStrip.astro';
+import { buildZipCaptionsSchema } from '../lib/schema';
 
 const zipCaptionsSchema = [
-  {
-    "@type": "SoftwareApplication",
-    "name": "Zip Captions",
-    "description": "Free, browser-based real-time speech-to-text live captioning for classrooms, places of worship, conferences, OBS Studio, vMix, and live streaming.",
-    "applicationCategory": "EducationalApplication, UtilitiesApplication, MultimediaApplication",
-    "operatingSystem": "All (Web, Windows, macOS, Linux, ChromeOS, iOS, Android)",
-    "url": "https://zipsolutions.org/zipcaptions",
-    "award": [
-      "University of Portsmouth 2025 Alumni Impact Award Winner",
-      "Virginia Society for Technology in Education (VSTE) Accessibility Demo Slam Winner"
-    ],
-    "funder": [
-      {
-        "@type": "Organization",
-        "name": "Dell Technologies Education Canada Innovation Accelerator"
-      },
-      {
-        "@type": "Organization",
-        "name": "Microsoft for Startups Founders Hub"
-      }
-    ],
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5",
-      "reviewCount": 3,
-      "bestRating": "5",
-      "worstRating": "1"
-    },
-    "review": [
-      {
-        "@type": "Review",
-        "author": {
-          "@type": "Person",
-          "name": "Dr. Brian Friedlander"
+  buildZipCaptionsSchema({
+    pageUrl: 'https://zipsolutions.org/zipcaptions',
+    locale: 'en',
+    includePaidTiers: true,
+    extra: {
+      award: [
+        "University of Portsmouth 2025 Alumni Impact Award Winner",
+        "Virginia Society for Technology in Education (VSTE) Accessibility Demo Slam Winner"
+      ],
+      funder: [
+        {
+          "@type": "Organization",
+          "name": "Dell Technologies Education Canada Innovation Accelerator"
         },
-        "reviewRating": {
-          "@type": "Rating",
-          "ratingValue": "5",
-          "bestRating": "5",
-          "worstRating": "1"
-        },
-        "reviewBody": "ZipCaptions is a free captioning tool that could be really helpful for students with language-based learning disabilities, auditory processing disabilities, or students who are hard of hearing."
+        {
+          "@type": "Organization",
+          "name": "Microsoft for Startups Founders Hub"
+        }
+      ],
+      aggregateRating: {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": 3,
+        "bestRating": "5",
+        "worstRating": "1"
       },
-      {
-        "@type": "Review",
-        "author": {
-          "@type": "Person",
-          "name": "Tracey Green"
+      review: [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Dr. Brian Friedlander"
+          },
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5",
+            "worstRating": "1"
+          },
+          "reviewBody": "ZipCaptions is a free captioning tool that could be really helpful for students with language-based learning disabilities, auditory processing disabilities, or students who are hard of hearing."
         },
-        "reviewRating": {
-          "@type": "Rating",
-          "ratingValue": "5",
-          "bestRating": "5",
-          "worstRating": "1"
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Tracey Green"
+          },
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5",
+            "worstRating": "1"
+          },
+          "reviewBody": "For those with hearing loss, it empowers them. This fosters autonomy and independence, so you do not have to ask for help all the time."
         },
-        "reviewBody": "For those with hearing loss, it empowers them. This fosters autonomy and independence, so you do not have to ask for help all the time."
-      },
-      {
-        "@type": "Review",
-        "author": {
-          "@type": "Person",
-          "name": "Kevin Bouwman"
-        },
-        "reviewRating": {
-          "@type": "Rating",
-          "ratingValue": "5",
-          "bestRating": "5",
-          "worstRating": "1"
-        },
-        "reviewBody": "Zip Captions makes it very easy to add live open captions to our service broadcasts for our livestream and our leased cable tv channel."
-      }
-    ],
-    "offers": [
-      {
-        "@type": "Offer",
-        "name": "Regular Tier — Browser Live Captioning (Free Forever)",
-        "price": "0.00",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock",
-        "url": "https://zipcaptions.app"
-      },
-      {
-        "@type": "Offer",
-        "name": "Essential Tier — 5 Hours/Month AI Captions",
-        "price": "5.00",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock",
-        "url": "https://zipsolutions.org/pricing"
-      },
-      {
-        "@type": "Offer",
-        "name": "Premium Tier — 10 Hours/Month AI Captions",
-        "price": "15.00",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock",
-        "url": "https://zipsolutions.org/pricing"
-      },
-      {
-        "@type": "Offer",
-        "name": "Platinum Tier — 25 Hours/Month AI Captions + SWAG",
-        "price": "30.00",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock",
-        "url": "https://zipsolutions.org/pricing"
-      }
-    ]
-  },
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Kevin Bouwman"
+          },
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5",
+            "worstRating": "1"
+          },
+          "reviewBody": "Zip Captions makes it very easy to add live open captions to our service broadcasts for our livestream and our leased cable tv channel."
+        }
+      ]
+    }
+  }),
   {
     "@type": "VideoObject",
     "name": "Broadcast Live Captions Anywhere with Zip Captions",
@@ -207,8 +174,8 @@ const faqs = [
   subtitle="Flagship Live Captioning"
   description="Free, private, browser-based live captioning and real-time speech-to-text transcription for classrooms, churches, conferences, OBS Studio, and vMix."
   actions={[
-    { text: "Launch Zip Captions", url: "https://zipcaptions.app", primary: true, external: true },
-    { text: "Sectors & Free Printables", url: "/use-cases" },
+    { text: "Launch Free App", url: "https://zipcaptions.app", primary: true, external: true },
+    { text: "Documentation & Guides", url: "https://help.zipcaptions.app", external: true },
     { text: "Personal Pricing", url: "/pricing" },
     { text: "Enterprise Quote Calculator", url: "/enterprise-pricing" }
   ]}
@@ -219,9 +186,82 @@ const faqs = [
   faqs={faqs}
   ctaTitle="Experience effortless live captioning"
   ctaDescription="Start captioning your classroom, meeting, church service, or livestream in seconds with no setup required."
-  ctaAction={{ text: "Launch Zip Captions Free", url: "https://zipcaptions.app", external: true }}
+  ctaAction={{ text: "Launch Free App", url: "https://zipcaptions.app", external: true }}
   schema={zipCaptionsSchema}
 >
+
+  <!-- Zip Captions at a Glance Fact Block -->
+  <section slot="at-a-glance" aria-labelledby="at-a-glance-heading" class="py-12 sm:py-16 bg-white border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8 max-w-3xl">
+        <h2 id="at-a-glance-heading" class="text-2xl sm:text-3xl font-extrabold font-heading text-midnight tracking-tight">
+          Zip Captions at a Glance
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+          Key facts about Zip Captions (also written ZipCaptions) for educators, IT reviewers, AV teams, and accessibility coordinators.
+        </p>
+      </div>
+
+      <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="p-5 sm:p-6 rounded-2xl bg-alabaster border border-slate-200">
+          <dt class="text-xs font-bold font-mono uppercase tracking-wider text-teal-dark mb-2">What It Is</dt>
+          <dd class="text-sm text-slate-800 leading-relaxed">
+            A free, browser-based live captioning and speech-to-text web application built by Zip Solutions for classrooms, livestreams, churches, clinics, and live events.
+          </dd>
+        </div>
+
+        <div class="p-5 sm:p-6 rounded-2xl bg-alabaster border border-slate-200">
+          <dt class="text-xs font-bold font-mono uppercase tracking-wider text-teal-dark mb-2">Price</dt>
+          <dd class="text-sm text-slate-800 leading-relaxed">
+            $0 free forever for core live captioning, Broadcast/QR viewing, SRT/VTT/TXT exports, and on-device translation. No ads and no mandatory account. Optional Patreon Azure AI tiers ($5–$30 USD/mo) and Enterprise event SLAs ($1,000 CAD Day 1 base).
+          </dd>
+        </div>
+
+        <div class="p-5 sm:p-6 rounded-2xl bg-alabaster border border-slate-200">
+          <dt class="text-xs font-bold font-mono uppercase tracking-wider text-teal-dark mb-2">License &amp; Open Source</dt>
+          <dd class="text-sm text-slate-800 leading-relaxed">
+            Open source under the <a href="https://github.com/jptrsn/zip-captions" target="_blank" rel="noopener noreferrer" class="font-semibold text-amethyst-dark underline">GNU GPL-3.0 license</a> on GitHub, maintained openly by educators and engineers near Montreal, Canada.
+          </dd>
+        </div>
+
+        <div class="p-5 sm:p-6 rounded-2xl bg-alabaster border border-slate-200">
+          <dt class="text-xs font-bold font-mono uppercase tracking-wider text-teal-dark mb-2">Privacy Model</dt>
+          <dd class="text-sm text-slate-800 leading-relaxed">
+            Zero PII collection, zero ad tracking or telemetry, and zero server-side transcript storage. Speech recognition runs via the browser Web Speech API (or optional Azure AI); live translation runs 100% on-device via the Browser Translator API (Chrome 138+ / Edge 148+).
+          </dd>
+        </div>
+
+        <div class="p-5 sm:p-6 rounded-2xl bg-alabaster border border-slate-200">
+          <dt class="text-xs font-bold font-mono uppercase tracking-wider text-teal-dark mb-2">Supported Platforms</dt>
+          <dd class="text-sm text-slate-800 leading-relaxed">
+            Web browser, installable PWA, Android TWA (Google Play), ChromeOS, Windows, macOS, Linux, iOS, OBS Studio (WebSockets / CEA-608), vMix, Elgato Stream Deck (Bitfocus Companion), and free Chrome extensions.
+          </dd>
+        </div>
+
+        <div class="p-5 sm:p-6 rounded-2xl bg-alabaster border border-slate-200">
+          <dt class="text-xs font-bold font-mono uppercase tracking-wider text-teal-dark mb-2">Languages Supported</dt>
+          <dd class="text-sm text-slate-800 leading-relaxed">
+            Multi-language speech recognition and regional dialects (English, French, Spanish, German, Italian, Ukrainian, Portuguese, Indonesian, Polish, Arabic, Mandarin, and more), bilingual Azure AI pairs (en-US + fr-CA, en-US + es-US), and 17 on-device translation target languages.
+          </dd>
+        </div>
+      </dl>
+
+      <div class="mt-6 flex flex-wrap items-center gap-4 text-sm font-semibold">
+        <a href="https://zipcaptions.app" target="_blank" rel="noopener noreferrer" class="text-amethyst-dark hover:underline">
+          Launch Free App (zipcaptions.app) &rarr;
+        </a>
+        <a href="https://help.zipcaptions.app" target="_blank" rel="noopener noreferrer" class="text-teal-dark hover:underline">
+          Documentation &amp; Guides (help.zipcaptions.app) &rarr;
+        </a>
+        <a href="/live-translation" class="text-midnight hover:text-amethyst-dark hover:underline">
+          How On-Device Translation Works &rarr;
+        </a>
+        <a href="/privacy-and-compliance" class="text-teal-dark hover:underline">
+          Privacy &amp; Compliance Guide &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
   
   <!-- Mission & Architecture Overview (Zero Pills) -->
   <div class="bg-gradient-to-br from-slate-900 via-midnight to-slate-950 rounded-3xl p-8 sm:p-12 text-white border border-slate-800 shadow-xl mt-8">
@@ -487,13 +527,66 @@ const faqs = [
       </ul>
       <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4 text-sm font-semibold">
         <a href="https://help.zipcaptions.app" target="_blank" rel="noopener noreferrer" class="text-amethyst hover:text-amethyst-dark inline-flex items-center gap-1">
-          <span>See what is new and get help with Zip Captions &rarr;</span>
+          <span>Documentation &amp; Guides &rarr;</span>
         </a>
         <a href="/pricing" class="text-teal-brand hover:text-teal-dark inline-flex items-center gap-1">
           <span>Check out our Pricing for AI based captions &rarr;</span>
         </a>
       </div>
     </div>
+
+    <!-- Dedicated Solution & Comparison Guides -->
+    <div class="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-sm space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <h2 class="text-2xl font-bold font-heading text-midnight">
+          Dedicated Guides &amp; Honest Comparisons
+        </h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Explore focused setup pages for your workflow or compare Zip Captions side-by-side with other captioning tools.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="/zip-captions-for-classrooms" class="p-5 rounded-2xl bg-slate-50 hover:bg-purple-50/40 border border-slate-200 hover:border-amethyst/50 transition-all group">
+          <h3 class="text-base font-bold font-heading text-midnight group-hover:text-amethyst-dark">For Classrooms</h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Chromebooks, Broadcast desk codes, Lexend font, PiP over slides, and student privacy.</p>
+        </a>
+        <a href="/zip-captions-for-obs-streaming" class="p-5 rounded-2xl bg-slate-50 hover:bg-purple-50/40 border border-slate-200 hover:border-amethyst/50 transition-all group">
+          <h3 class="text-base font-bold font-heading text-midnight group-hover:text-amethyst-dark">For OBS &amp; Streaming</h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">OBS WebSockets, CEA-608 closed captions, church livestreams, and vMix titles.</p>
+        </a>
+        <a href="/zip-captions-for-events" class="p-5 rounded-2xl bg-slate-50 hover:bg-purple-50/40 border border-slate-200 hover:border-amethyst/50 transition-all group">
+          <h3 class="text-base font-bold font-heading text-midnight group-hover:text-amethyst-dark">For Live Events</h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Free QR relays to managed Montreal/Quebec conference captioning and surtitles.</p>
+        </a>
+        <a href="/live-translation" class="p-5 rounded-2xl bg-slate-50 hover:bg-teal-50/50 border border-slate-200 hover:border-teal-brand/60 transition-all group">
+          <h3 class="text-base font-bold font-heading text-midnight group-hover:text-teal-dark">Live Translation</h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">On-device Browser Translator API (Chrome 138+ / Edge 148+) and privacy breakdown.</p>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+        <a href="/web-captioner-alternative" class="p-5 rounded-2xl bg-alabaster hover:bg-white border border-slate-200 hover:border-amethyst/50 transition-all group">
+          <h3 class="text-sm font-bold font-heading text-midnight group-hover:text-amethyst-dark">Free Alternative to Web Captioner &rarr;</h3>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">Feature-by-feature table and quick migration guide for former Web Captioner users.</p>
+        </a>
+        <a href="/zip-captions-vs-google-live-caption" class="p-5 rounded-2xl bg-alabaster hover:bg-white border border-slate-200 hover:border-amethyst/50 transition-all group">
+          <h3 class="text-sm font-bold font-heading text-midnight group-hover:text-amethyst-dark">Zip Captions vs Google Live Caption &rarr;</h3>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">When built-in device media captions fit vs. live microphones, OBS, and room codes.</p>
+        </a>
+        <a href="/zip-captions-vs-zoom-teams-captions" class="p-5 rounded-2xl bg-alabaster hover:bg-white border border-slate-200 hover:border-amethyst/50 transition-all group">
+          <h3 class="text-sm font-bold font-heading text-midnight group-hover:text-amethyst-dark">Zip Captions vs Zoom &amp; Teams Captions &rarr;</h3>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">Meeting software vs. in-person rooms, zero-account classrooms, and live stages.</p>
+        </a>
+      </div>
+    </div>
+
+    <TestimonialStrip
+      locale="en"
+      ids={['katie', 'brian', 'kevin', 'chicago', 'mia', 'tracey']}
+      heading="Real Quotes from Educators, AV Teams & Streamers"
+      subheading="See how schools, houses of worship, and broadcasters rely on Zip Captions every week."
+    />
 
     <!-- Sector Use Cases & Free Printable Resources Grid (Zero Pills) -->
     <div class="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-sm space-y-6">

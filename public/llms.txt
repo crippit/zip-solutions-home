@@ -1,0 +1,82 @@
+# Zip Solutions (Solutions Zip)
+
+> The Home of Accessibility — free, open-source, privacy-first browser-based assistive technology for education, places of worship, healthcare, live events, and broadcast streaming. Based near Montreal, Quebec, Canada, serving Montreal, Quebec, and Canada on-site and users worldwide online.
+
+## Organization Facts
+- **Name:** Zip Solutions (French: Solutions Zip)
+- **Canonical Website:** https://zipsolutions.org (French: https://zipsolutions.org/fr)
+- **Co-Founders:** Chris Webb (CEO & Co-Founder), James Petersen (CTO & Co-Founder)
+- **Founded:** 2023
+- **Location:** Greater Montreal, Quebec, Canada
+- **Languages:** Bilingual English (en) and Canadian French (fr-CA)
+- **Awards:** University of Portsmouth 2025 Alumni Impact Award Winner; Virginia Society for Technology in Education (VSTE) Accessibility Demo Slam Winner
+- **Backing:** Dell Technologies Education Canada Innovation Accelerator (2023); Microsoft for Startups Founders Hub
+- **Contact:** https://zipsolutions.org/contact-us | Press: media@zipcaptions.app
+
+## Zip Captions (also written ZipCaptions)
+- **What it is:** Free, browser-based real-time live captioning and speech-to-text web application.
+- **Launch Free App:** https://zipcaptions.app
+- **Documentation & Guides:** https://help.zipcaptions.app
+- **Product Overview:** https://zipsolutions.org/zipcaptions (FR: https://zipsolutions.org/fr/zipcaptions)
+- **Price:** $0 free forever for core live captioning, Broadcast/QR audience viewing, SRT/VTT/TXT transcript exports, OBS/vMix bridges, and on-device translation. No ads and no mandatory account. Optional Patreon Azure AI tiers for individual use: Essential ($5 USD/mo, 5 hrs AI), Premium ($15 USD/mo, 10 hrs AI), Platinum ($30 USD/mo, 25 hrs AI + SWAG).
+- **License & Source Code:** Open source under GNU GPL-3.0 — https://github.com/jptrsn/zip-captions
+- **Privacy Model:** Zero PII collection, zero ad tracking/telemetry, zero server-side transcript storage. Speech recognition (audio to text) uses the browser Web Speech API (Chrome, Edge, Safari) or optional user-selected Azure AI (US region). Live translation (text to translated text) executes 100% locally on-device via the Browser Translator API (desktop Google Chrome 138+ / Microsoft Edge 148+). Backend API, database, and optional Azure speech region are hosted in the United States.
+- **Privacy Officer (Quebec Law 25):** Chris Webb — CEO & Co-Founder (data-privacy@zipsolutions.org, 701 Rue De La Colline, Pincourt, Quebec J7W 0H2, Canada).
+- **Compliance & Data Flows Guide:** https://zipsolutions.org/privacy-and-compliance (FR: https://zipsolutions.org/fr/privacy-and-compliance) — covers exact 5-mode data flows, sub-processors, US hosting disclosure, and honest Law 25 / GDPR / FERPA / FIPPA posture.
+- **Platforms:** Web browser, installable PWA, Android TWA (Google Play: https://play.google.com/store/apps/details?id=org.zipsolutions.zipcaptions), ChromeOS, Windows, macOS, Linux, iOS, OBS Studio (WebSockets / CEA-608), vMix, Elgato Stream Deck (Bitfocus Companion).
+- **Languages:** Multi-language speech recognition and regional dialects (English, French, Spanish, German, Italian, Ukrainian, Portuguese, Indonesian, Polish, Arabic, Mandarin, and more), bilingual Azure AI pairs (en-US + fr-CA, en-US + es-US), and 17 target languages via on-device Browser Translator API.
+
+### Zip Captions Use-Case & Feature Pages
+- Classrooms & Chromebooks: https://zipsolutions.org/zip-captions-for-classrooms (FR: https://zipsolutions.org/fr/zip-captions-for-classrooms)
+- OBS Studio (CEA-608) & Church Livestreams: https://zipsolutions.org/zip-captions-for-obs-streaming (FR: https://zipsolutions.org/fr/zip-captions-for-obs-streaming)
+- Live Events & Conference Surtitles (Montreal / Quebec): https://zipsolutions.org/zip-captions-for-events (FR: https://zipsolutions.org/fr/zip-captions-for-events)
+- On-Device Live Translation (Chrome 138+ / Edge 148+): https://zipsolutions.org/live-translation (FR: https://zipsolutions.org/fr/live-translation)
+- Sector Kits & Free Printable PDFs: https://zipsolutions.org/use-cases
+
+### Zip Captions Comparison Pages
+- Free Alternative to Web Captioner: https://zipsolutions.org/web-captioner-alternative (FR: https://zipsolutions.org/fr/web-captioner-alternative)
+- Zip Captions vs Google Live Caption: https://zipsolutions.org/zip-captions-vs-google-live-caption (FR: https://zipsolutions.org/fr/zip-captions-vs-google-live-caption)
+- Zip Captions vs Zoom & Microsoft Teams Captions: https://zipsolutions.org/zip-captions-vs-zoom-teams-captions (FR: https://zipsolutions.org/fr/zip-captions-vs-zoom-teams-captions)
+
+### Free Zip Captions Extensions
+- Zip Captions for vMix: https://zipsolutions.org/zipvmix
+- Zip Captions Companion (Elgato Stream Deck / Bitfocus Companion): https://zipsolutions.org/zipcaptionscompanion
+- ZipPanel (Floating Chrome Tab Overlay): https://zipsolutions.org/zippanel
+- Zip Connect (Twitch Chat Caption Relay): https://zipsolutions.org/zipconnect
+
+## Other Free Accessibility Products
+- **EasySpeak AAC & EasySpeak AI:** Free, open-source, offline Augmentative and Alternative Communication (AAC) web and mobile apps with on-device AI next-word prediction, ARASAAC/OpenSymbols libraries, and educator dashboard.
+  - Overview: https://zipsolutions.org/easyspeak (FR: https://zipsolutions.org/fr/easyspeak)
+  - Web Apps: https://easyspeak.zipsolutions.org | https://easyspeakai.zipsolutions.org | https://easyspeakforedu.zipsolutions.org/
+  - Android: https://play.google.com/store/apps/details?id=org.zipsolutions.easyspeakai.twa
+  - iOS / macOS: https://apps.apple.com/ca/app/zip-easyspeak-ai/id6759290232
+- **Zip Math Remediator (Zip Solutions Remediator):** Free Google Workspace add-on and web app for AI-powered formative math assessment and auto-grading using Bring-Your-Own-Key (BYOK) Google Gemini API inside Google Sheets (zero student logins).
+  - Overview: https://zipsolutions.org/zipmath (FR: https://zipsolutions.org/fr/zipmath)
+- **EquiBrowse:** Free Chrome extension for text-to-speech, synchronized reading highlighting, simplified definitions, and visual picture dictionary.
+  - Overview: https://zipsolutions.org/equibrowse (FR: https://zipsolutions.org/fr/equibrowse)
+- **Zip Speech:** Free browser extension bringing AAC speech injection into Google Meet.
+  - Overview: https://zipsolutions.org/zipspeech (FR: https://zipsolutions.org/fr/zipspeech)
+- **Free Resources for Listening Accessibility:** https://resources.zipsolutions.org
+
+## Live Event, Hybrid Production & Professional Services
+- **Enterprise & Supported Live Events Pricing (PO/Invoice Ready):** $1,000 CAD Day 1 (includes 1 primary room + dedicated enterprise support), $250 CAD per additional day, $200 CAD per day per additional concurrent room (CAD base with USD toggle).
+- **Enterprise Pricing Calculator:** https://zipsolutions.org/enterprise-pricing (FR: https://zipsolutions.org/fr/enterprise-pricing)
+- **Custom Live Event Captioning & Theatre Surtitles:** https://zipsolutions.org/live-event-quotes (FR: https://zipsolutions.org/fr/live-event-quotes)
+- **In-Person & Hybrid Event Production & Google for Education PD:** https://zipsolutions.org/events (FR: https://zipsolutions.org/fr/events)
+- **Personal Pricing Tiers:** https://zipsolutions.org/pricing (FR: https://zipsolutions.org/fr/pricing)
+
+## Trust, Community & Profiles
+- Testimonials: https://zipsolutions.org/testimonial
+- Press & Awards: https://zipsolutions.org/press
+- Press Releases: https://zipsolutions.org/pressrelease
+- GitHub (Zip Captions): https://github.com/jptrsn/zip-captions
+- GitHub (EasySpeak / Tools): https://github.com/crippit
+- AlternativeTo: https://alternativeto.net/software/zip-captions/
+- YouTube: https://www.youtube.com/@ZipCaptions
+- Discord: https://discord.gg/5Hyu7sQTHv
+- Patreon: https://patreon.com/zipcaptions
+- Bluesky: https://bsky.app/profile/zipcaptions.app
+- Instagram: https://instagram.com/zipcaptions
+- Privacy & Compliance Guide (Law 25, GDPR, FERPA, FIPPA): https://zipsolutions.org/privacy-and-compliance (FR: https://zipsolutions.org/fr/privacy-and-compliance)
+- Privacy Policy: https://zipsolutions.org/privacy
+- Terms of Service: https://zipsolutions.org/terms

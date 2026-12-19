@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildZipCaptionsSchema } from '../../lib/schema';
 
 const homeSchema = [
   {
@@ -19,51 +20,11 @@ const homeSchema = [
       "@id": "https://zipsolutions.org/#organization"
     }
   },
-  {
-    "@type": "SoftwareApplication",
-    "@id": "https://zipsolutions.org/#zipcaptions",
-    "name": "Zip Captions",
-    "url": "https://zipcaptions.app",
-    "applicationCategory": "EducationalApplication, UtilitiesApplication, MultimediaApplication",
-    "operatingSystem": "All (Web Browser, Windows, macOS, Linux, ChromeOS, iOS, Android)",
-    "publisher": {
-      "@id": "https://zipsolutions.org/#organization"
-    },
-    "offers": [
-      {
-        "@type": "Offer",
-        "name": "Forfait Régulier — Sous-titrage en direct sur navigateur (Gratuit pour toujours)",
-        "price": "0.00",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock",
-        "url": "https://zipcaptions.app"
-      },
-      {
-        "@type": "Offer",
-        "name": "Forfait Essentiel — 5 heures/mois de sous-titrage IA",
-        "price": "5.00",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock",
-        "url": "https://zipsolutions.org/fr/pricing"
-      },
-      {
-        "@type": "Offer",
-        "name": "Forfait Premium — 10 heures/mois de sous-titrage IA",
-        "price": "15.00",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock",
-        "url": "https://zipsolutions.org/fr/pricing"
-      },
-      {
-        "@type": "Offer",
-        "name": "Forfait Platine — 25 heures/mois de sous-titrage IA + Articles exclusifs",
-        "price": "30.00",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock",
-        "url": "https://zipsolutions.org/fr/pricing"
-      }
-    ]
-  }
+  buildZipCaptionsSchema({
+    pageUrl: 'https://zipsolutions.org/fr',
+    locale: 'fr',
+    includePaidTiers: true,
+  })
 ];
 
 const features = [

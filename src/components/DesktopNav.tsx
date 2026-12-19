@@ -38,8 +38,16 @@ export function DesktopNav({ currentPath, isFr }: DesktopNavProps) {
     "/live-event-quotes",
   ].includes(normalizedPath);
   const isZipCaptionsActive =
-    normalizedPath === "/zipcaptions" ||
-    normalizedPath.startsWith("/use-cases");
+    [
+      "/zipcaptions",
+      "/zip-captions-for-classrooms",
+      "/zip-captions-for-obs-streaming",
+      "/zip-captions-for-events",
+      "/live-translation",
+      "/web-captioner-alternative",
+      "/zip-captions-vs-google-live-caption",
+      "/zip-captions-vs-zoom-teams-captions",
+    ].includes(normalizedPath) || normalizedPath.startsWith("/use-cases");
   const isPricingActive =
     normalizedPath === "/pricing" || normalizedPath === "/enterprise-pricing";
   const isAboutActive = [
@@ -50,6 +58,7 @@ export function DesktopNav({ currentPath, isFr }: DesktopNavProps) {
     "/press",
     "/pressrelease",
     "/privacy",
+    "/privacy-and-compliance",
     "/terms",
     "/cookies",
   ].includes(normalizedPath);
@@ -218,8 +227,85 @@ export function DesktopNav({ currentPath, isFr }: DesktopNavProps) {
               rel="noopener noreferrer"
               className="flex items-center justify-between font-semibold text-teal-brand hover:text-teal-dark focus:text-teal-dark"
             >
-              <span>{isFr ? "Lancer l'application" : "Launch Web App"}</span>
+              <span>{isFr ? "Lancer l'application gratuite" : "Launch Free App"}</span>
               <ExternalLink className="w-3.5 h-3.5 text-teal-brand" />
+            </a>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <a
+              href="https://help.zipcaptions.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between text-xs text-slate-700 hover:text-teal-brand focus:text-teal-brand"
+            >
+              <span>{isFr ? "Documentation et guides" : "Documentation & Guides"}</span>
+              <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
+            </a>
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+
+          <DropdownMenuLabel>
+            {isFr ? "Guides dédiés" : "Use-Case Guides"}
+          </DropdownMenuLabel>
+          <DropdownMenuItem asChild>
+            <a
+              href={l("/zip-captions-for-classrooms")}
+              className="text-xs text-slate-700 hover:text-teal-brand focus:text-teal-brand"
+            >
+              {isFr ? "Pour les classes et Chromebooks" : "For Classrooms & Chromebooks"}
+            </a>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <a
+              href={l("/zip-captions-for-obs-streaming")}
+              className="text-xs text-slate-700 hover:text-teal-brand focus:text-teal-brand"
+            >
+              {isFr ? "Pour OBS Studio et églises" : "For OBS Studio & Streaming"}
+            </a>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <a
+              href={l("/zip-captions-for-events")}
+              className="text-xs text-slate-700 hover:text-teal-brand focus:text-teal-brand"
+            >
+              {isFr ? "Pour événements et surtitrage" : "For Events & Surtitles"}
+            </a>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <a
+              href={l("/live-translation")}
+              className="text-xs text-slate-700 hover:text-teal-brand focus:text-teal-brand"
+            >
+              {isFr ? "Traduction en direct sur appareil" : "On-Device Live Translation"}
+            </a>
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+
+          <DropdownMenuLabel>
+            {isFr ? "Comparatifs honnêtes" : "Comparisons"}
+          </DropdownMenuLabel>
+          <DropdownMenuItem asChild>
+            <a
+              href={l("/web-captioner-alternative")}
+              className="text-xs text-slate-600 hover:text-teal-brand focus:text-teal-brand"
+            >
+              {isFr ? "Alternative à Web Captioner" : "Web Captioner Alternative"}
+            </a>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <a
+              href={l("/zip-captions-vs-google-live-caption")}
+              className="text-xs text-slate-600 hover:text-teal-brand focus:text-teal-brand"
+            >
+              {isFr ? "vs Google Live Caption" : "vs Google Live Caption"}
+            </a>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <a
+              href={l("/zip-captions-vs-zoom-teams-captions")}
+              className="text-xs text-slate-600 hover:text-teal-brand focus:text-teal-brand"
+            >
+              {isFr ? "vs Zoom et Teams" : "vs Zoom & Teams Captions"}
             </a>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
@@ -235,46 +321,11 @@ export function DesktopNav({ currentPath, isFr }: DesktopNavProps) {
               {isFr ? "Tous les secteurs et affiches" : "All Sectors & Printables"}
             </a>
           </DropdownMenuItem>
-          <DropdownMenuItem asChild>
-            <a
-              href={l("/use-cases/education")}
-              className="text-xs text-slate-600 hover:text-teal-brand focus:text-teal-brand"
-            >
-              {isFr ? "Éducation et salles de classe" : "Education & Classrooms"}
-            </a>
-          </DropdownMenuItem>
-          <DropdownMenuItem asChild>
-            <a
-              href={l("/use-cases/live-events")}
-              className="text-xs text-slate-600 hover:text-teal-brand focus:text-teal-brand"
-            >
-              {isFr ? "Événements et conférences" : "Live Events & Conferences"}
-            </a>
-          </DropdownMenuItem>
-          <DropdownMenuItem asChild>
-            <a
-              href={l("/use-cases/places-of-worship")}
-              className="text-xs text-slate-600 hover:text-teal-brand focus:text-teal-brand"
-            >
-              {isFr ? "Lieux de culte et santé" : "Places of Worship & Healthcare"}
-            </a>
-          </DropdownMenuItem>
           <DropdownMenuSeparator />
 
           <DropdownMenuLabel>
-            {isFr ? "Documentation et communauté" : "Docs & Community"}
+            {isFr ? "Communauté" : "Community"}
           </DropdownMenuLabel>
-          <DropdownMenuItem asChild>
-            <a
-              href="https://help.zipcaptions.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between"
-            >
-              <span>{isFr ? "Centre d'aide" : "Help Center"}</span>
-              <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
-            </a>
-          </DropdownMenuItem>
           <DropdownMenuItem asChild>
             <a
               href="https://discord.gg/5Hyu7sQTHv"
@@ -397,6 +448,11 @@ export function DesktopNav({ currentPath, isFr }: DesktopNavProps) {
           <DropdownMenuItem asChild>
             <a href={l("/privacy")}>
               {isFr ? "Politique de confidentialité" : "Privacy Policy"}
+            </a>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <a href={l("/privacy-and-compliance")}>
+              {isFr ? "Confidentialité et conformité" : "Privacy & Compliance"}
             </a>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>

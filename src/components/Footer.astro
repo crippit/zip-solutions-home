@@ -77,6 +77,16 @@ const currentYear = new Date().getFullYear();
             </a>
           </li>
           <li>
+            <a href={l('/live-translation')} class="text-slate-400 hover:text-white transition-colors">
+              {isFr ? "Traduction en direct" : "On-Device Live Translation"}
+            </a>
+          </li>
+          <li>
+            <a href={l('/web-captioner-alternative')} class="text-slate-400 hover:text-white transition-colors">
+              {isFr ? "Alternative à Web Captioner" : "Web Captioner Alternative"}
+            </a>
+          </li>
+          <li>
             <a href={l('/use-cases')} class="text-slate-400 hover:text-white transition-colors">
               {isFr ? "Secteurs et affiches gratuites" : "Sector Use Cases & Printables"}
             </a>
@@ -191,7 +201,7 @@ const currentYear = new Date().getFullYear();
         <ul class="space-y-2.5 text-sm">
           <li>
             <a href="https://zipcaptions.app" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white transition-colors">
-              {isFr ? "Lancer Zip Captions ↗" : "Launch ZipCaptions ↗"}
+              {isFr ? "Lancer l'application gratuite ↗" : "Launch Free App ↗"}
             </a>
           </li>
           <li>
@@ -206,7 +216,7 @@ const currentYear = new Date().getFullYear();
           </li>
           <li>
             <a href="https://help.zipcaptions.app" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white transition-colors">
-              {isFr ? "Aide et documentation ↗" : "Help & Docs ↗"}
+              {isFr ? "Documentation et guides ↗" : "Documentation & Guides ↗"}
             </a>
           </li>
           <li>
@@ -217,6 +227,11 @@ const currentYear = new Date().getFullYear();
           <li>
             <a href={l('/privacy')} class="text-slate-400 hover:text-white transition-colors">
               {isFr ? "Politique de confidentialité" : "Privacy Policy"}
+            </a>
+          </li>
+          <li>
+            <a href={l('/privacy-and-compliance')} class="text-slate-400 hover:text-white transition-colors">
+              {isFr ? "Confidentialité et conformité" : "Privacy & Compliance"}
             </a>
           </li>
           <li>

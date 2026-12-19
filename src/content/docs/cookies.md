@@ -6,7 +6,7 @@ sidebar: false
 
 ## Cookie Policy
 
-Please read this cookie policy ("cookie policy", "policy") carefully before using this website ("website", "service") operated by ZipCaptions ("us", "we", "our").
+Please read this cookie policy ("cookie policy", "policy") carefully before using this website ("website", "service") operated by Zip Solutions (makers of Zip Captions) ("us", "we", "our").
 
 ### What are cookies?
 Cookies are simple text files that are stored on your computer or mobile device by a website's server. Each cookie is unique to your web browser. It will contain some anonymous information such as a unique identifier, website's domain name, and some digits and numbers.

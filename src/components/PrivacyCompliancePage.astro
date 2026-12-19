@@ -1,0 +1,314 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ComparisonTable from './ComparisonTable.astro';
+import FaqSection from './FaqSection.astro';
+import type { PrivacyComplianceData } from '../data/privacyComplianceData';
+import { buildZipCaptionsSchema, ZIP_CAPTIONS_APP_URL, ZIP_CAPTIONS_HELP_URL } from '../lib/schema';
+
+interface Props {
+  data: PrivacyComplianceData;
+  locale: 'en' | 'fr';
+}
+
+const { data, locale } = Astro.props;
+const isFr = locale === 'fr';
+const basePrefix = isFr ? '/fr' : '';
+const pageUrl = `https://zipsolutions.org${basePrefix}/privacy-and-compliance`;
+
+const schemaItems = [
+  {
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: data.seoTitle,
+    description: data.description,
+    dateModified: '2026-12-18',
+    inLanguage: isFr ? 'fr-CA' : 'en-US',
+    isPartOf: {
+      '@id': 'https://zipsolutions.org/#website',
+    },
+    about: {
+      '@id': 'https://zipsolutions.org/#organization',
+    },
+  },
+  buildZipCaptionsSchema({
+    pageUrl,
+    locale,
+    description: data.description,
+  }),
+];
+---
+
+<BaseLayout
+  title={data.seoTitle}
+  description={data.description}
+  faqs={data.faqs}
+  schema={schemaItems}
+>
+  <Fragment slot="head">
+    <meta name="keywords" content={data.keywords} />
+  </Fragment>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-white via-slate-50 to-alabaster border-b border-slate-200/80 pt-14 sm:pt-20 pb-14 sm:pb-18 px-4 sm:px-6 lg:px-8">
+    <div class="iso-dots iso-mask-hero parallax-hero-bg absolute inset-x-0 -top-12 -bottom-4 pointer-events-none" aria-hidden="true"></div>
+    <div class="relative z-10 max-w-4xl mx-auto text-center">
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-midnight font-heading leading-tight">
+        {data.title}
+      </h1>
+      <p class="mt-5 text-base sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+        {data.description}
+      </p>
+      <p class="mt-4 text-xs font-mono font-bold text-slate-600">
+        {data.lastUpdatedLabel}: {data.lastUpdatedDate}
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+        <a
+          href={ZIP_CAPTIONS_APP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl font-heading font-bold text-sm sm:text-base bg-amethyst hover:bg-amethyst-dark text-white shadow-md hover:shadow-lg transition-all"
+        >
+          <span>{isFr ? 'Lancer l’application gratuite' : 'Launch Free App'}</span>
+          <svg aria-hidden="true" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+        <a
+          href={ZIP_CAPTIONS_HELP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl font-heading font-bold text-sm sm:text-base bg-white hover:bg-slate-100 text-midnight border border-slate-300 shadow-sm transition-all"
+        >
+          <span>{isFr ? 'Documentation et guides' : 'Documentation & Guides'}</span>
+          <svg aria-hidden="true" class="w-4 h-4 text-teal-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Technical Disclosure Note -->
+    <section class="py-10 border-b border-slate-200/80">
+      <div class="rounded-2xl bg-slate-100 border border-slate-300 p-5 sm:p-6 text-sm text-slate-800 leading-relaxed max-w-4xl">
+        {data.disclaimer}
+      </div>
+    </section>
+
+    <!-- Named Privacy Officer & Regional Contacts -->
+    <section class="py-12 sm:py-16 border-b border-slate-200/80">
+      <h2 class="text-2xl sm:text-3xl font-extrabold font-heading text-midnight tracking-tight mb-8">
+        {data.contactsTitle}
+      </h2>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-sm p-7 sm:p-8 space-y-3">
+          <h3 class="text-lg font-bold font-heading text-midnight">
+            {data.privacyOfficer.heading}
+          </h3>
+          <p class="text-xl font-extrabold font-heading text-teal-dark">
+            {data.privacyOfficer.name}
+          </p>
+          <p class="text-sm font-semibold text-slate-700">
+            {data.privacyOfficer.role}
+          </p>
+          <p class="text-sm text-slate-700">
+            <a href={`mailto:${data.privacyOfficer.email}`} class="font-mono font-bold text-amethyst-dark underline">
+              {data.privacyOfficer.email}
+            </a>
+          </p>
+          <p class="text-xs sm:text-sm text-slate-600">
+            {data.privacyOfficer.address}
+          </p>
+          <p class="text-sm text-slate-600 leading-relaxed pt-2 border-t border-slate-100">
+            {data.privacyOfficer.lawNote}
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 shadow-sm p-7 sm:p-8 space-y-3">
+          <h3 class="text-lg font-bold font-heading text-midnight">
+            {data.ukRep.heading}
+          </h3>
+          <p class="text-xl font-extrabold font-heading text-midnight">
+            {data.ukRep.name}
+          </p>
+          <p class="text-sm font-semibold text-slate-700">
+            {data.ukRep.role}
+          </p>
+          <p class="text-sm text-slate-700">
+            <a href={`mailto:${data.ukRep.email}`} class="font-mono font-bold text-amethyst-dark underline">
+              {data.ukRep.email}
+            </a>
+          </p>
+          <p class="text-xs sm:text-sm text-slate-600">
+            {data.ukRep.address}
+          </p>
+        </div>
+      </div>
+
+      <!-- Hosting Region Disclosure -->
+      <div class="mt-6 rounded-3xl bg-midnight text-white border border-slate-800 p-7 sm:p-8 space-y-2.5">
+        <h3 class="text-lg sm:text-xl font-bold font-heading text-white">
+          {data.hostingBanner.heading}
+        </h3>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-4xl">
+          {data.hostingBanner.body}
+        </p>
+      </div>
+    </section>
+
+    <!-- 5-Mode Data Flow Table -->
+    <section class="py-12 sm:py-16 border-b border-slate-200/80">
+      <ComparisonTable
+        id="zipcaptions-data-flows"
+        caption={data.dataFlowCaption}
+        columns={data.dataFlowColumns}
+        rows={data.dataFlowRows}
+        highlightColumnIndex={-1}
+        featureColumnLabel={data.dataFlowFeatureLabel}
+      />
+    </section>
+
+    <!-- What Zip Captions Does NOT Do -->
+    <section class="py-12 sm:py-16 border-b border-slate-200/80">
+      <div class="max-w-3xl mb-8">
+        <h2 class="text-2xl sm:text-3xl font-extrabold font-heading text-midnight tracking-tight">
+          {data.doesNotDoTitle}
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+          {data.doesNotDoSubtitle}
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {data.doesNotDoItems.map((item) => (
+          <div class="pt-5 border-t border-slate-200 space-y-2">
+            <h3 class="text-base font-bold font-heading text-midnight">
+              {item.title}
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              {item.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Regulatory Alignment Snapshot -->
+    <section class="py-12 sm:py-16 border-b border-slate-200/80">
+      <div class="max-w-3xl mb-8">
+        <h2 class="text-2xl sm:text-3xl font-extrabold font-heading text-midnight tracking-tight">
+          {data.frameworksTitle}
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+          {data.frameworksSubtitle}
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {data.frameworks.map((fw) => (
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-7 space-y-3">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-xl font-bold font-heading text-midnight">
+                {fw.name}
+              </h3>
+              <span class="text-xs font-mono font-bold text-teal-dark">
+                {fw.status}
+              </span>
+            </div>
+            <p class="text-sm text-slate-800 leading-relaxed">
+              {fw.summary}
+            </p>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed pt-3 border-t border-slate-100">
+              {fw.notes}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Sub-Processors Table -->
+    <section class="py-12 sm:py-16 border-b border-slate-200/80">
+      <ComparisonTable
+        id="zipcaptions-sub-processors"
+        caption={data.subProcessorsCaption}
+        columns={data.subProcessorsColumns}
+        rows={data.subProcessorsRows}
+        highlightColumnIndex={-1}
+        featureColumnLabel={data.subProcessorsFeatureLabel}
+      />
+    </section>
+
+    <!-- Account Deletion, Retention & School DPA Requests -->
+    <section class="py-12 sm:py-16 border-b border-slate-200/80">
+      <div class="max-w-3xl mb-8">
+        <h2 class="text-2xl sm:text-3xl font-extrabold font-heading text-midnight tracking-tight">
+          {data.lifecycleTitle}
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+          {data.lifecycleSubtitle}
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {data.lifecycleItems.map((item) => (
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-7 space-y-2">
+            <h3 class="text-lg font-bold font-heading text-midnight">
+              {item.title}
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              {item.body}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-4 text-sm font-semibold">
+        <a href={`${basePrefix}/privacy`} class="text-amethyst-dark hover:underline">
+          {isFr ? 'Lire la politique de confidentialité complète →' : 'Read Full Privacy Policy →'}
+        </a>
+        <a href={`${basePrefix}/cookies`} class="text-teal-dark hover:underline">
+          {isFr ? 'Politique des témoins (cookies) →' : 'Cookie Policy →'}
+        </a>
+        <a href={`${basePrefix}/contact-us`} class="text-midnight hover:text-amethyst-dark hover:underline">
+          {isFr ? 'Demander une entente DPA / info EFVP →' : 'Request School DPA / PIA Info →'}
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- FAQs -->
+  <FaqSection
+    faqs={data.faqs}
+    title={isFr ? 'Questions fréquentes sur la confidentialité et la conformité' : 'Privacy & Compliance FAQ'}
+    groupName={`faq-privacy-compliance-${locale}`}
+  />
+
+  <!-- Bottom CTA Banner -->
+  <section class="parallax-scope relative overflow-hidden py-16 bg-midnight text-white">
+    <div class="iso-dots-dark iso-mask-cta parallax-slow absolute inset-x-0 -inset-y-8 pointer-events-none" aria-hidden="true"></div>
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+      <h2 class="text-2xl sm:text-4xl font-extrabold font-heading text-white">
+        {data.ctaTitle}
+      </h2>
+      <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
+        {data.ctaDescription}
+      </p>
+      <div class="pt-2 flex flex-wrap justify-center gap-4">
+        <a
+          href="mailto:data-privacy@zipsolutions.org"
+          class="px-7 py-3.5 rounded-2xl font-heading font-bold text-sm sm:text-base text-midnight bg-white hover:bg-alabaster shadow-lg transition-all"
+        >
+          data-privacy@zipsolutions.org
+        </a>
+        <a
+          href={ZIP_CAPTIONS_APP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-7 py-3.5 rounded-2xl font-heading font-bold text-sm sm:text-base text-white border border-slate-500 hover:bg-slate-800 transition-all"
+        >
+          {isFr ? 'Lancer l’application gratuite' : 'Launch Free App'}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

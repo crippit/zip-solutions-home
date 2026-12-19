@@ -4,12 +4,20 @@ import type { APIRoute } from 'astro';
 export const GET: APIRoute = async ({ site }) => {
   const baseUrl = site ? site.toString().replace(/\/$/, '') : 'https://zipsolutions.org';
   const docs = await getCollection('docs');
-  const lastmod = '2026-10-21';
+  const lastmod = '2026-12-18';
 
   const bilingualStaticPages = [
     '',
     'products',
     'zipcaptions',
+    'zip-captions-for-classrooms',
+    'zip-captions-for-obs-streaming',
+    'zip-captions-for-events',
+    'live-translation',
+    'web-captioner-alternative',
+    'zip-captions-vs-google-live-caption',
+    'zip-captions-vs-zoom-teams-captions',
+    'privacy-and-compliance',
     'use-cases',
     'use-cases/education',
     'use-cases/places-of-worship',
@@ -54,7 +62,23 @@ export const GET: APIRoute = async ({ site }) => {
     const enUrl = formatUrl(enSlug);
     const frUrl = formatUrl(frSlug);
     const isHome = enSlug === '';
-    const isPriorityProduct = ['products', 'zipcaptions', 'use-cases', 'easyspeak', 'zipmath', 'live-event-quotes', 'events'].includes(enSlug) || enSlug.startsWith('use-cases/');
+    const isPriorityProduct = [
+      'products',
+      'zipcaptions',
+      'zip-captions-for-classrooms',
+      'zip-captions-for-obs-streaming',
+      'zip-captions-for-events',
+      'live-translation',
+      'web-captioner-alternative',
+      'zip-captions-vs-google-live-caption',
+      'zip-captions-vs-zoom-teams-captions',
+      'privacy-and-compliance',
+      'use-cases',
+      'easyspeak',
+      'zipmath',
+      'live-event-quotes',
+      'events',
+    ].includes(enSlug) || enSlug.startsWith('use-cases/');
     const priority = isHome ? '1.0' : isPriorityProduct ? '0.9' : '0.8';
     const changefreq = isHome ? 'daily' : 'weekly';
 

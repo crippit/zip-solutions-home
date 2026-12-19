@@ -118,7 +118,18 @@ const sectorSchema = [
           rel="noopener noreferrer"
           class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-heading font-bold text-sm sm:text-base bg-amethyst hover:bg-amethyst-dark text-white shadow-md transition-all"
         >
-          <span>{isFr ? 'Lancer Zip Captions gratuitement' : 'Launch Zip Captions Free'}</span>
+          <span>{isFr ? 'Lancer l’application gratuite' : 'Launch Free App'}</span>
+          <svg aria-hidden="true" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+        <a
+          href="https://help.zipcaptions.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-heading font-bold text-sm sm:text-base bg-white hover:bg-slate-100 text-teal-dark border border-teal-200 shadow-xs transition-all"
+        >
+          <span>{isFr ? 'Documentation et guides' : 'Documentation & Guides'}</span>
           <svg aria-hidden="true" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
           </svg>
@@ -675,7 +686,15 @@ const sectorSchema = [
           rel="noopener noreferrer"
           class="px-7 py-3.5 rounded-xl font-heading font-bold text-sm sm:text-base text-midnight bg-white hover:bg-alabaster shadow-md transition-all"
         >
-          {isFr ? 'Lancer Zip Captions gratuitement' : 'Launch Zip Captions Free'}
+          {isFr ? 'Lancer l’application gratuite' : 'Launch Free App'}
+        </a>
+        <a
+          href="https://help.zipcaptions.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-7 py-3.5 rounded-xl font-heading font-bold text-sm sm:text-base text-white border border-slate-500 hover:bg-slate-800 transition-all"
+        >
+          {isFr ? 'Documentation et guides' : 'Documentation & Guides'}
         </a>
         <a
           href={`${basePrefix}/contact-us`}

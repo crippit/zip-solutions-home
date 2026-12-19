@@ -149,6 +149,9 @@ const softwareSchema = schema || {
     </div>
   </section>
 
+  <!-- Optional At-a-Glance Fact Block -->
+  <slot name="at-a-glance" />
+
   <!-- Key Capabilities Grid -->
   {capabilities.length > 0 && (
     <section class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

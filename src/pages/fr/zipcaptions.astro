@@ -1,113 +1,106 @@
 ---
 import ProductLayout from '../../layouts/ProductLayout.astro';
+import TestimonialStrip from '../../components/TestimonialStrip.astro';
+import { buildZipCaptionsSchema } from '../../lib/schema';
 
-const zipCaptionsSchema = {
-  "@type": "SoftwareApplication",
-  "name": "Zip Captions",
-  "description": "Sous-titrage en direct gratuit et basé sur navigateur pour les salles de classe, les lieux de culte, les conférences et la diffusion en direct.",
-  "applicationCategory": "EducationalApplication, UtilitiesApplication, MultimediaApplication",
-  "operatingSystem": "All (Web, Windows, macOS, Linux, ChromeOS, iOS, Android)",
-  "url": "https://zipsolutions.org/fr/zipcaptions",
-  "award": [
-    "Lauréat de l'Alumni Impact Award 2025 de l'Université de Portsmouth",
-    "Gagnant du Demo Slam Accessibilité de la Virginia Society for Technology in Education (VSTE)"
-  ],
-  "funder": [
-    {
-      "@type": "Organization",
-      "name": "Dell Technologies Education Canada Innovation Accelerator"
-    },
-    {
-      "@type": "Organization",
-      "name": "Microsoft for Startups Founders Hub"
+const zipCaptionsSchema = [
+  buildZipCaptionsSchema({
+    pageUrl: 'https://zipsolutions.org/fr/zipcaptions',
+    locale: 'fr',
+    includePaidTiers: true,
+    extra: {
+      award: [
+        "Lauréat de l'Alumni Impact Award 2025 de l'Université de Portsmouth",
+        "Gagnant du Demo Slam Accessibilité de la Virginia Society for Technology in Education (VSTE)"
+      ],
+      funder: [
+        {
+          "@type": "Organization",
+          "name": "Dell Technologies Education Canada Innovation Accelerator"
+        },
+        {
+          "@type": "Organization",
+          "name": "Microsoft for Startups Founders Hub"
+        }
+      ],
+      aggregateRating: {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": 3,
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      review: [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Dr. Brian Friedlander"
+          },
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5",
+            "worstRating": "1"
+          },
+          "reviewBody": "ZipCaptions est un outil de sous-titrage gratuit qui s'avère particulièrement précieux pour les élèves ayant des troubles d'apprentissage du langage, des difficultés de traitement auditif ou une déficience auditive."
+        },
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Tracey Green"
+          },
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5",
+            "worstRating": "1"
+          },
+          "reviewBody": "Pour les personnes malentendantes, cela donne du pouvoir. Cela favorise l'autonomie et l'indépendance, évitant d'avoir à demander de l'aide constamment."
+        },
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Kevin Bouwman"
+          },
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5",
+            "worstRating": "1"
+          },
+          "reviewBody": "Zip Captions facilite grandement l'ajout de sous-titres ouverts en direct à nos diffusions de culte pour le web et notre chaîne câblée."
+        }
+      ]
     }
-  ],
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5",
-    "reviewCount": 3,
-    "bestRating": "5",
-    "worstRating": "1"
+  }),
+  {
+    "@type": "VideoObject",
+    "name": "Diffuser des sous-titres en direct partout avec Zip Captions",
+    "description": "Comment diffuser des sous-titres en temps réel sur téléphones, tablettes et ordinateurs portables à l'aide de codes de salle permanents dans Zip Captions.",
+    "thumbnailUrl": "https://i.ytimg.com/vi/OXpaiEtECmI/hqdefault.jpg",
+    "uploadDate": "2024-06-01",
+    "embedUrl": "https://www.youtube.com/embed/OXpaiEtECmI"
   },
-  "review": [
-    {
-      "@type": "Review",
-      "author": {
-        "@type": "Person",
-        "name": "Dr. Brian Friedlander"
-      },
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "reviewBody": "ZipCaptions est un outil de sous-titrage gratuit qui s'avère particulièrement précieux pour les élèves ayant des troubles d'apprentissage du langage, des difficultés de traitement auditif ou une déficience auditive."
-    },
-    {
-      "@type": "Review",
-      "author": {
-        "@type": "Person",
-        "name": "Tracey Green"
-      },
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "reviewBody": "Pour les personnes malentendantes, cela donne du pouvoir. Cela favorise l'autonomie et l'indépendance, évitant d'avoir à demander de l'aide constamment."
-    },
-    {
-      "@type": "Review",
-      "author": {
-        "@type": "Person",
-        "name": "Kevin Bouwman"
-      },
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "reviewBody": "Zip Captions facilite grandement l'ajout de sous-titres ouverts en direct à nos diffusions de culte pour le web et notre chaîne câblée."
-    }
-  ],
-  "offers": [
-    {
-      "@type": "Offer",
-      "name": "Forfait Standard — Sous-titrage en direct sur navigateur (Gratuit pour toujours)",
-      "price": "0.00",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock",
-      "url": "https://zipcaptions.app"
-    },
-    {
-      "@type": "Offer",
-      "name": "Forfait Essentiel — 5 heures/mois de sous-titrage IA",
-      "price": "5.00",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock",
-      "url": "https://zipsolutions.org/fr/pricing"
-    },
-    {
-      "@type": "Offer",
-      "name": "Forfait Premium — 10 heures/mois de sous-titrage IA",
-      "price": "15.00",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock",
-      "url": "https://zipsolutions.org/fr/pricing"
-    },
-    {
-      "@type": "Offer",
-      "name": "Forfait Platine — 25 heures/mois de sous-titrage IA + Articles exclusifs",
-      "price": "30.00",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock",
-      "url": "https://zipsolutions.org/fr/pricing"
-    }
-  ]
-};
+  {
+    "@type": "VideoObject",
+    "name": "Transcrire et exporter en SRT/VTT avec Zip Captions",
+    "description": "Comment transcrire la parole dans votre navigateur et exporter instantanément vos transcriptions aux formats SRT, VTT ou texte brut.",
+    "thumbnailUrl": "https://i.ytimg.com/vi/sF7n1X1oIFY/hqdefault.jpg",
+    "uploadDate": "2024-06-01",
+    "embedUrl": "https://www.youtube.com/embed/sF7n1X1oIFY"
+  },
+  {
+    "@type": "VideoObject",
+    "name": "Streaming en direct avec OBS Studio et Zip Captions",
+    "description": "Comment connecter Zip Captions directement à OBS Studio via WebSockets pour des sous-titres en temps réel sur Twitch et YouTube Live.",
+    "thumbnailUrl": "https://i.ytimg.com/vi/QYz4Brh66YA/hqdefault.jpg",
+    "uploadDate": "2024-06-01",
+    "embedUrl": "https://www.youtube.com/embed/QYz4Brh66YA"
+  }
+];
 
 const capabilities = [
   {
@@ -181,8 +174,8 @@ const faqs = [
   subtitle="Notre solution phare de sous-titrage en direct"
   description="Outil de sous-titrage en direct gratuit, privé et sans installation dans votre navigateur web. Transcription vocale en temps réel pour salles de classe, lieux de culte, conférences, OBS Studio et vMix."
   actions={[
-    { text: "Lancer Zip Captions", url: "https://zipcaptions.app", primary: true, external: true },
-    { text: "Secteurs et affiches gratuites", url: "/fr/use-cases" },
+    { text: "Lancer l'application gratuite", url: "https://zipcaptions.app", primary: true, external: true },
+    { text: "Documentation et guides", url: "https://help.zipcaptions.app", external: true },
     { text: "Tarifs individuels", url: "/fr/pricing" },
     { text: "Calculateur de devis Entreprise", url: "/fr/enterprise-pricing" }
   ]}
@@ -193,9 +186,82 @@ const faqs = [
   faqs={faqs}
   ctaTitle="Faites l'expérience d'un sous-titrage en direct sans effort"
   ctaDescription="Commencez à sous-titrer votre classe, réunion, service communautaire ou diffusion en direct en quelques secondes, sans configuration complexe."
-  ctaAction={{ text: "Lancer Zip Captions gratuitement", url: "https://zipcaptions.app", external: true }}
+  ctaAction={{ text: "Lancer l'application gratuite", url: "https://zipcaptions.app", external: true }}
   schema={zipCaptionsSchema}
 >
+
+  <!-- Aperçu factuel Zip Captions en un coup d'œil -->
+  <section slot="at-a-glance" aria-labelledby="at-a-glance-heading-fr" class="py-12 sm:py-16 bg-white border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8 max-w-3xl">
+        <h2 id="at-a-glance-heading-fr" class="text-2xl sm:text-3xl font-extrabold font-heading text-midnight tracking-tight">
+          Zip Captions en un coup d’œil
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+          Les faits essentiels sur Zip Captions (aussi écrit ZipCaptions) pour les enseignants, équipes informatiques, techniciens AV et coordonnateurs en accessibilité.
+        </p>
+      </div>
+
+      <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="p-5 sm:p-6 rounded-2xl bg-alabaster border border-slate-200">
+          <dt class="text-xs font-bold font-mono uppercase tracking-wider text-teal-dark mb-2">Ce que c’est</dt>
+          <dd class="text-sm text-slate-800 leading-relaxed">
+            Une application web gratuite de sous-titrage en direct et de reconnaissance vocale conçue par Solutions Zip pour les classes, diffusions en direct, églises, cliniques et événements.
+          </dd>
+        </div>
+
+        <div class="p-5 sm:p-6 rounded-2xl bg-alabaster border border-slate-200">
+          <dt class="text-xs font-bold font-mono uppercase tracking-wider text-teal-dark mb-2">Tarification</dt>
+          <dd class="text-sm text-slate-800 leading-relaxed">
+            0 $ gratuit à vie pour le sous-titrage de base, le mode Diffusion/QR, les exports SRT/VTT/TXT et la traduction locale. Sans publicité ni compte obligatoire. Paliers IA Patreon optionnels (5–30 $ US/mois) et forfaits Entreprise/Événements (base 1 000 $ CAD Jour 1).
+          </dd>
+        </div>
+
+        <div class="p-5 sm:p-6 rounded-2xl bg-alabaster border border-slate-200">
+          <dt class="text-xs font-bold font-mono uppercase tracking-wider text-teal-dark mb-2">Licence et code ouvert</dt>
+          <dd class="text-sm text-slate-800 leading-relaxed">
+            Code source ouvert sous <a href="https://github.com/jptrsn/zip-captions" target="_blank" rel="noopener noreferrer" class="font-semibold text-amethyst-dark underline">licence GNU GPL-3.0</a> sur GitHub, maintenu par des pédagogues et ingénieurs près de Montréal, Canada.
+          </dd>
+        </div>
+
+        <div class="p-5 sm:p-6 rounded-2xl bg-alabaster border border-slate-200">
+          <dt class="text-xs font-bold font-mono uppercase tracking-wider text-teal-dark mb-2">Modèle de confidentialité</dt>
+          <dd class="text-sm text-slate-800 leading-relaxed">
+            Aucune collecte de renseignements personnels, aucun suivi publicitaire ni télémétrie, et aucun stockage de transcription sur serveur. Reconnaissance vocale via l’API Web Speech (ou Azure AI optionnel) ; traduction 100 % locale via l’API Browser Translator (Chrome 138+ / Edge 148+).
+          </dd>
+        </div>
+
+        <div class="p-5 sm:p-6 rounded-2xl bg-alabaster border border-slate-200">
+          <dt class="text-xs font-bold font-mono uppercase tracking-wider text-teal-dark mb-2">Plateformes prises en charge</dt>
+          <dd class="text-sm text-slate-800 leading-relaxed">
+            Navigateur web, PWA installable, Android TWA (Google Play), ChromeOS, Windows, macOS, Linux, iOS, OBS Studio (WebSockets / CEA-608), vMix, Elgato Stream Deck (Bitfocus Companion) et extensions Chrome gratuites.
+          </dd>
+        </div>
+
+        <div class="p-5 sm:p-6 rounded-2xl bg-alabaster border border-slate-200">
+          <dt class="text-xs font-bold font-mono uppercase tracking-wider text-teal-dark mb-2">Langues prises en charge</dt>
+          <dd class="text-sm text-slate-800 leading-relaxed">
+            Reconnaissance multilingue et dialectes régionaux (français, anglais, espagnol, allemand, italien, ukrainien, portugais, indonésien, polonais, arabe, mandarin, etc.), paires bilingues Azure AI (en-US + fr-CA, en-US + es-US) et 17 langues cibles en traduction locale.
+          </dd>
+        </div>
+      </dl>
+
+      <div class="mt-6 flex flex-wrap items-center gap-4 text-sm font-semibold">
+        <a href="https://zipcaptions.app" target="_blank" rel="noopener noreferrer" class="text-amethyst-dark hover:underline">
+          Lancer l’application gratuite (zipcaptions.app) &rarr;
+        </a>
+        <a href="https://help.zipcaptions.app" target="_blank" rel="noopener noreferrer" class="text-teal-dark hover:underline">
+          Documentation et guides (help.zipcaptions.app) &rarr;
+        </a>
+        <a href="/fr/live-translation" class="text-midnight hover:text-amethyst-dark hover:underline">
+          Fonctionnement de la traduction locale &rarr;
+        </a>
+        <a href="/fr/privacy-and-compliance" class="text-teal-dark hover:underline">
+          Guide confidentialité et conformité &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
   
   <!-- Aperçu de la mission et de l'architecture (zéro pilule) -->
   <div class="bg-gradient-to-br from-slate-900 via-midnight to-slate-950 rounded-3xl p-8 sm:p-12 text-white border border-slate-800 shadow-xl mt-8">
@@ -461,13 +527,66 @@ const faqs = [
       </ul>
       <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4 text-sm font-semibold">
         <a href="https://help.zipcaptions.app" target="_blank" rel="noopener noreferrer" class="text-amethyst hover:text-amethyst-dark inline-flex items-center gap-1">
-          <span>Découvrir les nouveautés et obtenir de l'aide sur Zip Captions &rarr;</span>
+          <span>Documentation et guides &rarr;</span>
         </a>
         <a href="/fr/pricing" class="text-teal-brand hover:text-teal-dark inline-flex items-center gap-1">
           <span>Consulter nos forfaits pour les sous-titres IA &rarr;</span>
         </a>
       </div>
     </div>
+
+    <!-- Guides dédiés et comparatifs honnêtes -->
+    <div class="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-sm space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <h2 class="text-2xl font-bold font-heading text-midnight">
+          Guides dédiés et comparatifs honnêtes
+        </h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Consultez les pages dédiées à votre contexte ou comparez Zip Captions aux autres outils de sous-titrage.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="/fr/zip-captions-for-classrooms" class="p-5 rounded-2xl bg-slate-50 hover:bg-purple-50/40 border border-slate-200 hover:border-amethyst/50 transition-all group">
+          <h3 class="text-base font-bold font-heading text-midnight group-hover:text-amethyst-dark">Pour les classes</h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Chromebooks, codes de salle, police Lexend, PiP et confidentialité élève.</p>
+        </a>
+        <a href="/fr/zip-captions-for-obs-streaming" class="p-5 rounded-2xl bg-slate-50 hover:bg-purple-50/40 border border-slate-200 hover:border-amethyst/50 transition-all group">
+          <h3 class="text-base font-bold font-heading text-midnight group-hover:text-amethyst-dark">Pour OBS et streaming</h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">WebSockets OBS, sous-titres CEA-608, webdiffusions d’église et titres vMix.</p>
+        </a>
+        <a href="/fr/zip-captions-for-events" class="p-5 rounded-2xl bg-slate-50 hover:bg-purple-50/40 border border-slate-200 hover:border-amethyst/50 transition-all group">
+          <h3 class="text-base font-bold font-heading text-midnight group-hover:text-amethyst-dark">Pour les événements</h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Du relais QR gratuit au sous-titrage géré et surtitrage à Montréal / Québec.</p>
+        </a>
+        <a href="/fr/live-translation" class="p-5 rounded-2xl bg-slate-50 hover:bg-teal-50/50 border border-slate-200 hover:border-teal-brand/60 transition-all group">
+          <h3 class="text-base font-bold font-heading text-midnight group-hover:text-teal-dark">Traduction en direct</h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">API Browser Translator locale (Chrome 138+ / Edge 148+) et confidentialité.</p>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+        <a href="/fr/web-captioner-alternative" class="p-5 rounded-2xl bg-alabaster hover:bg-white border border-slate-200 hover:border-amethyst/50 transition-all group">
+          <h3 class="text-sm font-bold font-heading text-midnight group-hover:text-amethyst-dark">Alternative gratuite à Web Captioner &rarr;</h3>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">Tableau comparatif et guide de transition pour les anciens utilisateurs de Web Captioner.</p>
+        </a>
+        <a href="/fr/zip-captions-vs-google-live-caption" class="p-5 rounded-2xl bg-alabaster hover:bg-white border border-slate-200 hover:border-amethyst/50 transition-all group">
+          <h3 class="text-sm font-bold font-heading text-midnight group-hover:text-amethyst-dark">Zip Captions vs Google Live Caption &rarr;</h3>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">Quand privilégier les sous-titres système vs microphones, OBS et codes de salle.</p>
+        </a>
+        <a href="/fr/zip-captions-vs-zoom-teams-captions" class="p-5 rounded-2xl bg-alabaster hover:bg-white border border-slate-200 hover:border-amethyst/50 transition-all group">
+          <h3 class="text-sm font-bold font-heading text-midnight group-hover:text-amethyst-dark">Zip Captions vs Zoom et Teams &rarr;</h3>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">Visioconférence vs salles en présentiel, classes sans compte et scènes en direct.</p>
+        </a>
+      </div>
+    </div>
+
+    <TestimonialStrip
+      locale="fr"
+      ids={['katie', 'brian', 'kevin', 'chicago', 'mia', 'tracey']}
+      heading="Témoignages vérifiés d’éducateurs, d’équipes AV et de diffuseurs"
+      subheading="Découvrez comment les écoles, lieux de culte et diffuseurs utilisent Zip Captions chaque semaine."
+    />
 
     <!-- Guides par secteur et affiches gratuites (zéro pilule) -->
     <div class="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-sm space-y-6">

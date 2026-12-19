@@ -163,15 +163,36 @@ export function MobileNavSheet({
                   {isFr ? "Découvrir Zip Captions" : "About Zip Captions"}
                 </a>
                 <a href="https://zipcaptions.app" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between px-3 py-1.5 rounded-lg font-semibold text-teal-brand hover:bg-teal-50">
-                  <span>{isFr ? "Lancer l'application" : "Launch Web App"}</span>
+                  <span>{isFr ? "Lancer l'application gratuite" : "Launch Free App"}</span>
                   <ExternalLink className="w-3.5 h-3.5 text-teal-brand" />
+                </a>
+                <a href="https://help.zipcaptions.app" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between px-3 py-1.5 rounded-lg text-slate-700 hover:text-teal-brand hover:bg-teal-50">
+                  <span>{isFr ? "Documentation et guides" : "Documentation & Guides"}</span>
+                  <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
+                </a>
+                <a href={l("/zip-captions-for-classrooms")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-teal-brand hover:bg-teal-50">
+                  {isFr ? "Pour les classes" : "For Classrooms"}
+                </a>
+                <a href={l("/zip-captions-for-obs-streaming")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-teal-brand hover:bg-teal-50">
+                  {isFr ? "Pour OBS Studio" : "For OBS & Streaming"}
+                </a>
+                <a href={l("/zip-captions-for-events")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-teal-brand hover:bg-teal-50">
+                  {isFr ? "Pour les événements" : "For Live Events"}
+                </a>
+                <a href={l("/live-translation")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-teal-brand hover:bg-teal-50">
+                  {isFr ? "Traduction en direct" : "On-Device Live Translation"}
+                </a>
+                <a href={l("/web-captioner-alternative")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-teal-brand hover:bg-teal-50">
+                  {isFr ? "Alternative à Web Captioner" : "Web Captioner Alternative"}
+                </a>
+                <a href={l("/zip-captions-vs-google-live-caption")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-teal-brand hover:bg-teal-50">
+                  {isFr ? "vs Google Live Caption" : "vs Google Live Caption"}
+                </a>
+                <a href={l("/zip-captions-vs-zoom-teams-captions")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-teal-brand hover:bg-teal-50">
+                  {isFr ? "vs Zoom et Teams" : "vs Zoom & Teams Captions"}
                 </a>
                 <a href={l("/use-cases")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-teal-brand hover:bg-teal-50">
                   {isFr ? "Trousses sectorielles et affiches" : "Free Printable Sector Kits"}
-                </a>
-                <a href="https://help.zipcaptions.app" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between px-3 py-1.5 rounded-lg text-slate-700 hover:text-teal-brand hover:bg-teal-50">
-                  <span>{isFr ? "Centre d'aide" : "Help Center"}</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
                 </a>
               </div>
             </details>
@@ -220,6 +241,9 @@ export function MobileNavSheet({
                 <div className="my-1 border-t border-slate-100" />
                 <a href={l("/privacy")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-amethyst hover:bg-purple-50">
                   {isFr ? "Confidentialité" : "Privacy Policy"}
+                </a>
+                <a href={l("/privacy-and-compliance")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-amethyst hover:bg-purple-50">
+                  {isFr ? "Confidentialité et conformité" : "Privacy & Compliance"}
                 </a>
                 <a href={l("/terms")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-amethyst hover:bg-purple-50">
                   {isFr ? "Conditions d'utilisation" : "Terms of Service"}

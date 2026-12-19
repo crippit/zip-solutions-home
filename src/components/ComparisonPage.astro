@@ -1,0 +1,270 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ComparisonTable from './ComparisonTable.astro';
+import TestimonialStrip from './TestimonialStrip.astro';
+import FaqSection from './FaqSection.astro';
+import type { ComparisonPageData } from '../data/comparisonsData';
+import { buildZipCaptionsSchema, ZIP_CAPTIONS_APP_URL, ZIP_CAPTIONS_HELP_URL } from '../lib/schema';
+
+interface Props {
+  data: ComparisonPageData;
+  locale: 'en' | 'fr';
+}
+
+const { data, locale } = Astro.props;
+const isFr = locale === 'fr';
+const basePrefix = isFr ? '/fr' : '';
+const pageUrl = `https://zipsolutions.org${basePrefix}/${data.slug}`;
+
+const allComparisonLinks = isFr
+  ? [
+      { slug: 'web-captioner-alternative', title: 'Alternative gratuite à Web Captioner' },
+      { slug: 'zip-captions-vs-google-live-caption', title: 'Zip Captions vs Google Live Caption' },
+      { slug: 'zip-captions-vs-zoom-teams-captions', title: 'Zip Captions vs Zoom et Teams' },
+    ]
+  : [
+      { slug: 'web-captioner-alternative', title: 'Free Alternative to Web Captioner' },
+      { slug: 'zip-captions-vs-google-live-caption', title: 'Zip Captions vs Google Live Caption' },
+      { slug: 'zip-captions-vs-zoom-teams-captions', title: 'Zip Captions vs Zoom & Teams Captions' },
+    ];
+
+const otherComparisons = allComparisonLinks.filter((c) => c.slug !== data.slug);
+
+const schemaItems = [
+  {
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: data.seoTitle,
+    description: data.description,
+    inLanguage: isFr ? 'fr-CA' : 'en-US',
+    isPartOf: {
+      '@id': 'https://zipsolutions.org/#website',
+    },
+  },
+  buildZipCaptionsSchema({
+    pageUrl,
+    locale,
+    description: data.description,
+  }),
+];
+---
+
+<BaseLayout
+  title={data.seoTitle}
+  description={data.description}
+  faqs={data.faqs}
+  schema={schemaItems}
+>
+  <Fragment slot="head">
+    <meta name="keywords" content={data.keywords} />
+  </Fragment>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-white via-slate-50 to-alabaster border-b border-slate-200/80 pt-14 sm:pt-20 pb-14 sm:pb-18 px-4 sm:px-6 lg:px-8">
+    <div class="iso-dots iso-mask-hero parallax-hero-bg absolute inset-x-0 -top-12 -bottom-4 pointer-events-none" aria-hidden="true"></div>
+    <div class="relative z-10 max-w-4xl mx-auto text-center">
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-midnight font-heading leading-tight">
+        {data.title}
+      </h1>
+      <p class="mt-5 text-base sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+        {data.description}
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+        <a
+          href={ZIP_CAPTIONS_APP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl font-heading font-bold text-sm sm:text-base bg-amethyst hover:bg-amethyst-dark text-white shadow-md hover:shadow-lg transition-all"
+        >
+          <span>{isFr ? 'Lancer l’application gratuite' : 'Launch Free App'}</span>
+          <svg aria-hidden="true" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+        <a
+          href={ZIP_CAPTIONS_HELP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl font-heading font-bold text-sm sm:text-base bg-white hover:bg-slate-100 text-midnight border border-slate-300 shadow-sm transition-all"
+        >
+          <span>{isFr ? 'Documentation et guides' : 'Documentation & Guides'}</span>
+          <svg aria-hidden="true" class="w-4 h-4 text-teal-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Side-by-Side Responsive Comparison Table -->
+    <section class="py-12 sm:py-16 border-b border-slate-200/80">
+      <ComparisonTable
+        id={`comparison-${data.slug}`}
+        caption={data.tableCaption}
+        columns={data.columns}
+        rows={data.rows}
+        highlightColumnIndex={0}
+        featureColumnLabel={isFr ? 'Critère' : 'Feature'}
+      />
+      <p class="mt-4 text-xs text-slate-600 leading-relaxed max-w-4xl">
+        {isFr
+          ? 'Note de transparence : les caractéristiques des produits tiers peuvent évoluer. Ce comparatif est mis à jour avec honnêteté pour vous aider à choisir l’outil adapté à votre contexte réel.'
+          : 'Honest comparison note: third-party product capabilities and pricing may change over time. We maintain this table transparently to help you pick the right tool for your real-world setup.'}
+      </p>
+    </section>
+
+    <!-- Honest "When to choose which" Grid -->
+    <section class="py-12 sm:py-16 border-b border-slate-200/80">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-7 sm:p-8 space-y-4">
+          <h2 class="text-xl sm:text-2xl font-extrabold font-heading text-midnight">
+            {data.chooseZipTitle}
+          </h2>
+          <ul class="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+            {data.chooseZipPoints.map((pt) => (
+              <li class="flex items-start gap-2.5">
+                <svg aria-hidden="true" class="w-4 h-4 text-teal-brand mt-1.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>{pt}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="bg-slate-50 rounded-3xl border border-slate-200 shadow-sm p-7 sm:p-8 space-y-4">
+          <h2 class="text-xl sm:text-2xl font-extrabold font-heading text-midnight">
+            {data.chooseOtherTitle}
+          </h2>
+          <ul class="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+            {data.chooseOtherPoints.map((pt) => (
+              <li class="flex items-start gap-2.5">
+                <span aria-hidden="true" class="w-1.5 h-1.5 rounded-sm bg-slate-500 mt-2.5 shrink-0"></span>
+                <span>{pt}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Optional Migration Steps (for Web Captioner Alternative) -->
+    {data.migrationTitle && data.migrationSteps && (
+      <section class="py-12 sm:py-16 border-b border-slate-200/80">
+        <h2 class="text-2xl sm:text-3xl font-extrabold font-heading text-midnight mb-8">
+          {data.migrationTitle}
+        </h2>
+        <ol class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {data.migrationSteps.map((st, idx) => (
+            <li class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm space-y-2.5">
+              <span class="font-mono text-2xl font-bold text-amethyst-dark block">
+                {idx + 1}
+              </span>
+              <h3 class="text-lg font-bold font-heading text-midnight">
+                {st.title}
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                {st.description}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    <!-- Verified Testimonials -->
+    <div class="border-b border-slate-200/80">
+      <TestimonialStrip
+        locale={locale}
+        ids={data.testimonialIds}
+        heading={data.testimonialsHeading}
+        columns={data.testimonialIds.length === 2 ? 2 : 3}
+      />
+    </div>
+
+    <!-- Explore Other Comparisons & Use Cases -->
+    <section class="py-12 sm:py-16">
+      <h2 class="text-2xl font-extrabold font-heading text-midnight mb-6">
+        {isFr ? 'Autres comparatifs et guides dédiés' : 'More Comparisons & Dedicated Guides'}
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {otherComparisons.map((item) => (
+          <a
+            href={`${basePrefix}/${item.slug}`}
+            class="p-5 rounded-2xl bg-white hover:bg-purple-50/40 border border-slate-200 hover:border-amethyst/60 transition-all"
+          >
+            <h3 class="text-sm font-bold font-heading text-midnight">{item.title}</h3>
+            <span class="inline-block mt-2 text-xs font-semibold text-teal-dark">
+              {isFr ? 'Lire le comparatif →' : 'Read Comparison →'}
+            </span>
+          </a>
+        ))}
+        <a
+          href={`${basePrefix}/zip-captions-for-classrooms`}
+          class="p-5 rounded-2xl bg-white hover:bg-purple-50/40 border border-slate-200 hover:border-amethyst/60 transition-all"
+        >
+          <h3 class="text-sm font-bold font-heading text-midnight">
+            {isFr ? 'Zip Captions pour les classes' : 'Zip Captions for Classrooms'}
+          </h3>
+          <span class="inline-block mt-2 text-xs font-semibold text-teal-dark">
+            {isFr ? 'Voir le guide →' : 'View Guide →'}
+          </span>
+        </a>
+        <a
+          href={`${basePrefix}/zip-captions-for-obs-streaming`}
+          class="p-5 rounded-2xl bg-white hover:bg-purple-50/40 border border-slate-200 hover:border-amethyst/60 transition-all"
+        >
+          <h3 class="text-sm font-bold font-heading text-midnight">
+            {isFr ? 'Zip Captions pour OBS et streaming' : 'Zip Captions for OBS & Streaming'}
+          </h3>
+          <span class="inline-block mt-2 text-xs font-semibold text-teal-dark">
+            {isFr ? 'Voir le guide →' : 'View Guide →'}
+          </span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- FAQs -->
+  <FaqSection
+    faqs={data.faqs}
+    title={isFr ? 'Questions fréquentes' : 'Frequently Asked Questions'}
+    groupName={`faq-compare-${data.slug}-${locale}`}
+  />
+
+  <!-- Bottom CTA Banner -->
+  <section class="parallax-scope relative overflow-hidden py-16 bg-midnight text-white">
+    <div class="iso-dots-dark iso-mask-cta parallax-slow absolute inset-x-0 -inset-y-8 pointer-events-none" aria-hidden="true"></div>
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+      <h2 class="text-2xl sm:text-4xl font-extrabold font-heading text-white">
+        {isFr ? 'Essayez Zip Captions gratuitement dans votre navigateur' : 'Try Zip Captions Free in Your Browser'}
+      </h2>
+      <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
+        {isFr
+          ? 'Aucune inscription, aucune publicité et des guides complets pour démarrer en moins de deux minutes.'
+          : 'No sign-up, no ads, and complete documentation to get running in under two minutes.'}
+      </p>
+      <div class="pt-2 flex flex-wrap justify-center gap-4">
+        <a
+          href={ZIP_CAPTIONS_APP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-7 py-3.5 rounded-2xl font-heading font-bold text-sm sm:text-base text-midnight bg-white hover:bg-alabaster shadow-lg transition-all"
+        >
+          {isFr ? 'Lancer l’application gratuite' : 'Launch Free App'}
+        </a>
+        <a
+          href={ZIP_CAPTIONS_HELP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-7 py-3.5 rounded-2xl font-heading font-bold text-sm sm:text-base text-white border border-slate-500 hover:bg-slate-800 transition-all"
+        >
+          {isFr ? 'Documentation et guides' : 'Documentation & Guides'}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

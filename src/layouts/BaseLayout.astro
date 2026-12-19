@@ -2,6 +2,13 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
+import {
+  ZIP_SOLUTIONS_SAME_AS,
+  ZIP_CAPTIONS_SOFTWARE_ID,
+  ZIP_CAPTIONS_APP_URL,
+  ZIP_CAPTIONS_HELP_URL,
+  ZIP_SOLUTIONS_ORG_ID,
+} from '../lib/schema';
 
 import { getEquivalentUrl, useTranslations } from '../i18n/ui';
 
@@ -175,10 +182,24 @@ const baseOrgNode: Record<string, any> = {
             "description": "Free forever browser-based live captioning; optional Patreon AI captioning tiers at $5/month (Essential, 5 hrs AI), $15/month (Premium, 10 hrs AI), and $30/month (Platinum, 25 hrs AI + SWAG).",
             "itemOffered": {
               "@type": "SoftwareApplication",
+              "@id": ZIP_CAPTIONS_SOFTWARE_ID,
               "name": "Zip Captions",
-              "url": "https://zipsolutions.org/zipcaptions",
-              "applicationCategory": "EducationalApplication, MultimediaApplication",
-              "operatingSystem": "All (Web Browser)"
+              "alternateName": "ZipCaptions",
+              "url": ZIP_CAPTIONS_APP_URL,
+              "applicationCategory": "UtilitiesApplication",
+              "operatingSystem": "Web browser, ChromeOS, Windows, macOS, Android, iOS",
+              "isAccessibleForFree": true,
+              "publisher": {
+                "@id": ZIP_SOLUTIONS_ORG_ID
+              },
+              "creator": {
+                "@id": ZIP_SOLUTIONS_ORG_ID
+              },
+              "softwareHelp": {
+                "@type": "CreativeWork",
+                "name": currentLocale === 'fr' ? "Documentation et guides Zip Captions" : "Zip Captions Documentation & Guides",
+                "url": ZIP_CAPTIONS_HELP_URL
+              }
             }
           },
           {
@@ -301,12 +322,7 @@ const baseOrgNode: Record<string, any> = {
       "name": "Microsoft for Startups Founders Hub"
     }
   ],
-  "sameAs": [
-    "https://zipcaptions.app",
-    "https://bsky.app/profile/zipcaptions.app",
-    "https://github.com/crippit",
-    "https://patreon.com/zipcaptions"
-  ]
+  "sameAs": ZIP_SOLUTIONS_SAME_AS
 };
 
 const baseWebsiteNode: Record<string, any> = {

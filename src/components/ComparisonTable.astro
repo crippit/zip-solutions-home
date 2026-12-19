@@ -1,0 +1,192 @@
+---
+export interface ComparisonRow {
+  feature: string;
+  values: string[];
+}
+
+interface Props {
+  id: string;
+  caption: string;
+  columns: string[];
+  rows: ComparisonRow[];
+  highlightColumnIndex?: number;
+  featureColumnLabel?: string;
+}
+
+const {
+  id,
+  caption,
+  columns,
+  rows,
+  highlightColumnIndex = 0,
+  featureColumnLabel = 'Feature',
+} = Astro.props;
+
+const captionId = `${id}-caption`;
+const cssVars = columns
+  .map((col, idx) => `--col-${idx + 1}: ${JSON.stringify(col)};`)
+  .join(' ');
+---
+
+<div
+  tabindex="0"
+  role="region"
+  aria-labelledby={captionId}
+  class="comparison-table-wrapper rounded-3xl border border-slate-200 bg-white shadow-sm focus-visible:outline-2 focus-visible:outline-amethyst focus-visible:outline-offset-2"
+>
+  <table class="comparison-table w-full text-left" style={cssVars}>
+    <caption
+      id={captionId}
+      class="text-left px-6 py-5 border-b border-slate-200 bg-slate-50 font-heading text-lg sm:text-xl font-extrabold text-midnight"
+    >
+      {caption}
+    </caption>
+    <thead>
+      <tr class="bg-slate-100 border-b border-slate-200">
+        <th scope="col" class="p-4 sm:px-6 text-xs font-bold uppercase tracking-wider text-slate-700 font-heading">
+          {featureColumnLabel}
+        </th>
+        {columns.map((col, idx) => (
+          <th
+            scope="col"
+            class={`p-4 sm:px-6 text-xs font-bold uppercase tracking-wider font-heading ${
+              idx === highlightColumnIndex
+                ? 'bg-purple-50 text-amethyst-dark'
+                : 'text-slate-700'
+            }`}
+          >
+            {col}
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr class="border-b border-slate-200 last:border-b-0">
+          <th scope="row" class="p-4 sm:px-6 text-sm font-bold text-midnight align-top bg-white border-b border-slate-100">
+            {row.feature}
+          </th>
+          {row.values.map((val, idx) => (
+            <td
+              data-col-index={idx + 1}
+              class={`p-4 sm:px-6 text-sm leading-relaxed align-top border-b border-slate-100 ${
+                idx === highlightColumnIndex
+                  ? 'bg-purple-50/40 text-midnight font-semibold'
+                  : 'text-slate-700'
+              }`}
+            >
+              {val}
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .comparison-table-wrapper {
+    overflow: auto;
+    max-inline-size: 100%;
+    container-type: inline-size;
+  }
+
+  .comparison-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .comparison-table thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+  }
+
+  .comparison-table tbody th {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    background-color: #ffffff;
+    min-inline-size: 10.5rem;
+  }
+
+  @container (width < 640px) {
+    .comparison-table,
+    .comparison-table thead,
+    .comparison-table tbody,
+    .comparison-table tr,
+    .comparison-table th,
+    .comparison-table td {
+      display: block;
+    }
+
+    .comparison-table caption {
+      display: block;
+      padding: 1rem 1.25rem;
+    }
+
+    .comparison-table thead {
+      display: none;
+    }
+
+    .comparison-table tbody {
+      padding: 0.75rem;
+    }
+
+    .comparison-table tr {
+      margin-block-end: 1rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+
+    .comparison-table tr:last-child {
+      margin-block-end: 0;
+    }
+
+    .comparison-table tbody th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background-color: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0.875rem 1rem;
+      min-inline-size: 0;
+    }
+
+    .comparison-table td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .comparison-table td:last-child {
+      border-bottom: 0;
+    }
+
+    .comparison-table td[data-col-index="1"]::before {
+      content: var(--col-1) ": ";
+      font-weight: 700;
+      color: #6d28d9;
+    }
+
+    .comparison-table td[data-col-index="2"]::before {
+      content: var(--col-2) ": ";
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .comparison-table td[data-col-index="3"]::before {
+      content: var(--col-3) ": ";
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .comparison-table td[data-col-index="4"]::before {
+      content: var(--col-4) ": ";
+      font-weight: 700;
+      color: #0f172a;
+    }
+  }
+</style>
