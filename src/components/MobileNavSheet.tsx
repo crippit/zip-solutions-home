@@ -171,25 +171,37 @@ export function MobileNavSheet({
                   <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
                 </a>
                 <a href={l("/zip-captions-for-classrooms")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-teal-brand hover:bg-teal-50">
-                  {isFr ? "Pour les classes" : "For Classrooms"}
+                  {isFr ? "Classes et Chromebooks" : "Classrooms & Chromebooks"}
+                </a>
+                <a href={l("/free-live-captions-for-churches")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-teal-brand hover:bg-teal-50">
+                  {isFr ? "Églises et lieux de culte" : "Churches & Worship"}
                 </a>
                 <a href={l("/zip-captions-for-obs-streaming")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-teal-brand hover:bg-teal-50">
-                  {isFr ? "Pour OBS Studio" : "For OBS & Streaming"}
+                  {isFr ? "OBS Studio et Twitch" : "OBS Studio & Twitch"}
                 </a>
-                <a href={l("/zip-captions-for-events")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-teal-brand hover:bg-teal-50">
-                  {isFr ? "Pour les événements" : "For Live Events"}
+                <a href={l("/vmix-live-captioning-setup")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-teal-brand hover:bg-teal-50">
+                  {isFr ? "Configuration vMix" : "vMix Captioning Setup"}
                 </a>
-                <a href={l("/live-translation")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-teal-brand hover:bg-teal-50">
-                  {isFr ? "Traduction en direct" : "On-Device Live Translation"}
+                <a href={l("/community-theater-auditorium-surtitles")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-teal-brand hover:bg-teal-50">
+                  {isFr ? "Théâtre et auditoriums" : "Theater & Surtitles"}
+                </a>
+                <a href={l("/esl-multilingual-classroom-translation")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-teal-brand hover:bg-teal-50">
+                  {isFr ? "Classes d’accueil et FLS" : "ESL & Multilingual Classes"}
                 </a>
                 <a href={l("/web-captioner-alternative")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-teal-brand hover:bg-teal-50">
                   {isFr ? "Alternative à Web Captioner" : "Web Captioner Alternative"}
                 </a>
-                <a href={l("/zip-captions-vs-google-live-caption")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-teal-brand hover:bg-teal-50">
-                  {isFr ? "vs Google Live Caption" : "vs Google Live Caption"}
+                <a href={l("/zip-captions-vs-wordly")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-teal-brand hover:bg-teal-50">
+                  vs Wordly
                 </a>
-                <a href={l("/zip-captions-vs-zoom-teams-captions")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-teal-brand hover:bg-teal-50">
-                  {isFr ? "vs Zoom et Teams" : "vs Zoom & Teams Captions"}
+                <a href={l("/zip-captions-vs-ava")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-teal-brand hover:bg-teal-50">
+                  vs Ava
+                </a>
+                <a href={l("/zip-captions-vs-otter")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-teal-brand hover:bg-teal-50">
+                  vs Otter.ai
+                </a>
+                <a href={l("/zipcaptions#guides")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-semibold text-amethyst-dark hover:bg-purple-50">
+                  {isFr ? "Les 16 guides et comparatifs →" : "All 16 Guides & Comparisons →"}
                 </a>
                 <a href={l("/use-cases")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-teal-brand hover:bg-teal-50">
                   {isFr ? "Trousses sectorielles et affiches" : "Free Printable Sector Kits"}
@@ -244,6 +256,9 @@ export function MobileNavSheet({
                 </a>
                 <a href={l("/privacy-and-compliance")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-amethyst hover:bg-purple-50">
                   {isFr ? "Confidentialité et conformité" : "Privacy & Compliance"}
+                </a>
+                <a href={l("/school-dpa")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-amethyst hover:bg-purple-50">
+                  {isFr ? "Modèle d’entente DPA scolaire" : "School DPA / SDPA Template"}
                 </a>
                 <a href={l("/terms")} onClick={closeSheet} className="block px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-amethyst hover:bg-purple-50">
                   {isFr ? "Conditions d'utilisation" : "Terms of Service"}

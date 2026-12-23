@@ -1,7 +1,17 @@
 ---
+export type CellStatus = 'yes' | 'no' | 'partial' | 'info';
+
+export type ComparisonCell =
+  | string
+  | {
+      status: CellStatus;
+      text: string;
+      srLabel?: string;
+    };
+
 export interface ComparisonRow {
   feature: string;
-  values: string[];
+  values: ComparisonCell[];
 }
 
 interface Props {
@@ -11,6 +21,7 @@ interface Props {
   rows: ComparisonRow[];
   highlightColumnIndex?: number;
   featureColumnLabel?: string;
+  locale?: 'en' | 'fr';
 }
 
 const {
@@ -20,12 +31,22 @@ const {
   rows,
   highlightColumnIndex = 0,
   featureColumnLabel = 'Feature',
+  locale = 'en',
 } = Astro.props;
 
+const isFr = locale === 'fr';
 const captionId = `${id}-caption`;
 const cssVars = columns
   .map((col, idx) => `--col-${idx + 1}: ${JSON.stringify(col)};`)
   .join(' ');
+
+function getStatusSrLabel(status: CellStatus, custom?: string): string {
+  if (custom) return custom;
+  if (status === 'yes') return isFr ? 'Oui : ' : 'Yes: ';
+  if (status === 'no') return isFr ? 'Non : ' : 'No: ';
+  if (status === 'partial') return isFr ? 'Partiel : ' : 'Partial: ';
+  return '';
+}
 ---
 
 <div
@@ -75,7 +96,48 @@ const cssVars = columns
                   : 'text-slate-700'
               }`}
             >
-              {val}
+              {typeof val === 'string' ? (
+                val
+              ) : val.status === 'info' ? (
+                <span>{val.text}</span>
+              ) : (
+                <span class="comparison-cell-status">
+                  {val.status === 'yes' && (
+                    <span
+                      aria-hidden="true"
+                      class="w-5 h-5 rounded-full bg-teal-50 border border-teal-200 text-teal-dark inline-flex items-center justify-center shrink-0 mt-0.5"
+                    >
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.75" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </span>
+                  )}
+                  {val.status === 'no' && (
+                    <span
+                      aria-hidden="true"
+                      class="w-5 h-5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 inline-flex items-center justify-center shrink-0 mt-0.5"
+                    >
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.75" d="M6 18L18 6M6 6l12 12" />
+                      </svg>
+                    </span>
+                  )}
+                  {val.status === 'partial' && (
+                    <span
+                      aria-hidden="true"
+                      class="w-5 h-5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 inline-flex items-center justify-center shrink-0 mt-0.5"
+                    >
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.75" d="M5 12h14" />
+                      </svg>
+                    </span>
+                  )}
+                  <span>
+                    <span class="sr-only">{getStatusSrLabel(val.status, val.srLabel)}</span>
+                    {val.text}
+                  </span>
+                </span>
+              )}
             </td>
           ))}
         </tr>
@@ -95,6 +157,13 @@ const cssVars = columns
     border-collapse: separate;
     border-spacing: 0;
     font-variant-numeric: tabular-nums;
+  }
+
+  .comparison-cell-status {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    vertical-align: top;
   }
 
   .comparison-table thead {
@@ -165,28 +234,40 @@ const cssVars = columns
       border-bottom: 0;
     }
 
+    .comparison-table td::before {
+      display: block;
+      margin-block-end: 0.25rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
     .comparison-table td[data-col-index="1"]::before {
-      content: var(--col-1) ": ";
+      content: var(--col-1);
       font-weight: 700;
       color: #6d28d9;
     }
 
     .comparison-table td[data-col-index="2"]::before {
-      content: var(--col-2) ": ";
+      content: var(--col-2);
       font-weight: 700;
       color: #0f172a;
     }
 
     .comparison-table td[data-col-index="3"]::before {
-      content: var(--col-3) ": ";
+      content: var(--col-3);
       font-weight: 700;
       color: #0f172a;
     }
 
     .comparison-table td[data-col-index="4"]::before {
-      content: var(--col-4) ": ";
+      content: var(--col-4);
       font-weight: 700;
       color: #0f172a;
+    }
+
+    .comparison-cell-status {
+      display: flex;
     }
   }
 </style>

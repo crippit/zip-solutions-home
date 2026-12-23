@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ComparisonTable from './ComparisonTable.astro';
 import TestimonialStrip from './TestimonialStrip.astro';
 import FaqSection from './FaqSection.astro';
-import type { ComparisonPageData } from '../data/comparisonsData';
+import { comparisonDirectory, type ComparisonPageData } from '../data/comparisonsData';
 import { buildZipCaptionsSchema, ZIP_CAPTIONS_APP_URL, ZIP_CAPTIONS_HELP_URL } from '../lib/schema';
 
 interface Props {
@@ -16,19 +16,32 @@ const isFr = locale === 'fr';
 const basePrefix = isFr ? '/fr' : '';
 const pageUrl = `https://zipsolutions.org${basePrefix}/${data.slug}`;
 
-const allComparisonLinks = isFr
-  ? [
-      { slug: 'web-captioner-alternative', title: 'Alternative gratuite à Web Captioner' },
-      { slug: 'zip-captions-vs-google-live-caption', title: 'Zip Captions vs Google Live Caption' },
-      { slug: 'zip-captions-vs-zoom-teams-captions', title: 'Zip Captions vs Zoom et Teams' },
-    ]
-  : [
-      { slug: 'web-captioner-alternative', title: 'Free Alternative to Web Captioner' },
-      { slug: 'zip-captions-vs-google-live-caption', title: 'Zip Captions vs Google Live Caption' },
-      { slug: 'zip-captions-vs-zoom-teams-captions', title: 'Zip Captions vs Zoom & Teams Captions' },
-    ];
+const dirForLocale = comparisonDirectory[locale];
+const relatedComparisons = data.relatedSlugs && data.relatedSlugs.length > 0
+  ? data.relatedSlugs
+      .map((s) => dirForLocale.find((item) => item.slug === s))
+      .filter((item): item is NonNullable<typeof item> => Boolean(item))
+  : dirForLocale.filter((c) => c.slug !== data.slug).slice(0, 4);
 
-const otherComparisons = allComparisonLinks.filter((c) => c.slug !== data.slug);
+const relatedUseCases = data.relatedUseCases && data.relatedUseCases.length > 0
+  ? data.relatedUseCases
+  : isFr
+    ? [
+        { slug: 'zip-captions-for-classrooms', title: 'Sous-titrage Chromebook en classe' },
+        { slug: 'zip-captions-for-obs-streaming', title: 'Sous-titres OBS Studio et Twitch' },
+      ]
+    : [
+        { slug: 'zip-captions-for-classrooms', title: 'Chromebook Classroom Captioning' },
+        { slug: 'zip-captions-for-obs-streaming', title: 'Live Captions for OBS & Twitch' },
+      ];
+
+const defaultNotRightFitTitle = isFr
+  ? "Quand Zip Captions n'est PAS le bon choix"
+  : 'When Zip Captions is NOT the right fit';
+
+const defaultLastChecked = isFr
+  ? 'Vérification des faits : tarifs et fonctionnalités tiers vérifiés en décembre 2026 sur les sites officiels. Les fournisseurs peuvent modifier leurs offres.'
+  : 'Fact-checked December 2026 against official vendor pricing and documentation pages. Third-party features and pricing can change.';
 
 const schemaItems = [
   {
@@ -108,15 +121,14 @@ const schemaItems = [
         rows={data.rows}
         highlightColumnIndex={0}
         featureColumnLabel={isFr ? 'Critère' : 'Feature'}
+        locale={locale}
       />
       <p class="mt-4 text-xs text-slate-600 leading-relaxed max-w-4xl">
-        {isFr
-          ? 'Note de transparence : les caractéristiques des produits tiers peuvent évoluer. Ce comparatif est mis à jour avec honnêteté pour vous aider à choisir l’outil adapté à votre contexte réel.'
-          : 'Honest comparison note: third-party product capabilities and pricing may change over time. We maintain this table transparently to help you pick the right tool for your real-world setup.'}
+        {data.lastCheckedNote || defaultLastChecked}
       </p>
     </section>
 
-    <!-- Honest "When to choose which" Grid -->
+    <!-- Honest "When to choose Zip" vs "When Zip Captions is NOT the right fit" Grid -->
     <section class="py-12 sm:py-16 border-b border-slate-200/80">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-7 sm:p-8 space-y-4">
@@ -126,23 +138,29 @@ const schemaItems = [
           <ul class="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
             {data.chooseZipPoints.map((pt) => (
               <li class="flex items-start gap-2.5">
-                <svg aria-hidden="true" class="w-4 h-4 text-teal-brand mt-1.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-                </svg>
+                <span aria-hidden="true" class="w-5 h-5 rounded-full bg-teal-50 border border-teal-200 text-teal-dark inline-flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.75" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
                 <span>{pt}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        <div class="bg-slate-50 rounded-3xl border border-slate-200 shadow-sm p-7 sm:p-8 space-y-4">
+        <div class="bg-amber-50/50 rounded-3xl border border-amber-200/90 shadow-sm p-7 sm:p-8 space-y-4">
           <h2 class="text-xl sm:text-2xl font-extrabold font-heading text-midnight">
-            {data.chooseOtherTitle}
+            {data.notRightFitTitle || defaultNotRightFitTitle}
           </h2>
-          <ul class="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
-            {data.chooseOtherPoints.map((pt) => (
+          <ul class="space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
+            {data.notRightFitPoints.map((pt) => (
               <li class="flex items-start gap-2.5">
-                <span aria-hidden="true" class="w-1.5 h-1.5 rounded-sm bg-slate-500 mt-2.5 shrink-0"></span>
+                <span aria-hidden="true" class="w-5 h-5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 inline-flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.75" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </span>
                 <span>{pt}</span>
               </li>
             ))}
@@ -187,11 +205,19 @@ const schemaItems = [
 
     <!-- Explore Other Comparisons & Use Cases -->
     <section class="py-12 sm:py-16">
-      <h2 class="text-2xl font-extrabold font-heading text-midnight mb-6">
-        {isFr ? 'Autres comparatifs et guides dédiés' : 'More Comparisons & Dedicated Guides'}
-      </h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {otherComparisons.map((item) => (
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <h2 class="text-2xl font-extrabold font-heading text-midnight">
+          {isFr ? 'Autres comparatifs et guides dédiés' : 'More Comparisons & Dedicated Guides'}
+        </h2>
+        <a
+          href={`${basePrefix}/zipcaptions#guides`}
+          class="text-sm font-bold text-amethyst-dark hover:underline"
+        >
+          {isFr ? 'Voir les 16 guides et comparatifs →' : 'View all 16 guides & comparisons →'}
+        </a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {relatedComparisons.map((item) => (
           <a
             href={`${basePrefix}/${item.slug}`}
             class="p-5 rounded-2xl bg-white hover:bg-purple-50/40 border border-slate-200 hover:border-amethyst/60 transition-all"
@@ -202,28 +228,17 @@ const schemaItems = [
             </span>
           </a>
         ))}
-        <a
-          href={`${basePrefix}/zip-captions-for-classrooms`}
-          class="p-5 rounded-2xl bg-white hover:bg-purple-50/40 border border-slate-200 hover:border-amethyst/60 transition-all"
-        >
-          <h3 class="text-sm font-bold font-heading text-midnight">
-            {isFr ? 'Zip Captions pour les classes' : 'Zip Captions for Classrooms'}
-          </h3>
-          <span class="inline-block mt-2 text-xs font-semibold text-teal-dark">
-            {isFr ? 'Voir le guide →' : 'View Guide →'}
-          </span>
-        </a>
-        <a
-          href={`${basePrefix}/zip-captions-for-obs-streaming`}
-          class="p-5 rounded-2xl bg-white hover:bg-purple-50/40 border border-slate-200 hover:border-amethyst/60 transition-all"
-        >
-          <h3 class="text-sm font-bold font-heading text-midnight">
-            {isFr ? 'Zip Captions pour OBS et streaming' : 'Zip Captions for OBS & Streaming'}
-          </h3>
-          <span class="inline-block mt-2 text-xs font-semibold text-teal-dark">
-            {isFr ? 'Voir le guide →' : 'View Guide →'}
-          </span>
-        </a>
+        {relatedUseCases.map((uc) => (
+          <a
+            href={`${basePrefix}/${uc.slug}`}
+            class="p-5 rounded-2xl bg-white hover:bg-purple-50/40 border border-slate-200 hover:border-amethyst/60 transition-all"
+          >
+            <h3 class="text-sm font-bold font-heading text-midnight">{uc.title}</h3>
+            <span class="inline-block mt-2 text-xs font-semibold text-teal-dark">
+              {isFr ? 'Voir le guide →' : 'View Guide →'}
+            </span>
+          </a>
+        ))}
       </div>
     </section>
   </div>
@@ -244,8 +259,8 @@ const schemaItems = [
       </h2>
       <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
         {isFr
-          ? 'Aucune inscription, aucune publicité et des guides complets pour démarrer en moins de deux minutes.'
-          : 'No sign-up, no ads, and complete documentation to get running in under two minutes.'}
+          ? 'Aucune inscription obligatoire, aucune publicité et des guides complets pour démarrer rapidement.'
+          : 'No mandatory sign-up, no ads, and step-by-step documentation to get running in minutes.'}
       </p>
       <div class="pt-2 flex flex-wrap justify-center gap-4">
         <a

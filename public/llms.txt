@@ -20,23 +20,33 @@
 - **Product Overview:** https://zipsolutions.org/zipcaptions (FR: https://zipsolutions.org/fr/zipcaptions)
 - **Price:** $0 free forever for core live captioning, Broadcast Room Code audience viewing, SRT/VTT/TXT transcript exports, OBS/vMix bridges, and on-device translation. No ads and no mandatory account. Optional Patreon Azure AI tiers for individual use: Essential ($5 USD/mo, 5 hrs AI), Premium ($15 USD/mo, 10 hrs AI), Platinum ($30 USD/mo, 25 hrs AI + SWAG).
 - **License & Source Code:** Open source under GNU GPL-3.0 — https://github.com/jptrsn/zip-captions
-- **Privacy Model:** Zero PII collection, zero ad tracking/telemetry, zero server-side transcript storage. Speech recognition (audio to text) uses the browser Web Speech API (Chrome, Edge, Safari) or optional user-selected Azure AI (US region). Live translation (text to translated text) executes 100% locally on-device via the Browser Translator API (desktop Google Chrome 138+ / Microsoft Edge 148+). Backend API, database, and optional Azure speech region are hosted in the United States.
+- **Privacy Model:** Zero ad tracking/telemetry, zero audio recording, and zero server-side transcript uploads. Saved transcripts are encrypted on-device in `LocalDbService` (never uploaded). Live Broadcast captions stream peer-to-peer via WebRTC (`PeerJS`) with zero captions stored on the `signal` server. Speech recognition (audio to text) uses the browser Web Speech API (Chrome, Edge, Safari) or optional user-selected Azure AI (US region). Live translation (text to translated text) executes 100% locally on-device via the Browser Translator API (desktop Google Chrome 138+ / Microsoft Edge 148+). Backend API, MongoDB, and optional Azure speech region are hosted in the United States.
 - **Privacy Officer (Quebec Law 25):** Chris Webb — CEO & Co-Founder (data-privacy@zipsolutions.org, 701 Rue De La Colline, Pincourt, Quebec J7W 0H2, Canada).
-- **Compliance & Data Flows Guide:** https://zipsolutions.org/privacy-and-compliance (FR: https://zipsolutions.org/fr/privacy-and-compliance) — covers exact 5-mode data flows, sub-processors, US hosting disclosure, and honest Law 25 / GDPR / FERPA / FIPPA posture.
+- **Compliance & Data Flows Guide:** https://zipsolutions.org/privacy-and-compliance (FR: https://zipsolutions.org/fr/privacy-and-compliance) — covers the verified 11-flow codebase data flow table, architecture diagram, retention schedule & TTLs, GDPR legal bases, incident response, sub-processors, US hosting disclosure, and honest Law 25 / GDPR / FERPA / FIPPA posture. `/security` permanently redirects to `/privacy-and-compliance` (`/fr/security` → `/fr/privacy-and-compliance`).
+- **School DPA / SDPA Template:** https://zipsolutions.org/school-dpa (FR: https://zipsolutions.org/fr/school-dpa) — printable and downloadable Markdown template covering Law 25 Art. 18.3, Canadian FIPPA/MFIPPA, US FERPA School Official designation, and EU/UK GDPR Art. 28/32/33.
 - **Platforms:** Web browser, installable PWA, Android TWA (Google Play: https://play.google.com/store/apps/details?id=org.zipsolutions.zipcaptions), ChromeOS, Windows, macOS, Linux, iOS, OBS Studio (WebSockets / CEA-608), vMix, Elgato Stream Deck (Bitfocus Companion).
 - **Languages:** Multi-language speech recognition and regional dialects (English, French, Spanish, German, Italian, Ukrainian, Portuguese, Indonesian, Polish, Arabic, Mandarin, and more), bilingual Azure AI pairs (en-US + fr-CA, en-US + es-US), and 17 target languages via on-device Browser Translator API.
 
 ### Zip Captions Use-Case & Feature Pages
-- Classrooms & Chromebooks: https://zipsolutions.org/zip-captions-for-classrooms (FR: https://zipsolutions.org/fr/zip-captions-for-classrooms)
-- OBS Studio (CEA-608) & Church Livestreams: https://zipsolutions.org/zip-captions-for-obs-streaming (FR: https://zipsolutions.org/fr/zip-captions-for-obs-streaming)
-- Live Events & Conference Surtitles (Montreal / Quebec): https://zipsolutions.org/zip-captions-for-events (FR: https://zipsolutions.org/fr/zip-captions-for-events)
+- Free Live Captions for Churches: https://zipsolutions.org/free-live-captions-for-churches (FR: https://zipsolutions.org/fr/free-live-captions-for-churches)
+- Chromebook Classroom Captioning (Zero Student Data): https://zipsolutions.org/zip-captions-for-classrooms (FR: https://zipsolutions.org/fr/zip-captions-for-classrooms)
+- Live Captions for OBS Studio & Twitch: https://zipsolutions.org/zip-captions-for-obs-streaming (FR: https://zipsolutions.org/fr/zip-captions-for-obs-streaming)
+- vMix Live Captioning Setup: https://zipsolutions.org/vmix-live-captioning-setup (FR: https://zipsolutions.org/fr/vmix-live-captioning-setup)
+- Community Theater & Auditorium Surtitles: https://zipsolutions.org/community-theater-auditorium-surtitles (FR: https://zipsolutions.org/fr/community-theater-auditorium-surtitles)
+- ESL & Multilingual Classroom Translation: https://zipsolutions.org/esl-multilingual-classroom-translation (FR: https://zipsolutions.org/fr/esl-multilingual-classroom-translation)
+- Live Event Captioning & Broadcast Rooms (Montreal / Quebec): https://zipsolutions.org/zip-captions-for-events (FR: https://zipsolutions.org/fr/zip-captions-for-events)
 - On-Device Live Translation (Chrome 138+ / Edge 148+): https://zipsolutions.org/live-translation (FR: https://zipsolutions.org/fr/live-translation)
+- Free Live Captions for Town Halls, Libraries & Municipalities: https://zipsolutions.org/free-live-captions-for-municipalities (FR: https://zipsolutions.org/fr/free-live-captions-for-municipalities)
 - Sector Kits & Free Printable PDFs: https://zipsolutions.org/use-cases
 
 ### Zip Captions Comparison Pages
-- Free Alternative to Web Captioner: https://zipsolutions.org/web-captioner-alternative (FR: https://zipsolutions.org/fr/web-captioner-alternative)
+- Best Free Web Captioner Alternative: https://zipsolutions.org/web-captioner-alternative (FR: https://zipsolutions.org/fr/web-captioner-alternative)
+- Zip Captions vs Wordly: https://zipsolutions.org/zip-captions-vs-wordly (FR: https://zipsolutions.org/fr/zip-captions-vs-wordly)
+- Zip Captions vs Ava: https://zipsolutions.org/zip-captions-vs-ava (FR: https://zipsolutions.org/fr/zip-captions-vs-ava)
+- Zip Captions vs Otter.ai: https://zipsolutions.org/zip-captions-vs-otter (FR: https://zipsolutions.org/fr/zip-captions-vs-otter)
 - Zip Captions vs Google Live Caption: https://zipsolutions.org/zip-captions-vs-google-live-caption (FR: https://zipsolutions.org/fr/zip-captions-vs-google-live-caption)
 - Zip Captions vs Zoom & Microsoft Teams Captions: https://zipsolutions.org/zip-captions-vs-zoom-teams-captions (FR: https://zipsolutions.org/fr/zip-captions-vs-zoom-teams-captions)
+- Zip Captions vs Human CART Captioners: https://zipsolutions.org/zip-captions-vs-cart-captioning (FR: https://zipsolutions.org/fr/zip-captions-vs-cart-captioning)
 
 ### Free Zip Captions Extensions
 - Zip Captions for vMix: https://zipsolutions.org/zipvmix
@@ -78,5 +88,6 @@
 - Bluesky: https://bsky.app/profile/zipcaptions.app
 - Instagram: https://instagram.com/zipcaptions
 - Privacy & Compliance Guide (Law 25, GDPR, FERPA, FIPPA): https://zipsolutions.org/privacy-and-compliance (FR: https://zipsolutions.org/fr/privacy-and-compliance)
+- School DPA / SDPA Template: https://zipsolutions.org/school-dpa (FR: https://zipsolutions.org/fr/school-dpa)
 - Privacy Policy: https://zipsolutions.org/privacy
 - Terms of Service: https://zipsolutions.org/terms

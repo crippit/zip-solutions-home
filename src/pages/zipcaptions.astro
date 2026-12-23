@@ -155,15 +155,15 @@ const faqs = [
   },
   {
     question: "Hard-of-hearing or ESL students often hate sitting in the front row or using bulky assistive gear that singles them out. How does Broadcast mode help?",
-    answer: "Instead of isolating a student at the front of the room, write your permanent Broadcast Room Code (or display the QR code) on the board. Any student can discreetly open the live caption stream in any browser on their own Chromebook, tablet, or phone from any desk—reading captions right next to their worksheet instead of looking up and down at a projector—adjust text size, switch on the Lexend dyslexia-friendly font, or turn on free Chrome On-Device AI translation into their home language without changing the main classroom screen."
+    answer: "Instead of isolating a student at the front of the room, write your Broadcast Room Code on the board (or post a QR code you generate from your static room URL). Any student can discreetly open the live caption stream in any browser on their own Chromebook, tablet, or phone from any desk—reading captions right next to their worksheet instead of looking up and down at a projector—adjust text size, switch on the Lexend dyslexia-friendly font, or turn on free Chrome 138+ / Edge 148+ On-Device translation into their home language without changing the main classroom screen."
   },
   {
     question: "We used WebCaptioner before it shut down, and our AV booth is run by rotating volunteers. Do we have to generate a new room link or reconfigure OBS/vMix every week?",
-    answer: "No. Unlike meeting tools that create a new link for every session, Zip Captions gives you a permanent, static Broadcast Room Code. You print your QR code pew cards or lobby signs once, configure your OBS WebSocket or free Zip vMix Title bridge once, and every Sunday or event day your volunteer simply opens zipcaptions.app and clicks Start."
+    answer: "No. Unlike meeting tools that create a new link for every session, an optional free login in Zip Captions gives you a permanent Static Session ID (Broadcast Room Code) and URL. Print your pew cards or lobby signs once (creating your own QR code from that URL if you want scannable posters), configure your OBS WebSocket or free Zip vMix Title bridge once, and every Sunday or event day your volunteer simply opens zipcaptions.app and clicks Start."
   },
   {
     question: "When do we need the optional paid AI tiers ($5–$30/mo) instead of $0 Free Forever captioning?",
-    answer: "For everyday one-on-one conversations, quiet classrooms, and clear lapel-mic setups in Chrome, Safari, or Edge, $0 Regular free captioning works great with unlimited hours. Upgrade to an optional Patreon AI tier ($5/mo for 5 hrs, $15/mo for 10 hrs, or $30/mo for 25 hrs) when you need Azure AI cloud transcription for strong regional accents, technical or liturgical vocabulary, reverberant halls, concurrent two-way bilingual captioning (en-US + es-US and en-US + fr-CA), or capturing captions in other browsers (such as Firefox, Brave, or Opera). Viewing shared Broadcast or QR streams works for free in any browser."
+    answer: "For everyday one-on-one conversations, quiet classrooms, and clear lapel-mic setups in Chrome, Safari, or Edge, $0 Regular free captioning works great with unlimited hours. Upgrade to an optional Patreon AI tier ($5/mo for 5 hrs, $15/mo for 10 hrs, or $30/mo for 25 hrs) when you need Azure AI cloud transcription for strong regional accents, technical or liturgical vocabulary, reverberant halls, concurrent two-way bilingual captioning (en-US + es-US and en-US + fr-CA), or capturing captions in other browsers (such as Firefox, Brave, or Opera). Viewing shared Broadcast room links works for free in any browser."
   }
 ];
 ---
@@ -536,48 +536,94 @@ const faqs = [
     </div>
 
     <!-- Dedicated Solution & Comparison Guides -->
-    <div class="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-sm space-y-6">
+    <div id="guides" class="scroll-mt-24 bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-sm space-y-8">
       <div class="border-b border-slate-100 pb-4">
         <h2 class="text-2xl font-bold font-heading text-midnight">
-          Dedicated Guides &amp; Honest Comparisons
+          Dedicated Guides &amp; Honest Comparisons (16 Pages)
         </h2>
         <p class="text-sm text-slate-600 mt-1">
-          Explore focused setup pages for your workflow or compare Zip Captions side-by-side with other captioning tools.
+          Every page is fact-checked, includes checkmark/cross tables, and lists where Zip Captions is not the right fit.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <a href="/zip-captions-for-classrooms" class="p-5 rounded-2xl bg-slate-50 hover:bg-purple-50/40 border border-slate-200 hover:border-amethyst/50 transition-all group">
-          <h3 class="text-base font-bold font-heading text-midnight group-hover:text-amethyst-dark">For Classrooms</h3>
-          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Chromebooks, Broadcast desk codes, Lexend font, PiP over slides, and student privacy.</p>
-        </a>
-        <a href="/zip-captions-for-obs-streaming" class="p-5 rounded-2xl bg-slate-50 hover:bg-purple-50/40 border border-slate-200 hover:border-amethyst/50 transition-all group">
-          <h3 class="text-base font-bold font-heading text-midnight group-hover:text-amethyst-dark">For OBS &amp; Streaming</h3>
-          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">OBS WebSockets, CEA-608 closed captions, church livestreams, and vMix titles.</p>
-        </a>
-        <a href="/zip-captions-for-events" class="p-5 rounded-2xl bg-slate-50 hover:bg-purple-50/40 border border-slate-200 hover:border-amethyst/50 transition-all group">
-          <h3 class="text-base font-bold font-heading text-midnight group-hover:text-amethyst-dark">For Live Events</h3>
-          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Free Broadcast Room Codes to managed Montreal/Quebec conference captioning and surtitles.</p>
-        </a>
-        <a href="/live-translation" class="p-5 rounded-2xl bg-slate-50 hover:bg-teal-50/50 border border-slate-200 hover:border-teal-brand/60 transition-all group">
-          <h3 class="text-base font-bold font-heading text-midnight group-hover:text-teal-dark">Live Translation</h3>
-          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">On-device Browser Translator API (Chrome 138+ / Edge 148+) and privacy breakdown.</p>
-        </a>
+      <div class="space-y-4">
+        <h3 class="text-xs font-bold font-mono uppercase tracking-wider text-teal-dark">
+          9 Vertical Use-Case Guides
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <a href="/free-live-captions-for-churches" class="p-5 rounded-2xl bg-slate-50 hover:bg-purple-50/40 border border-slate-200 hover:border-amethyst/50 transition-all group">
+            <h4 class="text-base font-bold font-heading text-midnight group-hover:text-amethyst-dark">For Churches &amp; Sanctuaries</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Soundboard Aux feeds, Static Room Codes, OBS/vMix, and Sunday volunteer tips.</p>
+          </a>
+          <a href="/zip-captions-for-classrooms" class="p-5 rounded-2xl bg-slate-50 hover:bg-purple-50/40 border border-slate-200 hover:border-amethyst/50 transition-all group">
+            <h4 class="text-base font-bold font-heading text-midnight group-hover:text-amethyst-dark">Chromebook Classrooms</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Zero student data, zero logins, Lexend font, PiP over Google Slides, School DPA.</p>
+          </a>
+          <a href="/zip-captions-for-obs-streaming" class="p-5 rounded-2xl bg-slate-50 hover:bg-purple-50/40 border border-slate-200 hover:border-amethyst/50 transition-all group">
+            <h4 class="text-base font-bold font-heading text-midnight group-hover:text-amethyst-dark">OBS Studio &amp; Twitch</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Port 4455 CEA-608 WebSockets, Browser Source, Twitch chat relay, Stream Deck.</p>
+          </a>
+          <a href="/vmix-live-captioning-setup" class="p-5 rounded-2xl bg-slate-50 hover:bg-purple-50/40 border border-slate-200 hover:border-amethyst/50 transition-all group">
+            <h4 class="text-base font-bold font-heading text-midnight group-hover:text-amethyst-dark">vMix Live Captioning Setup</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Free GT Title Chrome extension over the Web Controller API (port 8088).</p>
+          </a>
+          <a href="/community-theater-auditorium-surtitles" class="p-5 rounded-2xl bg-slate-50 hover:bg-purple-50/40 border border-slate-200 hover:border-amethyst/50 transition-all group">
+            <h4 class="text-base font-bold font-heading text-midnight group-hover:text-amethyst-dark">Theater &amp; Auditorium Surtitles</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Free talkback captions vs manual live-cued surtitles for scripted plays.</p>
+          </a>
+          <a href="/esl-multilingual-classroom-translation" class="p-5 rounded-2xl bg-slate-50 hover:bg-teal-50/50 border border-slate-200 hover:border-teal-brand/60 transition-all group">
+            <h4 class="text-base font-bold font-heading text-midnight group-hover:text-teal-dark">ESL &amp; Multilingual Classes</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">17-language on-device translation for desktop Chrome 138+ and Edge 148+.</p>
+          </a>
+          <a href="/zip-captions-for-events" class="p-5 rounded-2xl bg-slate-50 hover:bg-purple-50/40 border border-slate-200 hover:border-amethyst/50 transition-all group">
+            <h4 class="text-base font-bold font-heading text-midnight group-hover:text-amethyst-dark">Live Events &amp; Conferences</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Self-serve $0 room codes vs managed Montreal/Quebec production.</p>
+          </a>
+          <a href="/live-translation" class="p-5 rounded-2xl bg-slate-50 hover:bg-teal-50/50 border border-slate-200 hover:border-teal-brand/60 transition-all group">
+            <h4 class="text-base font-bold font-heading text-midnight group-hover:text-teal-dark">On-Device Live Translation</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Two-stage privacy breakdown of Web Speech API vs Browser Translator API.</p>
+          </a>
+          <a href="/free-live-captions-for-municipalities" class="p-5 rounded-2xl bg-slate-50 hover:bg-purple-50/40 border border-slate-200 hover:border-amethyst/50 transition-all group">
+            <h4 class="text-base font-bold font-heading text-midnight group-hover:text-amethyst-dark">Town Halls &amp; Municipalities</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Large-print council captions, bilingual EN/FR options, Law 25/FIPPA notes.</p>
+          </a>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-        <a href="/web-captioner-alternative" class="p-5 rounded-2xl bg-alabaster hover:bg-white border border-slate-200 hover:border-amethyst/50 transition-all group">
-          <h3 class="text-sm font-bold font-heading text-midnight group-hover:text-amethyst-dark">Free Alternative to Web Captioner &rarr;</h3>
-          <p class="text-xs text-slate-600 mt-1 leading-relaxed">Feature-by-feature table and quick migration guide for former Web Captioner users.</p>
-        </a>
-        <a href="/zip-captions-vs-google-live-caption" class="p-5 rounded-2xl bg-alabaster hover:bg-white border border-slate-200 hover:border-amethyst/50 transition-all group">
-          <h3 class="text-sm font-bold font-heading text-midnight group-hover:text-amethyst-dark">Zip Captions vs Google Live Caption &rarr;</h3>
-          <p class="text-xs text-slate-600 mt-1 leading-relaxed">When built-in device media captions fit vs. live microphones, OBS, and room codes.</p>
-        </a>
-        <a href="/zip-captions-vs-zoom-teams-captions" class="p-5 rounded-2xl bg-alabaster hover:bg-white border border-slate-200 hover:border-amethyst/50 transition-all group">
-          <h3 class="text-sm font-bold font-heading text-midnight group-hover:text-amethyst-dark">Zip Captions vs Zoom &amp; Teams Captions &rarr;</h3>
-          <p class="text-xs text-slate-600 mt-1 leading-relaxed">Meeting software vs. in-person rooms, zero-account classrooms, and live stages.</p>
-        </a>
+      <div class="space-y-4 pt-2 border-t border-slate-100">
+        <h3 class="text-xs font-bold font-mono uppercase tracking-wider text-amethyst-dark">
+          7 Competitor &amp; Replacement Comparisons
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <a href="/web-captioner-alternative" class="p-5 rounded-2xl bg-alabaster hover:bg-white border border-slate-200 hover:border-amethyst/50 transition-all group">
+            <h4 class="text-sm font-bold font-heading text-midnight group-hover:text-amethyst-dark">Best Free Web Captioner Alternative &rarr;</h4>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Feature table and 3-step switch from retired Web Captioner.</p>
+          </a>
+          <a href="/zip-captions-vs-wordly" class="p-5 rounded-2xl bg-alabaster hover:bg-white border border-slate-200 hover:border-amethyst/50 transition-all group">
+            <h4 class="text-sm font-bold font-heading text-midnight group-hover:text-amethyst-dark">Zip Captions vs Wordly &rarr;</h4>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Free text captions vs 50+ language voice dubbing &amp; SOC 2 Type II.</p>
+          </a>
+          <a href="/zip-captions-vs-ava" class="p-5 rounded-2xl bg-alabaster hover:bg-white border border-slate-200 hover:border-amethyst/50 transition-all group">
+            <h4 class="text-sm font-bold font-heading text-midnight group-hover:text-amethyst-dark">Zip Captions vs Ava &rarr;</h4>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Unlimited free sessions vs 40-min cap, diarization &amp; Ava Scribe.</p>
+          </a>
+          <a href="/zip-captions-vs-otter" class="p-5 rounded-2xl bg-alabaster hover:bg-white border border-slate-200 hover:border-amethyst/50 transition-all group">
+            <h4 class="text-sm font-bold font-heading text-midnight group-hover:text-amethyst-dark">Zip Captions vs Otter.ai &rarr;</h4>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Live rooms &amp; local storage vs 30-min cap &amp; meeting note bots.</p>
+          </a>
+          <a href="/zip-captions-vs-google-live-caption" class="p-5 rounded-2xl bg-alabaster hover:bg-white border border-slate-200 hover:border-amethyst/50 transition-all group">
+            <h4 class="text-sm font-bold font-heading text-midnight group-hover:text-amethyst-dark">Zip Captions vs Google Live Caption &rarr;</h4>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Live microphones &amp; room codes vs offline media playback captions.</p>
+          </a>
+          <a href="/zip-captions-vs-zoom-teams-captions" class="p-5 rounded-2xl bg-alabaster hover:bg-white border border-slate-200 hover:border-amethyst/50 transition-all group">
+            <h4 class="text-sm font-bold font-heading text-midnight group-hover:text-amethyst-dark">Zip Captions vs Zoom &amp; Teams &rarr;</h4>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">In-person rooms &amp; free local translation vs video calls &amp; add-ons.</p>
+          </a>
+          <a href="/zip-captions-vs-cart-captioning" class="p-5 rounded-2xl bg-alabaster hover:bg-white border border-slate-200 hover:border-amethyst/50 transition-all group">
+            <h4 class="text-sm font-bold font-heading text-midnight group-hover:text-amethyst-dark">Zip Captions vs Human CART &rarr;</h4>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">When free ASR fits and when you must hire a certified stenographer.</p>
+          </a>
+        </div>
       </div>
     </div>
 

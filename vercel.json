@@ -127,6 +127,16 @@
       "permanent": true
     },
     {
+      "source": "/security",
+      "destination": "/privacy-and-compliance",
+      "permanent": true
+    },
+    {
+      "source": "/fr/security",
+      "destination": "/fr/privacy-and-compliance",
+      "permanent": true
+    },
+    {
       "source": "/(.*)\\.html",
       "destination": "/$1",
       "permanent": true

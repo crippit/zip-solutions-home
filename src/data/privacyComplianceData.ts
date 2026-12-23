@@ -49,6 +49,15 @@ export interface PrivacyComplianceData {
   subProcessorsFeatureLabel: string;
   subProcessorsColumns: string[];
   subProcessorsRows: ComparisonRow[];
+  retentionCaption: string;
+  retentionFeatureLabel: string;
+  retentionColumns: string[];
+  retentionRows: ComparisonRow[];
+  incidentResponse: {
+    heading: string;
+    intro: string;
+    items: string[];
+  };
   lifecycleTitle: string;
   lifecycleSubtitle: string;
   lifecycleItems: Array<{ title: string; body: string }>;
@@ -66,7 +75,7 @@ export const privacyComplianceData: Record<'en' | 'fr', PrivacyComplianceData> =
     keywords:
       'Zip Captions privacy, Zip Captions FERPA, Zip Captions GDPR, Zip Captions Law 25, Zip Captions FIPPA, Zip Captions DPA, Zip Captions sub-processors',
     lastUpdatedLabel: 'Last reviewed',
-    lastUpdatedDate: 'December 18, 2026',
+    lastUpdatedDate: 'December 20, 2026',
     disclaimer:
       'This page summarizes our verified software architecture and operational practices for institutional Privacy Impact Assessments (PIAs/EFVPs). It is an accurate technical disclosure, not formal legal advice or a third-party certification.',
     contactsTitle: 'Privacy Officer & Regional Representative',
@@ -91,53 +100,107 @@ export const privacyComplianceData: Record<'en' | 'fr', PrivacyComplianceData> =
       body:
         'Zip Solutions’ backend API, database, and optional Azure Cognitive Services speech region (AZURE_SPEECH_REGION) are currently hosted in the United States. Quebec and Canadian public institutions should record this cross-border transfer in their internal Privacy Impact Assessment (PIA / EFVP) when evaluating signed-in or optional cloud AI features.',
     },
-    dataFlowCaption: 'Zip Captions Data Flow by Usage Mode',
-    dataFlowFeatureLabel: 'Usage Mode',
-    dataFlowColumns: ['Audio / Speech Path', 'Transcript & Text', 'Account / PII', 'Retention & Privacy Note'],
+    dataFlowCaption: 'Zip Captions Verified Data Flow Table (11 Codebase Flows)',
+    dataFlowFeatureLabel: 'Flow / Feature',
+    dataFlowColumns: ['Data Collected or Transmitted', 'Source → Destination', 'Storage & Retention', 'External Processor?'],
     dataFlowRows: [
       {
-        feature: 'No-Account Live Captioning (Default Free)',
+        feature: '1. Speech-to-Text (Default: Web Speech API)',
         values: [
-          'Browser Web Speech API streams microphone audio transiently to the browser vendor’s cloud (Google Chrome, Apple Safari, or Microsoft Edge).',
-          'Held solely in local browser RAM; clears when the tab closes or refreshes unless the user exports a file.',
-          'None required. Zero Zip Solutions account, login, or student email collected.',
-          'No audio recording or transcript storage on Zip Solutions servers. Browser-vendor speech terms apply outside Zip Solutions’ DPA control.',
+          'Live microphone audio stream (returned as interim/final text captions).',
+          'User browser → Browser vendor’s speech cloud → User browser.',
+          'Not stored by Zip Captions. Vendor retention governed by browser vendor terms.',
+          'Yes — Browser vendor (Google in Chrome, Apple in Safari, Microsoft in Edge).',
         ],
       },
       {
-        feature: 'Signed-In Account (Optional)',
+        feature: '2. Speech-to-Text (Optional: Azure STT)',
         values: [
-          'Same as selected STT mode (browser Web Speech API by default, or optional Azure AI).',
-          'Live transcripts stay local in browser memory unless explicitly exported by the user.',
-          'Minimal schema only: id, primaryEmail, createdAt, optional OAuth IDs (googleId, msId, patreonId), patreonRefreshToken, syncUiSettings, creditBalance.',
-          'Stored in US-hosted database. Self-service deletion (DELETE /user/profile/:id) removes the user record, UI settings, and room/session info.',
+          'Live microphone audio stream (via short-lived token from GET /azure-stt/get-token); session timing/credits (userId, sessionId, durationMs, creditsUsed).',
+          'Audio: Browser → Azure (AZURE_SPEECH_REGION). Token & credit tracking: Browser ↔ Zip Captions API → MongoDB (Expenditure, User.creditBalance).',
+          'Audio is not stored by Zip Captions. Credit/session records stored in MongoDB (no automatic TTL configured on Expenditure).',
+          'Yes — Microsoft Azure Cognitive Services.',
         ],
       },
       {
-        feature: 'Optional Azure AI Speech-to-Text (Paid Tiers)',
+        feature: '3. Live Translation (Experimental)',
         values: [
-          'Audio streams transiently to Microsoft Azure Cognitive Services (US region) only when the user enables an AI tier.',
-          'Returned live text stays in local browser memory unless explicitly exported.',
-          'Requires optional sign-in / Patreon AI credit balance tracking.',
-          'Zip Solutions never records or retains raw audio or transcripts on its servers.',
+          'Caption text (original language → translated text).',
+          'Stays strictly on-device inside the browser’s built-in Translator API (Chrome 138+ / Edge 148+).',
+          'Language model managed locally by browser. Translation text is not saved to transcripts.',
+          'No (on-device only).',
         ],
       },
       {
-        feature: 'On-Device Live Translation (Chrome 138+ / Edge 148+)',
+        feature: '4. Transcripts (Local Saving & Export)',
         values: [
-          'Separate from speech recognition (Stage 1). Translation runs only after caption text exists.',
-          'Translated 100% locally on-device using the built-in Browser Translator API after a one-time local model download.',
-          'None required. Works on the $0 free tier.',
-          'Translated text never leaves the user’s device to any third-party translation cloud.',
+          'Original caption text + start/end timestamps + title. A 32-byte random key (zip_captions_transcription in localStorage) is sent to POST /v1/user/dbToken to obtain the local DB encryption token.',
+          'Browser → Local client DB (LocalDbService). Exported locally by user (.txt/.srt/.vtt).',
+          'Stored on-device only until user deletes it or clears browser storage. Transcript text is never uploaded to Zip Captions servers.',
+          'No (token derivation hits Zip Captions API only).',
         ],
       },
       {
-        feature: 'Broadcast Room Codes & OBS / vMix Streaming',
+        feature: '5. Browser Preferences & Consent',
         values: [
-          'Audio never traverses Broadcast or OBS/vMix relays — only generated caption text.',
-          'Relayed transiently in memory via WebSockets/HTTP to viewer browsers or local studio switchers (localhost/LAN).',
-          'No viewer account or email required to enter a Broadcast Room Code and read live captions.',
-          'No server-side transcript archive is kept after broadcast ends.',
+          'UI theme, cookie consent choice, profanity filter toggle, session cache (sessionStorage), auth token.',
+          'Browser ↔ localStorage / sessionStorage.',
+          'On-device only until cleared by user. No third-party ad/analytics cookies.',
+          'No.',
+        ],
+      },
+      {
+        feature: '6. Optional Account Sign-In (OAuth)',
+        values: [
+          'Email (primaryEmail), provider ID (googleId, msId, patreonId), createdAt, syncUiSettings, creditBalance, patreonRefreshToken.',
+          'Browser → Google / Microsoft / Patreon OAuth → Zip Captions API → MongoDB (User).',
+          'Stored in MongoDB until account deletion (DELETE /user/profile/:id).',
+          'Yes — Google, Microsoft, or Patreon (only the one the user picks).',
+        ],
+      },
+      {
+        feature: '7. Patreon Supporter Webhooks',
+        values: [
+          'Patreon user id, email, displayName, status, tiers, amountCents, totalContribution, startDate, endDate, creditAdds.',
+          'Patreon → Zip Captions API → MongoDB (Supporter, CreditAdd).',
+          'Supporter deleted records have a TTL of 365 days (deletedAt). No TTL on CreditAdd.',
+          'Yes — Patreon.',
+        ],
+      },
+      {
+        feature: '8. Settings Sync (Signed-in Users)',
+        values: [
+          'Accessibility/UI preferences (theme, lang, uiLanguage, dialect, wakelock, textSize, lineHeight, fontFamily, transcription title pattern, translation layout/language). Device-only pipContent & obsFeed are excluded.',
+          'Browser ↔ Zip Captions API → MongoDB (UiSettings).',
+          'Stored in MongoDB until deleted with account (DELETE /user/profile/:id).',
+          'No.',
+        ],
+      },
+      {
+        feature: '9. Live Broadcast & Viewers (P2P + Signaling)',
+        values: [
+          'Signaling metadata: roomId, hostUserId, hostClientId, allowAnonymous, startTime/endTime, socket clientIds. Caption text (original + optional translation): peer-to-peer WebRTC (PeerJS) between host and viewers.',
+          'Signaling: Browser ↔ Zip Captions API / signal server (in-memory cache & MongoDB). Captions: Host browser → Viewer browsers via PeerJS DataConnection.',
+          'BroadcastSession & SocketConnection: MongoDB TTL 1 day. Non-static OwnerRoom: expires in 1 day; static rooms kept until removed/account deleted. signal in-memory cache: default 60 min TTL. Captions are not persisted server-side.',
+          'No (unless STUN/TURN relays are configured externally).',
+        ],
+      },
+      {
+        feature: '10. OBS Studio Integration',
+        values: [
+          'Live caption text (original or translated, sent as CEA-608 via obs-websocket-js).',
+          'Browser → User’s configured OBS WebSocket IP/port (typically local 127.0.0.1).',
+          'Not stored by Zip Captions; sent directly to the user’s OBS instance.',
+          'No (user-controlled target).',
+        ],
+      },
+      {
+        feature: '11. Account Deletion Event Log',
+        values: [
+          'type: \'account_deleted\', timestamp, optional free-text deletion reason.',
+          'Browser → Zip Captions API → MongoDB (AppEvent).',
+          'Stored in MongoDB without user ID attached (no TTL).',
+          'No.',
         ],
       },
     ],
@@ -223,10 +286,10 @@ export const privacyComplianceData: Record<'en' | 'fr', PrivacyComplianceData> =
         ],
       },
       {
-        feature: 'Application & Database Hosting (US Cloud / Vercel)',
+        feature: 'Application & Database Hosting (US Cloud / MongoDB / signal / Vercel)',
         values: [
-          'Website hosting, API backend, optional minimal account records, and transient broadcast relay.',
-          'Minimal account fields (when signed in) and ephemeral room relay text.',
+          'Website hosting, Zip Captions API, MongoDB storage, optional minimal account/credit records, and peer-to-peer signaling metadata (no captions stored).',
+          'Minimal account fields (when signed in), UiSettings, credit ledgers, and short-lived room/peer signaling IDs.',
           'United States.',
         ],
       },
@@ -255,6 +318,77 @@ export const privacyComplianceData: Record<'en' | 'fr', PrivacyComplianceData> =
         ],
       },
     ],
+    retentionCaption: 'Retention Schedule, Legal Basis & Deletion Controls',
+    retentionFeatureLabel: 'Data Category',
+    retentionColumns: ['Retention Period', 'GDPR Legal Basis', 'Deletion / Export'],
+    retentionRows: [
+      {
+        feature: 'Microphone audio (anonymous Web Speech API or optional Azure AI)',
+        values: [
+          '0 seconds on Zip Solutions servers (transient streaming only).',
+          'Performance of requested service / user-initiated browser microphone permission.',
+          'Nothing stored on Zip Solutions servers to delete.',
+        ],
+      },
+      {
+        feature: 'Live transcripts & on-device translations (LocalDbService / Browser Translator API)',
+        values: [
+          'Transcripts saved encrypted on-device in LocalDbService until user deletes them or clears browser storage (exportable as .txt/.srt/.vtt). Translation text is not saved to transcripts.',
+          'Local device processing initiated by the user.',
+          'Delete saved transcripts or clear browser storage / local exported files.',
+        ],
+      },
+      {
+        feature: 'Broadcast signaling metadata (P2P captions via PeerJS)',
+        values: [
+          'BroadcastSession & SocketConnection: 1-day MongoDB TTL. Non-static OwnerRoom: 1-day TTL (static rooms kept until removed/account deleted). signal in-memory cache: default 60 min TTL. Captions are never persisted server-side.',
+          'Performance of the requested broadcast feature (Art. 6(1)(b)).',
+          'Expires automatically via TTL, or delete static rooms / account.',
+        ],
+      },
+      {
+        feature: 'Optional user account & synced UI settings (User, UiSettings)',
+        values: [
+          'Retained in MongoDB while the optional account remains active. Device-only pipContent & obsFeed are excluded from sync.',
+          'Contract performance (Art. 6(1)(b)) / Consent (Art. 6(1)(a)).',
+          'Self-service DELETE /user/profile/:id inside zipcaptions.app, or email data-privacy@zipsolutions.org for JSON export or erasure.',
+        ],
+      },
+      {
+        feature: 'Optional Patreon Supporter, CreditAdd & Expenditure ledgers',
+        values: [
+          'Supporter deleted records: 365-day MongoDB TTL (deletedAt). No automatic TTL on Expenditure or CreditAdd.',
+          'Contract performance (Art. 6(1)(b)) / Legal obligation (Art. 6(1)(c)).',
+          'Email data-privacy@zipsolutions.org to request a copy, anonymization, or purge.',
+        ],
+      },
+      {
+        feature: 'Account deletion event log (AppEvent)',
+        values: [
+          'Anonymized record (type: \'account_deleted\', timestamp, optional free-text reason) with no userId attached; no automatic TTL.',
+          'Legitimate interest / service reliability & deletion audit (Art. 6(1)(f)).',
+          'Not linked to a user ID (do not enter personal info in the optional reason box).',
+        ],
+      },
+      {
+        feature: 'zipsolutions.org contact & live event quote forms',
+        values: [
+          'Retained as needed to answer inquiries, prepare quotes/POs, or fulfill service agreements.',
+          'Consent (Art. 6(1)(a)) / Pre-contractual steps (Art. 6(1)(b)).',
+          'Email data-privacy@zipsolutions.org to request removal.',
+        ],
+      },
+    ],
+    incidentResponse: {
+      heading: 'Confidentiality Incident & Security Breach Response',
+      intro:
+        'If a security or confidentiality incident ever involves personal information under Zip Solutions’ control, we follow a documented response procedure:',
+      items: [
+        'Immediate containment, investigation, and mitigation led by our designated Privacy Officer (Chris Webb, data-privacy@zipsolutions.org).',
+        'Quebec Law 25: Maintain an incident confidentiality register and promptly notify the Commission d’accès à l’information (CAI) and affected individuals if the incident presents a risk of serious injury.',
+        'GDPR / UK GDPR (Art. 33): Notify institutional data controllers and applicable supervisory authorities without undue delay (targeting within 72 hours of becoming aware of a qualifying breach).',
+      ],
+    },
     lifecycleTitle: 'Account Deletion, Retention & School DPA Requests',
     lifecycleSubtitle:
       'Clear answers for users, IT administrators, and procurement officers.',
@@ -267,7 +401,7 @@ export const privacyComplianceData: Record<'en' | 'fr', PrivacyComplianceData> =
       {
         title: 'Billing & Supporter Records',
         body:
-          'Optional Patreon supporter records (email, displayName) and expenditure credit-ledger records linked by userId may remain separately for accounting/reconciliation unless purged on request. Email data-privacy@zipsolutions.org to request full removal.',
+          'Deleted Patreon Supporter records expire automatically via a 365-day MongoDB TTL (deletedAt). CreditAdd and Expenditure records linked by userId have no automatic TTL and may remain separately for accounting/reconciliation unless purged on request. Email data-privacy@zipsolutions.org to request removal.',
       },
       {
         title: 'Data Access & Portability Exports',
@@ -277,14 +411,14 @@ export const privacyComplianceData: Record<'en' | 'fr', PrivacyComplianceData> =
       {
         title: 'School DPA / SDPA & PIA Requests',
         body:
-          'School boards, universities, and municipalities needing a written Student Data Privacy Agreement (DPA/SDPA), Standard Contractual Clauses, or answers for a PIA/EFVP can contact Chris Webb at data-privacy@zipsolutions.org or via our Contact page.',
+          'School boards, universities, and municipalities can review and sign our standard bilingual School DPA / SDPA template at /school-dpa (also available as a downloadable Markdown file), or email Chris Webb at data-privacy@zipsolutions.org for district-specific forms, SCCs, or PIA/EFVP answers.',
       },
     ],
     faqs: [
       {
         question: 'Is Zip Captions FERPA compliant for US schools?',
         answer:
-          'FERPA applies to schools and their student education records. When used anonymously in the default free mode—with zero student accounts, zero logins, and local browser-memory transcripts—Zip Solutions collects no student PII and creates no education records. For district-wide or signed-in deployments, schools should review browser/Azure audio routing and contact data-privacy@zipsolutions.org for a Student Data Privacy Agreement (DPA/SDPA).',
+          'FERPA applies to schools and their student education records. When used anonymously in the default free mode—with zero student accounts, zero logins, on-device encrypted local transcripts (never uploaded to our servers), and peer-to-peer WebRTC broadcast—Zip Solutions collects no student PII and creates no education records. For district-wide or signed-in deployments, schools should review browser/Azure audio routing and contact data-privacy@zipsolutions.org for a Student Data Privacy Agreement (DPA/SDPA).',
       },
       {
         question: 'Does Zip Captions comply with Quebec Law 25 (Loi 25)?',
@@ -325,7 +459,7 @@ export const privacyComplianceData: Record<'en' | 'fr', PrivacyComplianceData> =
     keywords:
       'Zip Captions confidentialité, Zip Captions Loi 25, Zip Captions RGPD, Zip Captions FERPA, Zip Captions FIPPA, sous-traitants Zip Captions, EFVP Zip Captions',
     lastUpdatedLabel: 'Dernière révision',
-    lastUpdatedDate: '18 décembre 2026',
+    lastUpdatedDate: '20 décembre 2026',
     disclaimer:
       'Cette page résume notre architecture logicielle vérifiée et nos pratiques opérationnelles pour appuyer les évaluations des facteurs relatifs à la vie privée (EFVP / PIA). Elle constitue une divulgation technique fidèle et non un avis juridique formel ni une certification tierce.',
     contactsTitle: 'Responsable de la protection des renseignements personnels et représentant',
@@ -350,53 +484,107 @@ export const privacyComplianceData: Record<'en' | 'fr', PrivacyComplianceData> =
       body:
         'L’API principale, la base de données et la région optionnelle Microsoft Azure Cognitive Services (AZURE_SPEECH_REGION) de Solutions Zip sont actuellement hébergées aux États-Unis. Les organismes publics québécois et canadiens doivent consigner ce transfert transfrontalier dans leur évaluation des facteurs relatifs à la vie privée (EFVP / PIA) pour les usages avec compte ou IA infonuagique optionnelle.',
     },
-    dataFlowCaption: 'Flux de données de Zip Captions selon le mode d’utilisation',
-    dataFlowFeatureLabel: 'Mode d’utilisation',
-    dataFlowColumns: ['Parcours audio / voix', 'Transcription et texte', 'Compte / renseignements personnels', 'Rétention et confidentialité'],
+    dataFlowCaption: 'Tableau vérifié des flux de données de Zip Captions (11 flux)',
+    dataFlowFeatureLabel: 'Flux / Fonctionnalité',
+    dataFlowColumns: ['Données collectées ou transmises', 'Source → Destination', 'Stockage et conservation', 'Sous-traitant externe ?'],
     dataFlowRows: [
       {
-        feature: 'Sous-titrage sans compte (gratuit par défaut)',
+        feature: '1. Reconnaissance vocale (défaut : API Web Speech)',
         values: [
-          'L’API Web Speech du navigateur transmet l’audio du micro de manière éphémère au nuage du fournisseur du navigateur (Google Chrome, Apple Safari ou Microsoft Edge).',
-          'Conservé uniquement dans la mémoire vive (RAM) locale du navigateur ; effacé à la fermeture ou au rafraîchissement de l’onglet (sauf export manuel).',
-          'Aucun requis. Aucun compte Solutions Zip, mot de passe ou courriel élève collecté.',
-          'Aucun enregistrement audio ni stockage de transcription sur les serveurs de Solutions Zip. Les conditions du fournisseur de navigateur s’appliquent hors de notre entente DPA.',
+          'Flux audio du microphone en direct (retourné sous forme de texte provisoire/final).',
+          'Navigateur de l’utilisateur → nuage vocal du fournisseur de navigateur → navigateur.',
+          'Non stocké par Zip Captions. Conservation régie par les conditions du fournisseur de navigateur.',
+          'Oui — fournisseur du navigateur (Google dans Chrome, Apple dans Safari, Microsoft dans Edge).',
         ],
       },
       {
-        feature: 'Compte connecté (optionnel)',
+        feature: '2. Reconnaissance vocale (optionnel : Azure STT)',
         values: [
-          'Identique au moteur vocal choisi (API Web Speech par défaut ou Azure AI optionnel).',
-          'Les transcriptions en direct restent en mémoire locale du navigateur sauf export explicite.',
-          'Schéma minimal uniquement : id, primaryEmail, createdAt, identifiants OAuth optionnels (googleId, msId, patreonId), patreonRefreshToken, syncUiSettings, creditBalance.',
-          'Stocké dans une base de données hébergée aux États-Unis. La suppression libre-service (DELETE /user/profile/:id) retire le profil, les préférences et les infos de session/salle.',
+          'Flux audio micro en direct (jeton éphémère via GET /azure-stt/get-token) ; durée/crédits de session (userId, sessionId, durationMs, creditsUsed).',
+          'Audio : navigateur → Azure (AZURE_SPEECH_REGION). Jeton et crédits : navigateur ↔ API Zip Captions → MongoDB (Expenditure, User.creditBalance).',
+          'L’audio n’est pas stocké par Zip Captions. Dossiers de crédits/sessions conservés dans MongoDB (aucun TTL automatique sur Expenditure).',
+          'Oui — Microsoft Azure Cognitive Services.',
         ],
       },
       {
-        feature: 'Azure AI Speech-to-Text optionnel (forfaits payants)',
+        feature: '3. Traduction en direct (expérimental)',
         values: [
-          'L’audio est acheminé de façon transitoire vers Microsoft Azure Cognitive Services (région États-Unis) uniquement lorsqu’un palier IA est activé.',
-          'Le texte retourné reste en mémoire locale du navigateur sauf export manuel.',
-          'Requiert une connexion optionnelle et le suivi du solde de crédits Patreon IA.',
-          'Solutions Zip n’enregistre et ne conserve jamais d’audio brut ni de transcriptions sur ses serveurs.',
+          'Texte des sous-titres (langue source → texte traduit).',
+          'Reste strictement sur l’appareil dans l’API Browser Translator intégrée (Chrome 138+ / Edge 148+).',
+          'Modèle linguistique géré localement par le navigateur. Le texte traduit n’est pas enregistré dans les transcriptions.',
+          'Non (sur l’appareil uniquement).',
         ],
       },
       {
-        feature: 'Traduction locale en direct (Chrome 138+ / Edge 148+)',
+        feature: '4. Transcriptions (sauvegarde locale et export)',
         values: [
-          'Distincte de la reconnaissance vocale (Étape 1). La traduction s’exécute seulement après génération du texte.',
-          'Traduite à 100 % localement sur l’appareil via l’API Browser Translator après téléchargement unique du modèle linguistique.',
-          'Aucun requis. Disponible dès le forfait gratuit à 0 $.',
-          'Le texte traduit ne quitte jamais l’appareil vers un nuage de traduction tiers.',
+          'Texte original + horodatages début/fin + titre. Une clé aléatoire de 32 octets (zip_captions_transcription dans localStorage) est envoyée à POST /v1/user/dbToken pour obtenir le jeton de chiffrement local.',
+          'Navigateur → base locale client (LocalDbService). Export local par l’utilisateur (.txt/.srt/.vtt).',
+          'Conservé uniquement sur l’appareil jusqu’à suppression par l’utilisateur ou effacement du navigateur. Le texte n’est jamais téléversé sur nos serveurs.',
+          'Non (dérivation du jeton via l’API Zip Captions uniquement).',
         ],
       },
       {
-        feature: 'Codes de salle Broadcast et OBS / vMix',
+        feature: '5. Préférences du navigateur et consentement',
         values: [
-          'L’audio ne transite jamais par les relais Broadcast ou OBS/vMix — seul le texte généré circule.',
-          'Relayé de façon transitoire en mémoire via WebSockets/HTTP vers les lecteurs ou mélangeurs vidéo (localhost/LAN).',
-          'Aucun compte ni courriel requis pour saisir un code de salle Broadcast et lire les sous-titres en direct.',
-          'Aucune archive de transcription n’est conservée sur le serveur après la diffusion.',
+          'Thème d’interface, choix témoins (cookies), filtre de jurons, cache de session (sessionStorage), jeton d’authentification.',
+          'Navigateur ↔ localStorage / sessionStorage.',
+          'Sur l’appareil uniquement jusqu’à effacement par l’utilisateur. Aucun témoin publicitaire ou analytique tiers.',
+          'Non.',
+        ],
+      },
+      {
+        feature: '6. Connexion optionnelle par compte (OAuth)',
+        values: [
+          'Courriel (primaryEmail), ID fournisseur (googleId, msId, patreonId), createdAt, syncUiSettings, creditBalance, patreonRefreshToken.',
+          'Navigateur → OAuth Google / Microsoft / Patreon → API Zip Captions → MongoDB (User).',
+          'Conservé dans MongoDB jusqu’à suppression du compte (DELETE /user/profile/:id).',
+          'Oui — Google, Microsoft ou Patreon (uniquement celui choisi par l’utilisateur).',
+        ],
+      },
+      {
+        feature: '7. Webhooks de soutien Patreon',
+        values: [
+          'ID utilisateur Patreon, email, displayName, status, tiers, amountCents, totalContribution, startDate, endDate, creditAdds.',
+          'Patreon → API Zip Captions → MongoDB (Supporter, CreditAdd).',
+          'Les dossiers Supporter supprimés ont un TTL de 365 jours (deletedAt). Aucun TTL sur CreditAdd.',
+          'Oui — Patreon.',
+        ],
+      },
+      {
+        feature: '8. Synchronisation des réglages (utilisateurs connectés)',
+        values: [
+          'Préférences d’accessibilité/interface (theme, lang, uiLanguage, dialect, wakelock, textSize, lineHeight, fontFamily, modèle de titre transcription, mise en page/langue de traduction). pipContent et obsFeed (locaux) sont exclus.',
+          'Navigateur ↔ API Zip Captions → MongoDB (UiSettings).',
+          'Conservé dans MongoDB jusqu’à suppression du compte (DELETE /user/profile/:id).',
+          'Non.',
+        ],
+      },
+      {
+        feature: '9. Diffusion en direct et spectateurs (P2P + signalisation)',
+        values: [
+          'Métadonnées de signalisation : roomId, hostUserId, hostClientId, allowAnonymous, startTime/endTime, clientIds socket. Texte des sous-titres (original + traduction optionnelle) : pair à pair WebRTC (PeerJS) entre hôte et spectateurs.',
+          'Signalisation : navigateur ↔ API Zip Captions / serveur signal (cache mémoire et MongoDB). Sous-titres : navigateur hôte → navigateurs spectateurs via PeerJS DataConnection.',
+          'BroadcastSession et SocketConnection : TTL MongoDB 1 jour. OwnerRoom non statique : 1 jour (salles statiques conservées jusqu’à suppression). Cache mémoire signal : TTL 60 min par défaut. Aucun sous-titre stocké côté serveur.',
+          'Non (sauf si des relais STUN/TURN externes sont configurés).',
+        ],
+      },
+      {
+        feature: '10. Intégration OBS Studio',
+        values: [
+          'Texte de sous-titres en direct (original ou traduit, envoyé en CEA-608 via obs-websocket-js).',
+          'Navigateur → IP/port WebSocket OBS configuré par l’utilisateur (généralement local 127.0.0.1).',
+          'Non stocké par Zip Captions ; transmis directement à l’instance OBS de l’utilisateur.',
+          'Non (cible contrôlée par l’utilisateur).',
+        ],
+      },
+      {
+        feature: '11. Journal d’événement de suppression de compte',
+        values: [
+          'type: \'account_deleted\', horodatage (timestamp), motif facultatif en texte libre (reason).',
+          'Navigateur → API Zip Captions → MongoDB (AppEvent).',
+          'Conservé dans MongoDB sans ID utilisateur rattaché (aucun TTL).',
+          'Non.',
         ],
       },
     ],
@@ -482,10 +670,10 @@ export const privacyComplianceData: Record<'en' | 'fr', PrivacyComplianceData> =
         ],
       },
       {
-        feature: 'Hébergement applicatif et base de données (nuage É.-U. / Vercel)',
+        feature: 'Hébergement applicatif et base de données (nuage É.-U. / MongoDB / signal / Vercel)',
         values: [
-          'Hébergement du site, API principale, comptes minimaux optionnels et relais Broadcast transitoire.',
-          'Champs de compte minimaux (si connecté) et texte éphémère de relais.',
+          'Hébergement du site, API Zip Captions, base MongoDB, comptes/crédits minimaux optionnels et métadonnées de signalisation P2P (aucun sous-titre stocké).',
+          'Champs de compte minimaux (si connecté), UiSettings, journaux de crédits et IDs de signalisation éphémères.',
           'États-Unis.',
         ],
       },
@@ -514,6 +702,77 @@ export const privacyComplianceData: Record<'en' | 'fr', PrivacyComplianceData> =
         ],
       },
     ],
+    retentionCaption: 'Calendrier de conservation, base légale et suppression',
+    retentionFeatureLabel: 'Catégorie de données',
+    retentionColumns: ['Durée de conservation', 'Base légale (RGPD)', 'Suppression / export'],
+    retentionRows: [
+      {
+        feature: 'Audio du microphone (API Web Speech anonyme ou Azure AI optionnel)',
+        values: [
+          '0 seconde sur les serveurs de Solutions Zip (diffusion transitoire uniquement).',
+          'Exécution du service demandé / autorisation micro accordée dans le navigateur.',
+          'Aucune donnée conservée sur nos serveurs à supprimer.',
+        ],
+      },
+      {
+        feature: 'Transcriptions locales et traductions (LocalDbService / API Browser Translator)',
+        values: [
+          'Transcriptions chiffrées sur l’appareil dans LocalDbService jusqu’à suppression par l’utilisateur ou effacement du navigateur (exportables en .txt/.srt/.vtt). Traduction non enregistrée dans les transcriptions.',
+          'Traitement local sur l’appareil déclenché par l’utilisateur.',
+          'Supprimez les transcriptions sauvegardées ou effacez le stockage du navigateur / les fichiers locaux.',
+        ],
+      },
+      {
+        feature: 'Métadonnées de signalisation Broadcast (sous-titres P2P via PeerJS)',
+        values: [
+          'BroadcastSession et SocketConnection : TTL MongoDB 1 jour. OwnerRoom non statique : 1 jour (salles statiques conservées jusqu’à suppression). Cache mémoire signal : TTL 60 min par défaut. Aucun sous-titre stocké côté serveur.',
+          'Exécution de la fonction de diffusion demandée (Art. 6(1)(b)).',
+          'Expire automatiquement selon le TTL ou via suppression de la salle/du compte.',
+        ],
+      },
+      {
+        feature: 'Compte utilisateur optionnel et réglages synchronisés (User, UiSettings)',
+        values: [
+          'Conservés dans MongoDB tant que le compte optionnel demeure actif. Les champs locaux pipContent et obsFeed sont exclus.',
+          'Exécution du contrat (Art. 6(1)(b)) / Consentement (Art. 6(1)(a)).',
+          'Suppression libre-service DELETE /user/profile/:id dans zipcaptions.app, ou courriel à data-privacy@zipsolutions.org pour export JSON ou effacement.',
+        ],
+      },
+      {
+        feature: 'Dossiers optionnels Patreon, CreditAdd et historique Expenditure',
+        values: [
+          'Dossiers Supporter supprimés : TTL MongoDB 365 jours (deletedAt). Aucun TTL automatique sur Expenditure ni CreditAdd.',
+          'Exécution du contrat (Art. 6(1)(b)) / Obligation légale (Art. 6(1)(c)).',
+          'Écrivez à data-privacy@zipsolutions.org pour demander une copie, une anonymisation ou la suppression.',
+        ],
+      },
+      {
+        feature: 'Journal d’événement de suppression de compte (AppEvent)',
+        values: [
+          'Enregistrement anonymisé (type: \'account_deleted\', horodatage, motif facultatif en texte libre) sans userId ; aucun TTL automatique.',
+          'Intérêt légitime / fiabilité et audit des suppressions (Art. 6(1)(f)).',
+          'Non relié à un identifiant utilisateur (n’inscrivez aucune donnée personnelle dans le motif facultatif).',
+        ],
+      },
+      {
+        feature: 'Formulaires de contact et de devis sur zipsolutions.org',
+        values: [
+          'Conservés le temps nécessaire pour répondre aux demandes, émettre des devis/bons de commande ou exécuter un contrat.',
+          'Consentement (Art. 6(1)(a)) / Mesures précontractuelles (Art. 6(1)(b)).',
+          'Écrivez à data-privacy@zipsolutions.org pour demander le retrait.',
+        ],
+      },
+    ],
+    incidentResponse: {
+      heading: 'Réponse aux incidents de confidentialité et violations de sécurité',
+      intro:
+        'Si un incident de sécurité ou de confidentialité impliquait des renseignements personnels sous le contrôle de Solutions Zip, nous appliquons une procédure documentée :',
+      items: [
+        'Confinement, enquête et atténuation immédiats sous la direction de notre responsable désigné de la protection des renseignements personnels (Chris Webb, data-privacy@zipsolutions.org).',
+        'Loi 25 (Québec) : tenue d’un registre des incidents de confidentialité et notification diligente à la Commission d’accès à l’information (CAI) et aux personnes concernées en cas de risque de préjudice sérieux.',
+        'RGPD / UK GDPR (Art. 33) : notification aux responsables de traitement institutionnels et aux autorités compétentes sans délai excessif (objectif de 72 heures suivant la constatation d’une violation admissible).',
+      ],
+    },
     lifecycleTitle: 'Suppression de compte, conservation et demandes DPA',
     lifecycleSubtitle:
       'Réponses claires pour les utilisateurs, équipes TI et services d’approvisionnement.',
@@ -526,7 +785,7 @@ export const privacyComplianceData: Record<'en' | 'fr', PrivacyComplianceData> =
       {
         title: 'Dossiers de facturation et de soutien Patreon',
         body:
-          'Les dossiers optionnels Patreon (courriel, displayName) et l’historique de crédits (Expenditure) liés par userId peuvent être conservés séparément à des fins comptables, sauf demande expresse de suppression à data-privacy@zipsolutions.org.',
+          'Les dossiers Supporter supprimés expirent automatiquement après un TTL MongoDB de 365 jours (deletedAt). Les enregistrements CreditAdd et Expenditure liés par userId n’ont aucun TTL automatique et peuvent être conservés à des fins comptables, sauf demande expresse de suppression à data-privacy@zipsolutions.org.',
       },
       {
         title: 'Accès et portabilité des données',
@@ -536,14 +795,14 @@ export const privacyComplianceData: Record<'en' | 'fr', PrivacyComplianceData> =
       {
         title: 'Demandes d’entente DPA / SDPA et EFVP',
         body:
-          'Les centres de services scolaires, universités et municipalités ayant besoin d’une entente DPA/SDPA, des clauses contractuelles types (SCC) ou d’informations pour une EFVP/PIA peuvent écrire à Chris Webb à data-privacy@zipsolutions.org.',
+          'Les centres de services scolaires, universités et municipalités peuvent consulter et signer notre modèle bilingue standard d’entente DPA / SDPA scolaire à /fr/school-dpa (aussi téléchargeable en format Markdown), ou écrire à Chris Webb à data-privacy@zipsolutions.org pour des clauses spécifiques ou des infos d’EFVP/PIA.',
       },
     ],
     faqs: [
       {
         question: 'Zip Captions est-il conforme à la FERPA pour les écoles américaines ?',
         answer:
-          'La FERPA s’applique aux établissements scolaires et à leurs dossiers étudiants. Utilisé de manière anonyme en mode gratuit — sans compte élève, sans connexion et avec transcriptions en mémoire locale — Solutions Zip ne collecte aucun renseignement personnel élève et ne crée aucun dossier éducatif. Pour un déploiement avec comptes ou à l’échelle d’un district, demandez une entente DPA/SDPA à data-privacy@zipsolutions.org.',
+          'La FERPA s’applique aux établissements scolaires et à leurs dossiers étudiants. Utilisé de manière anonyme en mode gratuit — sans compte élève, sans connexion, avec transcriptions locales chiffrées sur l’appareil (jamais téléversées) et diffusion pair à pair WebRTC — Solutions Zip ne collecte aucun renseignement personnel élève et ne crée aucun dossier éducatif. Pour un déploiement avec comptes ou à l’échelle d’un district, demandez une entente DPA/SDPA à data-privacy@zipsolutions.org.',
       },
       {
         question: 'Zip Captions respecte-t-il la Loi 25 au Québec ?',

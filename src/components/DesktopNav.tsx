@@ -43,10 +43,19 @@ export function DesktopNav({ currentPath, isFr }: DesktopNavProps) {
       "/zip-captions-for-classrooms",
       "/zip-captions-for-obs-streaming",
       "/zip-captions-for-events",
+      "/free-live-captions-for-churches",
+      "/vmix-live-captioning-setup",
+      "/community-theater-auditorium-surtitles",
+      "/esl-multilingual-classroom-translation",
+      "/free-live-captions-for-municipalities",
       "/live-translation",
       "/web-captioner-alternative",
+      "/zip-captions-vs-wordly",
+      "/zip-captions-vs-ava",
+      "/zip-captions-vs-otter",
       "/zip-captions-vs-google-live-caption",
       "/zip-captions-vs-zoom-teams-captions",
+      "/zip-captions-vs-cart-captioning",
     ].includes(normalizedPath) || normalizedPath.startsWith("/use-cases");
   const isPricingActive =
     normalizedPath === "/pricing" || normalizedPath === "/enterprise-pricing";
@@ -59,6 +68,7 @@ export function DesktopNav({ currentPath, isFr }: DesktopNavProps) {
     "/pressrelease",
     "/privacy",
     "/privacy-and-compliance",
+    "/school-dpa",
     "/terms",
     "/cookies",
   ].includes(normalizedPath);
@@ -252,7 +262,15 @@ export function DesktopNav({ currentPath, isFr }: DesktopNavProps) {
               href={l("/zip-captions-for-classrooms")}
               className="text-xs text-slate-700 hover:text-teal-brand focus:text-teal-brand"
             >
-              {isFr ? "Pour les classes et Chromebooks" : "For Classrooms & Chromebooks"}
+              {isFr ? "Classes et Chromebooks" : "Classrooms & Chromebooks"}
+            </a>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <a
+              href={l("/free-live-captions-for-churches")}
+              className="text-xs text-slate-700 hover:text-teal-brand focus:text-teal-brand"
+            >
+              {isFr ? "Églises et lieux de culte" : "Churches & Worship"}
             </a>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
@@ -260,29 +278,37 @@ export function DesktopNav({ currentPath, isFr }: DesktopNavProps) {
               href={l("/zip-captions-for-obs-streaming")}
               className="text-xs text-slate-700 hover:text-teal-brand focus:text-teal-brand"
             >
-              {isFr ? "Pour OBS Studio et églises" : "For OBS Studio & Streaming"}
+              {isFr ? "OBS Studio et Twitch" : "OBS Studio & Twitch"}
             </a>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
             <a
-              href={l("/zip-captions-for-events")}
+              href={l("/vmix-live-captioning-setup")}
               className="text-xs text-slate-700 hover:text-teal-brand focus:text-teal-brand"
             >
-              {isFr ? "Pour événements et surtitrage" : "For Events & Surtitles"}
+              {isFr ? "Configuration vMix" : "vMix Captioning Setup"}
             </a>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
             <a
-              href={l("/live-translation")}
+              href={l("/community-theater-auditorium-surtitles")}
               className="text-xs text-slate-700 hover:text-teal-brand focus:text-teal-brand"
             >
-              {isFr ? "Traduction en direct sur appareil" : "On-Device Live Translation"}
+              {isFr ? "Théâtre et auditoriums" : "Theater & Surtitles"}
+            </a>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <a
+              href={l("/esl-multilingual-classroom-translation")}
+              className="text-xs text-slate-700 hover:text-teal-brand focus:text-teal-brand"
+            >
+              {isFr ? "Classes d’accueil et FLS" : "ESL & Multilingual Classes"}
             </a>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
 
           <DropdownMenuLabel>
-            {isFr ? "Comparatifs honnêtes" : "Comparisons"}
+            {isFr ? "Comparatifs honnêtes" : "Honest Comparisons"}
           </DropdownMenuLabel>
           <DropdownMenuItem asChild>
             <a
@@ -294,18 +320,34 @@ export function DesktopNav({ currentPath, isFr }: DesktopNavProps) {
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
             <a
-              href={l("/zip-captions-vs-google-live-caption")}
+              href={l("/zip-captions-vs-wordly")}
               className="text-xs text-slate-600 hover:text-teal-brand focus:text-teal-brand"
             >
-              {isFr ? "vs Google Live Caption" : "vs Google Live Caption"}
+              vs Wordly
             </a>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
             <a
-              href={l("/zip-captions-vs-zoom-teams-captions")}
+              href={l("/zip-captions-vs-ava")}
               className="text-xs text-slate-600 hover:text-teal-brand focus:text-teal-brand"
             >
-              {isFr ? "vs Zoom et Teams" : "vs Zoom & Teams Captions"}
+              vs Ava
+            </a>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <a
+              href={l("/zip-captions-vs-otter")}
+              className="text-xs text-slate-600 hover:text-teal-brand focus:text-teal-brand"
+            >
+              vs Otter.ai
+            </a>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <a
+              href={l("/zipcaptions#guides")}
+              className="text-xs font-semibold text-amethyst-dark hover:text-amethyst focus:text-amethyst"
+            >
+              {isFr ? "Les 16 guides et comparatifs →" : "All 16 Guides & Comparisons →"}
             </a>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
@@ -453,6 +495,11 @@ export function DesktopNav({ currentPath, isFr }: DesktopNavProps) {
           <DropdownMenuItem asChild>
             <a href={l("/privacy-and-compliance")}>
               {isFr ? "Confidentialité et conformité" : "Privacy & Compliance"}
+            </a>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <a href={l("/school-dpa")}>
+              {isFr ? "Modèle d’entente DPA scolaire" : "School DPA / SDPA Template"}
             </a>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>

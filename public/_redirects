@@ -37,4 +37,6 @@
 /press-releases /pressrelease 301
 /get-started.html /easyspeakguide 301
 /get-started /easyspeakguide 301
+/security /privacy-and-compliance 301
+/fr/security /fr/privacy-and-compliance 301
 /*.html /:splat 301

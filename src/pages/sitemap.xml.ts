@@ -4,7 +4,7 @@ import type { APIRoute } from 'astro';
 export const GET: APIRoute = async ({ site }) => {
   const baseUrl = site ? site.toString().replace(/\/$/, '') : 'https://zipsolutions.org';
   const docs = await getCollection('docs');
-  const lastmod = '2026-12-18';
+  const lastmod = '2026-12-22';
 
   const bilingualStaticPages = [
     '',
@@ -13,11 +13,21 @@ export const GET: APIRoute = async ({ site }) => {
     'zip-captions-for-classrooms',
     'zip-captions-for-obs-streaming',
     'zip-captions-for-events',
+    'free-live-captions-for-churches',
+    'vmix-live-captioning-setup',
+    'community-theater-auditorium-surtitles',
+    'esl-multilingual-classroom-translation',
+    'free-live-captions-for-municipalities',
     'live-translation',
     'web-captioner-alternative',
+    'zip-captions-vs-wordly',
+    'zip-captions-vs-ava',
+    'zip-captions-vs-otter',
     'zip-captions-vs-google-live-caption',
     'zip-captions-vs-zoom-teams-captions',
+    'zip-captions-vs-cart-captioning',
     'privacy-and-compliance',
+    'school-dpa',
     'use-cases',
     'use-cases/education',
     'use-cases/places-of-worship',
@@ -68,11 +78,21 @@ export const GET: APIRoute = async ({ site }) => {
       'zip-captions-for-classrooms',
       'zip-captions-for-obs-streaming',
       'zip-captions-for-events',
+      'free-live-captions-for-churches',
+      'vmix-live-captioning-setup',
+      'community-theater-auditorium-surtitles',
+      'esl-multilingual-classroom-translation',
+      'free-live-captions-for-municipalities',
       'live-translation',
       'web-captioner-alternative',
+      'zip-captions-vs-wordly',
+      'zip-captions-vs-ava',
+      'zip-captions-vs-otter',
       'zip-captions-vs-google-live-caption',
       'zip-captions-vs-zoom-teams-captions',
+      'zip-captions-vs-cart-captioning',
       'privacy-and-compliance',
+      'school-dpa',
       'use-cases',
       'easyspeak',
       'zipmath',

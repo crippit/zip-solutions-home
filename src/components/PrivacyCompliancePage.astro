@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ComparisonTable from './ComparisonTable.astro';
+import DataFlowDiagram from './DataFlowDiagram.astro';
 import FaqSection from './FaqSection.astro';
 import type { PrivacyComplianceData } from '../data/privacyComplianceData';
 import { buildZipCaptionsSchema, ZIP_CAPTIONS_APP_URL, ZIP_CAPTIONS_HELP_URL } from '../lib/schema';
@@ -22,7 +23,7 @@ const schemaItems = [
     url: pageUrl,
     name: data.seoTitle,
     description: data.description,
-    dateModified: '2026-12-18',
+    dateModified: '2026-12-20',
     inLanguage: isFr ? 'fr-CA' : 'en-US',
     isPartOf: {
       '@id': 'https://zipsolutions.org/#website',
@@ -159,7 +160,12 @@ const schemaItems = [
       </div>
     </section>
 
-    <!-- 5-Mode Data Flow Table -->
+    <!-- Visual Data Flow Architecture Diagram -->
+    <section class="py-12 sm:py-16 border-b border-slate-200/80">
+      <DataFlowDiagram locale={locale} />
+    </section>
+
+    <!-- 11-Flow Data Flow Table -->
     <section class="py-12 sm:py-16 border-b border-slate-200/80">
       <ComparisonTable
         id="zipcaptions-data-flows"
@@ -239,6 +245,18 @@ const schemaItems = [
       />
     </section>
 
+    <!-- Retention Schedule & Legal Basis Table -->
+    <section class="py-12 sm:py-16 border-b border-slate-200/80">
+      <ComparisonTable
+        id="zipcaptions-retention-schedule"
+        caption={data.retentionCaption}
+        columns={data.retentionColumns}
+        rows={data.retentionRows}
+        highlightColumnIndex={-1}
+        featureColumnLabel={data.retentionFeatureLabel}
+      />
+    </section>
+
     <!-- Account Deletion, Retention & School DPA Requests -->
     <section class="py-12 sm:py-16 border-b border-slate-200/80">
       <div class="max-w-3xl mb-8">
@@ -262,7 +280,25 @@ const schemaItems = [
         ))}
       </div>
 
-      <div class="mt-8 flex flex-wrap items-center gap-4 text-sm font-semibold">
+      <!-- Confidentiality Incident & Breach Response Card -->
+      <div class="mt-6 bg-white rounded-3xl border border-slate-200 shadow-sm p-7 sm:p-8 space-y-3">
+        <h3 class="text-lg sm:text-xl font-bold font-heading text-midnight">
+          {data.incidentResponse.heading}
+        </h3>
+        <p class="text-sm text-slate-700 leading-relaxed max-w-4xl">
+          {data.incidentResponse.intro}
+        </p>
+        <ul class="list-disc pl-5 space-y-2 text-sm text-slate-600 leading-relaxed max-w-4xl">
+          {data.incidentResponse.items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-5 text-sm font-semibold">
+        <a href={`${basePrefix}/school-dpa`} class="text-teal-dark hover:underline">
+          {isFr ? 'Modèle d’entente DPA / SDPA scolaire →' : 'School DPA / SDPA Template →'}
+        </a>
         <a href={`${basePrefix}/privacy`} class="text-amethyst-dark hover:underline">
           {isFr ? 'Lire la politique de confidentialité complète →' : 'Read Full Privacy Policy →'}
         </a>
@@ -299,6 +335,12 @@ const schemaItems = [
           class="px-7 py-3.5 rounded-2xl font-heading font-bold text-sm sm:text-base text-midnight bg-white hover:bg-alabaster shadow-lg transition-all"
         >
           data-privacy@zipsolutions.org
+        </a>
+        <a
+          href={`${basePrefix}/school-dpa`}
+          class="px-7 py-3.5 rounded-2xl font-heading font-bold text-sm sm:text-base text-white border border-slate-500 hover:bg-slate-800 transition-all"
+        >
+          {isFr ? 'Modèle d’entente DPA scolaire' : 'School DPA / SDPA Template'}
         </a>
         <a
           href={ZIP_CAPTIONS_APP_URL}
